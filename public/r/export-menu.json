@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "export-menu",
+  "title": "Export Menu",
+  "description": "One menu that downloads any rows as CSV, JSON, JSONL or Excel.",
+  "dependencies": [
+    "papaparse",
+    "xlsx",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/datacn/ui/export-menu.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport Papa from \"papaparse\"\nimport * as XLSX from \"xlsx\"\nimport {\n  BracketsCurlyIcon,\n  DownloadSimpleIcon,\n  FileTextIcon,\n  StackSimpleIcon,\n  TableIcon,\n} from \"@phosphor-icons/react\"\nimport { cn } from \"@/lib/utils\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\n\nexport interface ExportMenuProps {\n  /** Rows to export. The current filtered/selected set is typically passed here. */\n  data: Record<string, unknown>[]\n  /** Base filename without extension. Default: \"export\". */\n  filename?: string\n  /** Formats to show. Default: all four. */\n  formats?: (\"csv\" | \"json\" | \"jsonl\" | \"xlsx\")[]\n  /** Called after a file is downloaded, e.g. to show a toast. */\n  onExport?: (format: \"csv\" | \"json\" | \"jsonl\" | \"xlsx\", rowCount: number) => void\n  className?: string\n}\n\nfunction clientDownload(blob: Blob, name: string) {\n  const url = URL.createObjectURL(blob)\n  const a = document.createElement(\"a\")\n  a.href = url\n  a.download = name\n  a.click()\n  URL.revokeObjectURL(url)\n}\n\ninterface FormatDef {\n  label: string\n  hint: string\n  icon: React.ComponentType<{ className?: string }>\n  run: () => void\n}\n\nexport function ExportMenu({\n  data,\n  filename = \"export\",\n  formats = [\"csv\", \"json\", \"jsonl\", \"xlsx\"],\n  onExport,\n  className,\n}: ExportMenuProps) {\n  const exportCsv = () => {\n    const csv = Papa.unparse(data)\n    clientDownload(\n      new Blob([csv], { type: \"text/csv;charset=utf-8;\" }),\n      `${filename}.csv`\n    )\n    onExport?.(\"csv\", data.length)\n  }\n\n  const exportJson = () => {\n    const json = JSON.stringify(data, null, 2)\n    clientDownload(\n      new Blob([json], { type: \"application/json\" }),\n      `${filename}.json`\n    )\n    onExport?.(\"json\", data.length)\n  }\n\n  const exportJsonl = () => {\n    const jsonl = data.map((r) => JSON.stringify(r)).join(\"\\n\")\n    clientDownload(\n      new Blob([jsonl], { type: \"application/x-ndjson\" }),\n      `${filename}.jsonl`\n    )\n    onExport?.(\"jsonl\", data.length)\n  }\n\n  const exportXlsx = () => {\n    const ws = XLSX.utils.json_to_sheet(data)\n    const wb = XLSX.utils.book_new()\n    XLSX.utils.book_append_sheet(wb, ws, \"Sheet1\")\n    XLSX.writeFile(wb, `${filename}.xlsx`)\n    onExport?.(\"xlsx\", data.length)\n  }\n\n  const allFormats: Record<string, FormatDef> = {\n    csv: {\n      label: \"CSV\",\n      hint: \"Opens in Excel and Sheets\",\n      icon: FileTextIcon,\n      run: exportCsv,\n    },\n    json: {\n      label: \"JSON\",\n      hint: \"Nested objects preserved\",\n      icon: BracketsCurlyIcon,\n      run: exportJson,\n    },\n    jsonl: {\n      label: \"JSON Lines\",\n      hint: \"One record per line\",\n      icon: StackSimpleIcon,\n      run: exportJsonl,\n    },\n    xlsx: {\n      label: \"Excel\",\n      hint: \"Opens in Excel and Numbers\",\n      icon: TableIcon,\n      run: exportXlsx,\n    },\n  }\n\n  if (!data.length) return null\n\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger\n        title={`${data.length} ${data.length === 1 ? \"row\" : \"rows\"}`}\n        className={cn(\n          \"group/button inline-flex h-7 shrink-0 cursor-default items-center gap-1 rounded-md border border-border bg-background px-2.5 text-[0.8rem] font-medium text-foreground transition-[color,background-color,border-color,opacity] duration-150 outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-brand/60 disabled:pointer-events-none disabled:opacity-50 motion-safe:active:scale-[0.98] dark:border-input dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n          className\n        )}\n        aria-label=\"Export data\"\n      >\n        <DownloadSimpleIcon className=\"size-3.5\" />\n        Export\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align=\"end\" className=\"min-w-52\">\n        {formats.map((fmt) => {\n          const def = allFormats[fmt]\n          if (!def) return null\n          const Icon = def.icon\n          return (\n            <DropdownMenuItem\n              key={fmt}\n              onClick={def.run}\n              className=\"gap-2.5 py-2\"\n            >\n              <Icon className=\"size-3.5 shrink-0 text-muted-foreground\" />\n              <div className=\"flex flex-col gap-0.5\">\n                <span className=\"text-[13px] font-medium leading-none\">\n                  {def.label}\n                </span>\n                <span className=\"text-[11px] leading-none text-muted-foreground\">\n                  {def.hint}\n                </span>\n              </div>\n            </DropdownMenuItem>\n          )\n        })}\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "tables",
+    "export"
+  ],
+  "type": "registry:ui"
+}

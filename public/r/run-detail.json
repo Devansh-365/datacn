@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "run-detail",
+  "title": "Run Detail",
+  "description": "Full-page section for a single actor run: status header, event timeline, log viewer and JSON output in tabs.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "https://datacn.dev/r/run-status-badge.json",
+    "https://datacn.dev/r/timeline.json",
+    "https://datacn.dev/r/log-viewer.json",
+    "https://datacn.dev/r/json-viewer.json",
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "registry/datacn/blocks/run-detail.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ClockIcon, CurrencyDollarIcon } from \"@phosphor-icons/react\"\nimport { cn } from \"@/lib/utils\"\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from \"@/components/ui/tabs\"\nimport { RunStatusBadge, type RunStatus } from \"@/registry/datacn/ui/run-status-badge\"\nimport { Timeline, type TimelineEvent } from \"@/registry/datacn/ui/timeline\"\nimport { LogViewer, type LogLine } from \"@/registry/datacn/ui/log-viewer\"\nimport { JsonViewer } from \"@/registry/datacn/ui/json-viewer\"\n\nexport interface RunDetailProps {\n  /** The run identifier shown in the header. */\n  runId: string\n  /** Actor name or path shown above the run id. */\n  actorName?: string\n  /** Current run status. */\n  status: RunStatus\n  /** Total run duration in milliseconds, or null if still running. */\n  durationMs: number | null\n  /** Total cost in USD, or null if not yet billed. */\n  costUsd: number | null\n  /** Timeline events in chronological order. */\n  events: TimelineEvent[]\n  /** Log lines to display in the Logs tab. */\n  logs: LogLine[]\n  /** Output JSON shown in the Output tab. */\n  output: unknown\n  className?: string\n}\n\nfunction formatDuration(ms: number): string {\n  if (ms < 1000) return `${ms}ms`\n  if (ms < 60_000) return `${(ms / 1000).toFixed(1)}s`\n  const m = Math.floor(ms / 60_000)\n  const s = Math.round((ms % 60_000) / 1000)\n  return s > 0 ? `${m}m ${s}s` : `${m}m`\n}\n\nexport function RunDetail({\n  runId,\n  actorName,\n  status,\n  durationMs,\n  costUsd,\n  events,\n  logs,\n  output,\n  className,\n}: RunDetailProps) {\n  return (\n    <div className={cn(\"flex flex-col gap-4\", className)}>\n      {/* Header */}\n      <header className=\"flex flex-wrap items-center gap-3 rounded-lg border bg-card px-4 py-3\">\n        <div className=\"min-w-0 flex-1\">\n          {actorName && (\n            <p className=\"mb-0.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground\">\n              {actorName}\n            </p>\n          )}\n          <p className=\"font-mono text-[13px] leading-none text-foreground\">{runId}</p>\n        </div>\n        <RunStatusBadge status={status} />\n        {durationMs !== null && (\n          <span className=\"inline-flex items-center gap-1.5 text-[13px] text-muted-foreground\">\n            <ClockIcon className=\"size-3.5\" aria-hidden />\n            <span>{formatDuration(durationMs)}</span>\n          </span>\n        )}\n        {costUsd !== null && (\n          <span className=\"inline-flex items-center gap-1.5 font-mono text-[13px] text-muted-foreground\">\n            <CurrencyDollarIcon className=\"size-3.5\" aria-hidden />\n            <span>{costUsd.toFixed(4)}</span>\n          </span>\n        )}\n      </header>\n\n      {/* Body */}\n      <div className=\"grid gap-4 lg:grid-cols-[300px_1fr]\">\n        {/* Left: Timeline */}\n        <section aria-label=\"Run timeline\">\n          <h2 className=\"mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground\">\n            Timeline\n          </h2>\n          <div className=\"rounded-lg border bg-card\">\n            <Timeline events={events} maxHeight={500} />\n          </div>\n        </section>\n\n        {/* Right: Logs + Output */}\n        <section aria-label=\"Run output\">\n          <Tabs defaultValue=\"logs\" className=\"gap-0\">\n            <TabsList variant=\"line\" className=\"mb-3\">\n              <TabsTrigger value=\"logs\">Logs</TabsTrigger>\n              <TabsTrigger value=\"output\">Output</TabsTrigger>\n            </TabsList>\n            <TabsContent value=\"logs\">\n              <div\n                className=\"overflow-auto rounded-lg border bg-card\"\n                style={{ maxHeight: 500 }}\n              >\n                <LogViewer lines={logs} />\n              </div>\n            </TabsContent>\n            <TabsContent value=\"output\">\n              <div className=\"rounded-lg border bg-card\">\n                <JsonViewer data={output} maxHeight={500} defaultExpanded={2} />\n              </div>\n            </TabsContent>\n          </Tabs>\n        </section>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/run-detail.tsx"
+    }
+  ],
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

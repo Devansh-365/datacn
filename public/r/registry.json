@@ -1,0 +1,434 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "datacn",
+  "homepage": "https://datacn.dev",
+  "items": [
+    {
+      "name": "adapter-apify",
+      "type": "registry:lib",
+      "title": "Apify Adapter",
+      "description": "Maps Apify actor run objects, dataset items, and input schemas to datacn component props. Pure functions, no vendor SDK required.",
+      "registryDependencies": [
+        "https://datacn.dev/r/run-status-badge.json",
+        "https://datacn.dev/r/timeline.json",
+        "https://datacn.dev/r/crawl-progress.json",
+        "https://datacn.dev/r/cost-breakdown.json",
+        "https://datacn.dev/r/credit-meter.json",
+        "https://datacn.dev/r/runs-table.json",
+        "https://datacn.dev/r/dataset-table.json",
+        "https://datacn.dev/r/input-schema-form.json"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/lib/apify.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "categories": [
+        "adapters",
+        "apify"
+      ]
+    },
+    {
+      "name": "cost-breakdown",
+      "type": "registry:ui",
+      "title": "Cost Breakdown",
+      "description": "Break a run's cost into line items, with a total at the bottom.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/datacn/ui/cost-breakdown.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "tables",
+        "monitoring"
+      ]
+    },
+    {
+      "name": "crawl-progress",
+      "type": "registry:ui",
+      "title": "Crawl Progress",
+      "description": "Show handled, queued and failed requests with a live rate and an ETA.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/datacn/ui/crawl-progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "monitoring"
+      ]
+    },
+    {
+      "name": "credit-meter",
+      "type": "registry:ui",
+      "title": "Credit Meter",
+      "description": "Show how much of a plan or budget is used, and warn before it runs out.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/datacn/ui/credit-meter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "monitoring"
+      ]
+    },
+    {
+      "name": "cron-builder",
+      "type": "registry:ui",
+      "title": "Cron Builder",
+      "description": "Pick a schedule, read it in plain English and check the next five runs.",
+      "dependencies": [
+        "cron-parser",
+        "cronstrue",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/cron-builder.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "dataset-diff",
+      "type": "registry:ui",
+      "title": "Dataset Diff",
+      "description": "See what changed between two runs: added, removed and edited fields, side by side.",
+      "dependencies": [
+        "diff",
+        "@tanstack/react-virtual",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/dataset-diff.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "viewers",
+        "json"
+      ]
+    },
+    {
+      "name": "dataset-explorer",
+      "type": "registry:block",
+      "title": "Dataset Explorer",
+      "description": "Sortable, exportable dataset table with a side panel for inspecting the selected row as JSON.",
+      "registryDependencies": [
+        "https://datacn.dev/r/dataset-table.json",
+        "https://datacn.dev/r/json-viewer.json",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/blocks/dataset-explorer.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/dataset-explorer.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "dataset-table",
+      "type": "registry:ui",
+      "title": "Dataset Table",
+      "description": "Sort, filter and export scraped rows to CSV, JSON, JSONL or Excel.",
+      "dependencies": [
+        "@tanstack/react-virtual",
+        "papaparse",
+        "xlsx",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "dropdown-menu",
+        "input",
+        "checkbox",
+        "https://datacn.dev/r/export-menu.json"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/dataset-table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "tables"
+      ]
+    },
+    {
+      "name": "export-menu",
+      "type": "registry:ui",
+      "title": "Export Menu",
+      "description": "One menu that downloads any rows as CSV, JSON, JSONL or Excel.",
+      "dependencies": [
+        "papaparse",
+        "xlsx",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/export-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "tables",
+        "export"
+      ]
+    },
+    {
+      "name": "input-schema-form",
+      "type": "registry:ui",
+      "title": "Input Schema Form",
+      "description": "Turn a JSON Schema or Apify input schema into a validated settings form.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "select",
+        "switch",
+        "textarea",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/input-schema-form.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:ui",
+      "title": "JSON Viewer",
+      "description": "Browse any JSON payload as a tree, search it and copy the path to any value.",
+      "dependencies": [
+        "@tanstack/react-virtual",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/json-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "viewers",
+        "json"
+      ]
+    },
+    {
+      "name": "log-viewer",
+      "type": "registry:ui",
+      "title": "Log Viewer",
+      "description": "Follow live logs, filter by level and search for the line that broke.",
+      "dependencies": [
+        "@tanstack/react-virtual",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/log-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "viewers"
+      ]
+    },
+    {
+      "name": "run-detail",
+      "type": "registry:block",
+      "title": "Run Detail",
+      "description": "Full-page section for a single actor run: status header, event timeline, log viewer and JSON output in tabs.",
+      "registryDependencies": [
+        "https://datacn.dev/r/run-status-badge.json",
+        "https://datacn.dev/r/timeline.json",
+        "https://datacn.dev/r/log-viewer.json",
+        "https://datacn.dev/r/json-viewer.json",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/blocks/run-detail.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/run-detail.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "run-status-badge",
+      "type": "registry:ui",
+      "title": "Run Status Badge",
+      "description": "A badge for every run state, with an icon and a label so it reads without color.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/datacn/ui/run-status-badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "monitoring"
+      ]
+    },
+    {
+      "name": "runs-table",
+      "type": "registry:ui",
+      "title": "Runs Table",
+      "description": "List past runs with status, duration, item count and cost.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "https://datacn.dev/r/dataset-table.json",
+        "https://datacn.dev/r/run-status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/runs-table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "tables",
+        "monitoring"
+      ]
+    },
+    {
+      "name": "source-vs-extracted",
+      "type": "registry:ui",
+      "title": "Source vs Extracted",
+      "description": "Put the page screenshot next to the extracted fields so anyone can check the data against the source.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/datacn/ui/source-vs-extracted.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "viewers"
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Show each step of a run in order, with its status and timing.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/datacn/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "monitoring"
+      ]
+    },
+    {
+      "name": "url-list-input",
+      "type": "registry:ui",
+      "title": "URL List Input",
+      "description": "Paste a pile of URLs and catch duplicates and typos before the crawl starts.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/url-list-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "usage-overview",
+      "type": "registry:block",
+      "title": "Usage Overview",
+      "description": "Budget meters, cost breakdown table and recent runs list for a single billing period.",
+      "registryDependencies": [
+        "https://datacn.dev/r/credit-meter.json",
+        "https://datacn.dev/r/cost-breakdown.json",
+        "https://datacn.dev/r/runs-table.json"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/blocks/usage-overview.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/usage-overview.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    }
+  ]
+}
