@@ -1,0 +1,51 @@
+url,title,brand,category,price,currency,inStock,rating,reviews,scrapedAt
+https://shop.example.com/p/1000,Arc desk lamp,Northwood,storage,163.55,USD,true,3.2,2194,2026-12-11T09:01:23.000Z
+https://shop.example.com/p/1001,Oak standing desk,Atelier,desks,284.74,USD,false,3.9,286,2026-12-11T09:03:05.000Z
+https://shop.example.com/p/1002,Mesh office chair,Lumen,accessories,269.89,USD,false,3.5,2387,2026-12-11T09:00:36.000Z
+https://shop.example.com/p/1003,Linen floor lamp,Lumen,desks,286.03,USD,false,4.6,1186,2026-12-11T09:06:09.000Z
+https://shop.example.com/p/1004,Walnut monitor stand,Atelier,chairs,265.04,USD,true,4.3,422,2026-12-11T09:09:36.000Z
+https://shop.example.com/p/1005,Brass pendant light,Ergon,lighting,311.01,USD,true,3.2,244,2026-12-11T09:09:13.000Z
+https://shop.example.com/p/1006,Cable tray,Atelier,storage,244.32,USD,true,3.9,1856,2026-12-11T09:05:19.000Z
+https://shop.example.com/p/1007,Ergo footrest,Northwood,desks,128.26,USD,false,3.6,2027,2026-12-11T09:14:21.000Z
+https://shop.example.com/p/1008,LED strip kit,Ergon,accessories,353.38,USD,true,3.3,1712,2026-12-11T09:02:48.000Z
+https://shop.example.com/p/1009,Pine bookshelf,Fjord,storage,172.08,USD,false,4.3,2285,2026-12-11T09:09:50.000Z
+https://shop.example.com/p/1010,Task light mini,Ergon,chairs,421.72,USD,true,4.2,2375,2026-12-11T09:12:29.000Z
+https://shop.example.com/p/1011,Glass desk,Lumen,chairs,44.18,USD,true,4.3,248,2026-12-11T09:11:44.000Z
+https://shop.example.com/p/1012,Bamboo laptop riser,Atelier,storage,156.9,USD,true,3.8,1421,2026-12-11T09:00:29.000Z
+https://shop.example.com/p/1013,Velvet stool,Atelier,lighting,178.36,USD,true,3.5,1177,2026-12-11T09:02:47.000Z
+https://shop.example.com/p/1014,Clamp lamp,Fjord,storage,127.88,USD,false,3.9,2250,2026-12-11T09:04:56.000Z
+https://shop.example.com/p/1015,Corner desk,Fjord,accessories,76.08,USD,true,3.8,1469,2026-12-11T09:10:56.000Z
+https://shop.example.com/p/1016,Swivel chair,Northwood,desks,190.05,USD,false,3.4,955,2026-12-11T09:00:31.000Z
+https://shop.example.com/p/1017,Wall sconce,Northwood,chairs,400.95,USD,true,3.4,2189,2026-12-11T09:05:39.000Z
+https://shop.example.com/p/1018,Drawer unit,Northwood,accessories,277.05,USD,true,4.3,221,2026-12-11T09:07:57.000Z
+https://shop.example.com/p/1019,Acoustic panel,Atelier,storage,419.62,USD,true,3.8,1972,2026-12-11T09:10:25.000Z
+https://shop.example.com/p/1020,Arc desk lamp v2,Lumen,desks,41.13,USD,true,3.3,215,2026-12-11T09:01:00.000Z
+https://shop.example.com/p/1021,Oak standing desk v2,Atelier,lighting,277.25,USD,true,4.2,288,2026-12-11T09:13:13.000Z
+https://shop.example.com/p/1022,Mesh office chair v2,Northwood,chairs,299.38,USD,true,4.2,1942,2026-12-11T09:01:07.000Z
+https://shop.example.com/p/1023,Linen floor lamp v2,Fjord,storage,409.3,USD,true,3.3,418,2026-12-11T09:11:21.000Z
+https://shop.example.com/p/1024,Walnut monitor stand v2,Fjord,desks,358.48,USD,true,3.5,2163,2026-12-11T09:05:09.000Z
+https://shop.example.com/p/1025,Brass pendant light v2,Lumen,accessories,334.95,USD,true,4.3,372,2026-12-11T09:11:54.000Z
+https://shop.example.com/p/1026,Cable tray v2,Ergon,desks,134.2,USD,true,3.5,2218,2026-12-11T09:12:32.000Z
+https://shop.example.com/p/1027,Ergo footrest v2,Northwood,accessories,166.28,USD,true,4.9,799,2026-12-11T09:12:15.000Z
+https://shop.example.com/p/1028,LED strip kit v2,Northwood,desks,394.98,USD,true,3.7,118,2026-12-11T09:00:50.000Z
+https://shop.example.com/p/1029,Pine bookshelf v2,Ergon,desks,142.77,USD,true,4.8,1831,2026-12-11T09:12:59.000Z
+https://shop.example.com/p/1030,Task light mini v2,Ergon,chairs,350.42,USD,false,3.3,1925,2026-12-11T09:03:21.000Z
+https://shop.example.com/p/1031,Glass desk v2,Atelier,accessories,107.65,USD,true,4,1409,2026-12-11T09:12:41.000Z
+https://shop.example.com/p/1032,Bamboo laptop riser v2,Lumen,storage,51.68,USD,true,4.5,1958,2026-12-11T09:14:11.000Z
+https://shop.example.com/p/1033,Velvet stool v2,Ergon,lighting,215.08,USD,true,4.8,1621,2026-12-11T09:07:25.000Z
+https://shop.example.com/p/1034,Clamp lamp v2,Lumen,desks,359.89,USD,false,3.3,619,2026-12-11T09:09:57.000Z
+https://shop.example.com/p/1035,Corner desk v2,Northwood,accessories,229.79,USD,true,4.9,1435,2026-12-11T09:02:35.000Z
+https://shop.example.com/p/1036,Swivel chair v2,Lumen,lighting,268.6,USD,true,4.4,420,2026-12-11T09:08:47.000Z
+https://shop.example.com/p/1037,Wall sconce v2,Fjord,desks,448.94,USD,true,3.5,1031,2026-12-11T09:03:18.000Z
+https://shop.example.com/p/1038,Drawer unit v2,Atelier,chairs,246.54,USD,true,3.9,536,2026-12-11T09:00:58.000Z
+https://shop.example.com/p/1039,Acoustic panel v2,Fjord,accessories,358.28,USD,true,4,2054,2026-12-11T09:02:34.000Z
+https://shop.example.com/p/1040,Arc desk lamp v3,Atelier,lighting,83.06,USD,true,4.5,16,2026-12-11T09:12:51.000Z
+https://shop.example.com/p/1041,Oak standing desk v3,Northwood,storage,82.11,USD,true,3.3,252,2026-12-11T09:05:43.000Z
+https://shop.example.com/p/1042,Mesh office chair v3,Atelier,storage,254.59,USD,true,3.3,2294,2026-12-11T09:00:15.000Z
+https://shop.example.com/p/1043,Linen floor lamp v3,Lumen,lighting,101.53,USD,true,4.1,259,2026-12-11T09:07:20.000Z
+https://shop.example.com/p/1044,Walnut monitor stand v3,Atelier,accessories,298.66,USD,true,4.3,1852,2026-12-11T09:08:34.000Z
+https://shop.example.com/p/1045,Brass pendant light v3,Atelier,desks,389.85,USD,true,4.7,1063,2026-12-11T09:14:35.000Z
+https://shop.example.com/p/1046,Cable tray v3,Northwood,storage,429.81,USD,false,3.3,1810,2026-12-11T09:05:04.000Z
+https://shop.example.com/p/1047,Ergo footrest v3,Fjord,lighting,326.1,USD,true,3.6,501,2026-12-11T09:14:49.000Z
+https://shop.example.com/p/1048,LED strip kit v3,Ergon,desks,84.28,USD,true,3.3,1915,2026-12-11T09:03:47.000Z
+https://shop.example.com/p/1049,Pine bookshelf v3,Fjord,storage,457.77,USD,false,4.3,916,2026-12-11T09:02:45.000Z

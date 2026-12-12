@@ -1,0 +1,23 @@
+{
+  "id": "prod-7291",
+  "url": "https://shop.example.com/p/7291",
+  "title": "Mesh Office Chair",
+  "brand": "Lumen",
+  "category": "seating",
+  "currency": "USD",
+  "images": [
+    "https://cdn.example.com/p/7291/main.jpg",
+    "https://cdn.example.com/p/7291/side.jpg"
+  ],
+  "inStock": true,
+  "price": 349.00,
+  "rating": 4.5,
+  "reviews": 1203,
+  "scrapedAt": "2026-12-01T08:00:00.000Z",
+  "specs": {
+    "adjustable_height": true,
+    "color": "Black",
+    "material": "Mesh + Steel",
+    "weight_kg": 15.2
+  }
+}

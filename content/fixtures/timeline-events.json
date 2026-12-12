@@ -1,0 +1,98 @@
+[
+  {
+    "id": "evt-01",
+    "timestamp": "2026-12-11T08:00:00.000Z",
+    "title": "Run queued",
+    "description": "Actor run entered the queue.",
+    "status": "info",
+    "metadata": { "queue_position": 3, "trigger": "SCHEDULER" }
+  },
+  {
+    "id": "evt-02",
+    "timestamp": "2026-12-11T08:00:04.112Z",
+    "title": "Run started",
+    "description": "Worker allocated and actor container booting.",
+    "status": "info",
+    "metadata": { "worker_id": "w-eu-0847", "memory_mb": 4096 }
+  },
+  {
+    "id": "evt-03",
+    "timestamp": "2026-12-11T08:00:09.330Z",
+    "title": "Proxy pool ready",
+    "description": "14 residential proxies assigned from the EU pool.",
+    "status": "success",
+    "metadata": { "pool": "RESIDENTIAL_EU", "proxies": 14, "country": "DE" }
+  },
+  {
+    "id": "evt-04",
+    "timestamp": "2026-12-11T08:00:21.880Z",
+    "title": "Crawl started",
+    "description": "Request queue initialized with 1,200 seed URLs.",
+    "status": "info",
+    "metadata": { "seed_urls": 1200, "concurrency": 10 }
+  },
+  {
+    "id": "evt-05",
+    "timestamp": "2026-12-11T08:01:14.005Z",
+    "title": "First items pushed",
+    "description": "Initial batch of 50 items saved to the dataset.",
+    "status": "success",
+    "metadata": { "items_saved": 50, "dataset_id": "ds-aBcD1234" }
+  },
+  {
+    "id": "evt-06",
+    "timestamp": "2026-12-11T08:04:30.210Z",
+    "title": "Retry spike detected",
+    "description": "18% of requests retrying; possible rate limiting.",
+    "status": "warning",
+    "metadata": { "retry_rate_pct": 18, "threshold_pct": 10 }
+  },
+  {
+    "id": "evt-07",
+    "timestamp": "2026-12-11T08:05:11.900Z",
+    "title": "403 errors on CDN edge",
+    "description": "Target CDN returning 403 for 32 requests. Rotating proxies.",
+    "status": "error",
+    "metadata": { "error_code": 403, "affected_urls": 32, "action": "proxy_rotate" }
+  },
+  {
+    "id": "evt-08",
+    "timestamp": "2026-12-11T08:05:45.400Z",
+    "title": "Proxy rotation complete",
+    "description": "Switched to backup pool. Error rate back to 2%.",
+    "status": "success",
+    "metadata": { "new_pool": "DATACENTER_US", "error_rate_pct": 2 }
+  },
+  {
+    "id": "evt-09",
+    "timestamp": "2026-12-11T08:11:00.000Z",
+    "title": "75% complete",
+    "description": "900 of 1,200 URLs processed at 112 req/min.",
+    "status": "running",
+    "metadata": { "handled": 900, "total": 1200, "rate_per_min": 112 }
+  },
+  {
+    "id": "evt-10",
+    "timestamp": "2026-12-11T08:14:10.500Z",
+    "title": "Dataset export started",
+    "description": "Exporting 1,272 items to CSV and JSON.",
+    "status": "info",
+    "metadata": { "formats": ["csv", "json"], "item_count": 1272 }
+  },
+  {
+    "id": "evt-11",
+    "timestamp": "2026-12-11T08:14:38.200Z",
+    "title": "Dataset export complete",
+    "description": "Files available in the key-value store.",
+    "status": "success",
+    "metadata": { "csv_size_kb": 892, "json_size_kb": 1104 }
+  },
+  {
+    "id": "evt-12",
+    "timestamp": "2026-12-11T08:14:41.870Z",
+    "title": "Run succeeded",
+    "description": "Total 1,284 requests: 1,272 succeeded, 12 failed.",
+    "status": "success",
+    "metadata": { "total_requests": 1284, "succeeded": 1272, "failed": 12, "duration_secs": 877 }
+  }
+]

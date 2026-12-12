@@ -1,0 +1,82 @@
+{
+  "id": "a8f3k2Lq9WmZ",
+  "actId": "getascraper~product-scraper",
+  "status": "SUCCEEDED",
+  "statusMessage": "Finished! Total 1,284 requests: 1,272 succeeded, 12 failed.",
+  "startedAt": "2026-12-11T09:00:04.112Z",
+  "finishedAt": "2026-12-11T09:14:41.870Z",
+  "buildNumber": "1.4.22",
+  "meta": {
+    "origin": "SCHEDULER",
+    "userAgent": "ApifyClient/2.9.0"
+  },
+  "options": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 4096,
+    "diskMbytes": 8192
+  },
+  "stats": {
+    "inputBodyLen": 412,
+    "restartCount": 0,
+    "resurrectCount": 0,
+    "memAvgBytes": 812351488,
+    "memMaxBytes": 1630240768,
+    "cpuAvgUsage": 41.8,
+    "netRxBytes": 218845120,
+    "netTxBytes": 9182311,
+    "durationMillis": 877758,
+    "runTimeSecs": 877.758,
+    "computeUnits": 0.975
+  },
+  "usageTotalUsd": 2.1129,
+  "usage": {
+    "ACTOR_COMPUTE_UNITS": 0.975,
+    "DATASET_WRITES": 1284,
+    "REQUEST_QUEUE_READS": 2611,
+    "REQUEST_QUEUE_WRITES": 1301,
+    "PROXY_RESIDENTIAL_TRANSFER_GBYTES": 0.21
+  },
+  "usageUsd": {
+    "ACTOR_COMPUTE_UNITS": 0.39,
+    "DATASET_WRITES": 0.0064,
+    "REQUEST_QUEUE_READS": 0.0104,
+    "REQUEST_QUEUE_WRITES": 0.0261,
+    "PROXY_RESIDENTIAL_TRANSFER_GBYTES": 1.68
+  },
+  "defaultDatasetId": "dS7nWq2xYpLm",
+  "defaultKeyValueStoreId": "kV3pQ8sTzR1a",
+  "defaultRequestQueueId": "rQ9mN2bVc4Xe",
+  "input": {
+    "startUrls": [
+      {
+        "url": "https://shop.example.com/c/lighting"
+      },
+      {
+        "url": "https://shop.example.com/c/desks"
+      }
+    ],
+    "maxRequestsPerCrawl": 1500,
+    "maxConcurrency": 20,
+    "proxyConfiguration": {
+      "useApifyProxy": true,
+      "apifyProxyGroups": [
+        "RESIDENTIAL"
+      ]
+    },
+    "extendOutputFunction": null
+  },
+  "crawler": {
+    "requestsFinished": 1272,
+    "requestsFailed": 12,
+    "requestsRetries": 37,
+    "requestsFailedPerMinute": 0.82,
+    "requestsFinishedPerMinute": 86.9,
+    "requestAvgFinishedDurationMillis": 1840,
+    "retryHistogram": [
+      1235,
+      30,
+      7
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+[
+  { "id": "run_01", "actorName": "apify/web-scraper", "status": "SUCCEEDED", "startedAt": "2026-12-11T07:00:00.000Z", "finishedAt": "2026-12-11T07:04:23.000Z", "durationMs": 263000, "itemCount": 1842, "costUsd": 0.42 },
+  { "id": "run_02", "actorName": "apify/cheerio-scraper", "status": "RUNNING", "startedAt": "2026-12-11T07:12:00.000Z", "finishedAt": null, "durationMs": null, "itemCount": 503, "costUsd": 0.11 },
+  { "id": "run_03", "actorName": "apify/playwright-scraper", "status": "FAILED", "startedAt": "2026-12-11T06:30:00.000Z", "finishedAt": "2026-12-11T06:31:04.000Z", "durationMs": 64000, "itemCount": 0, "costUsd": 0.02 },
+  { "id": "run_04", "actorName": "apify/web-scraper", "status": "SUCCEEDED", "startedAt": "2026-12-11T05:00:00.000Z", "finishedAt": "2026-12-11T05:12:11.000Z", "durationMs": 731000, "itemCount": 5200, "costUsd": 1.18 },
+  { "id": "run_05", "actorName": "my-org/product-scraper", "status": "TIMED_OUT", "startedAt": "2026-12-10T23:00:00.000Z", "finishedAt": "2026-12-11T00:00:00.000Z", "durationMs": 3600000, "itemCount": 312, "costUsd": 0.73 },
+  { "id": "run_06", "actorName": "apify/google-maps-scraper", "status": "SUCCEEDED", "startedAt": "2026-12-10T20:15:00.000Z", "finishedAt": "2026-12-10T20:19:47.000Z", "durationMs": 287000, "itemCount": 980, "costUsd": 0.55 },
+  { "id": "run_07", "actorName": "apify/instagram-scraper", "status": "ABORTED", "startedAt": "2026-12-10T18:00:00.000Z", "finishedAt": "2026-12-10T18:03:30.000Z", "durationMs": 210000, "itemCount": 150, "costUsd": 0.09 },
+  { "id": "run_08", "actorName": "apify/web-scraper", "status": "SUCCEEDED", "startedAt": "2026-12-10T14:00:00.000Z", "finishedAt": "2026-12-10T14:06:55.000Z", "durationMs": 415000, "itemCount": 2700, "costUsd": 0.61 },
+  { "id": "run_09", "actorName": "my-org/product-scraper", "status": "SUCCEEDED", "startedAt": "2026-12-10T12:00:00.000Z", "finishedAt": "2026-12-10T12:08:30.000Z", "durationMs": 510000, "itemCount": 1550, "costUsd": 0.49 },
+  { "id": "run_10", "actorName": "apify/playwright-scraper", "status": "FAILED", "startedAt": "2026-12-10T10:45:00.000Z", "finishedAt": "2026-12-10T10:45:22.000Z", "durationMs": 22000, "itemCount": 0, "costUsd": 0.01 },
+  { "id": "run_11", "actorName": "apify/google-maps-scraper", "status": "SUCCEEDED", "startedAt": "2026-12-10T08:00:00.000Z", "finishedAt": "2026-12-10T08:11:30.000Z", "durationMs": 690000, "itemCount": 4100, "costUsd": 1.02 },
+  { "id": "run_12", "actorName": "apify/cheerio-scraper", "status": "READY", "startedAt": null, "finishedAt": null, "durationMs": null, "itemCount": 0, "costUsd": 0 }
+]

@@ -1,0 +1,23 @@
+{
+  "name": "adapter-apify",
+  "type": "registry:lib",
+  "title": "Apify Adapter",
+  "description": "Maps Apify actor run objects, dataset items, and input schemas to datacn component props. Pure functions, no vendor SDK required.",
+  "registryDependencies": [
+    "https://datacn.dev/r/run-status-badge.json",
+    "https://datacn.dev/r/timeline.json",
+    "https://datacn.dev/r/crawl-progress.json",
+    "https://datacn.dev/r/cost-breakdown.json",
+    "https://datacn.dev/r/credit-meter.json",
+    "https://datacn.dev/r/runs-table.json",
+    "https://datacn.dev/r/dataset-table.json",
+    "https://datacn.dev/r/input-schema-form.json"
+  ],
+  "files": [
+    {
+      "path": "registry/datacn/lib/apify.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "categories": ["adapters", "apify"]
+}

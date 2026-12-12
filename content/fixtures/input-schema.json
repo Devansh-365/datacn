@@ -1,0 +1,92 @@
+{
+  "title": "Web Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "URLs the crawler will visit first.",
+      "editor": "requestListSources",
+      "prefill": [{ "url": "https://example.com" }],
+      "sectionCaption": "Target",
+      "sectionDescription": "Define where the crawler starts and how deep it follows links."
+    },
+    "maxPages": {
+      "title": "Max pages",
+      "type": "integer",
+      "description": "Maximum number of pages to crawl. Set to 0 for unlimited.",
+      "minimum": 0,
+      "maximum": 10000,
+      "prefill": 100,
+      "sectionCaption": "Target"
+    },
+    "crawlDepth": {
+      "title": "Crawl depth",
+      "type": "integer",
+      "description": "How deep to follow links from start URLs.",
+      "minimum": 1,
+      "maximum": 10,
+      "prefill": 2,
+      "sectionCaption": "Target"
+    },
+    "includeGlobs": {
+      "title": "Include URL patterns",
+      "type": "array",
+      "description": "Only crawl URLs matching these glob patterns. Leave empty to crawl everything.",
+      "editor": "stringList",
+      "prefill": [],
+      "sectionCaption": "Filtering"
+    },
+    "excludeGlobs": {
+      "title": "Exclude URL patterns",
+      "type": "array",
+      "description": "Skip URLs matching these glob patterns.",
+      "editor": "stringList",
+      "prefill": [],
+      "sectionCaption": "Filtering"
+    },
+    "outputFormat": {
+      "title": "Output format",
+      "type": "string",
+      "description": "Format for exported data.",
+      "enum": ["json", "csv", "jsonl", "xml"],
+      "enumTitles": ["JSON", "CSV", "JSON Lines", "XML"],
+      "prefill": "json",
+      "sectionCaption": "Output"
+    },
+    "verboseLogging": {
+      "title": "Verbose logging",
+      "type": "boolean",
+      "description": "Print detailed logs during the run. Useful for debugging.",
+      "prefill": false,
+      "sectionCaption": "Output"
+    },
+    "proxyConfig": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Proxy settings as a JSON object. Set to {} to disable.",
+      "editor": "json",
+      "prefill": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"] },
+      "sectionCaption": "Advanced"
+    },
+    "requestTimeout": {
+      "title": "Request timeout (ms)",
+      "type": "integer",
+      "description": "Maximum time to wait for a page to load in milliseconds.",
+      "minimum": 1000,
+      "maximum": 60000,
+      "prefill": 30000,
+      "sectionCaption": "Advanced"
+    },
+    "waitForSelector": {
+      "title": "Wait for CSS selector",
+      "type": "string",
+      "description": "Wait for this CSS selector before extracting data. Leave empty to disable.",
+      "editor": "textfield",
+      "prefill": "",
+      "sectionCaption": "Advanced"
+    }
+  },
+  "required": ["startUrls"]
+}

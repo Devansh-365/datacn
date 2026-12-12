@@ -1,0 +1,8 @@
+[
+  { "label": "Compute units", "quantity": 128.4, "unit": "CU", "unitCost": 0.004, "subtotal": 0.5136 },
+  { "label": "Dataset writes", "quantity": 48200, "unit": "rows", "unitCost": 0.000002, "subtotal": 0.0964 },
+  { "label": "Dataset reads", "quantity": 23100, "unit": "rows", "unitCost": 0.000001, "subtotal": 0.0231 },
+  { "label": "Residential proxy", "quantity": 1.84, "unit": "GB", "unitCost": 8.0, "subtotal": 14.72 },
+  { "label": "Request queue ops", "quantity": 51200, "unit": "ops", "unitCost": 0.000004, "subtotal": 0.2048 },
+  { "label": "Key-value store writes", "quantity": 320, "unit": "writes", "unitCost": 0.0001, "subtotal": 0.032 }
+]
