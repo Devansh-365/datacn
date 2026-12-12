@@ -1,0 +1,23 @@
+{
+  "name": "runs-table",
+  "type": "registry:ui",
+  "title": "Runs Table",
+  "description": "List past runs with status, duration, item count and cost.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "https://datacn.dev/r/dataset-table.json",
+    "https://datacn.dev/r/run-status-badge.json"
+  ],
+  "files": [
+    {
+      "path": "registry/datacn/ui/runs-table.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "tables",
+    "monitoring"
+  ]
+}

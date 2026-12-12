@@ -1,0 +1,12 @@
+{
+  "name": "cost-breakdown",
+  "type": "registry:ui",
+  "title": "Cost Breakdown",
+  "description": "Break a run's cost into line items, with a total at the bottom.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    { "path": "registry/datacn/ui/cost-breakdown.tsx", "type": "registry:ui" }
+  ],
+  "categories": ["tables", "monitoring"]
+}

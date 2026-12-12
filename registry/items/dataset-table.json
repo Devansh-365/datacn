@@ -1,0 +1,12 @@
+{
+  "name": "dataset-table",
+  "type": "registry:ui",
+  "title": "Dataset Table",
+  "description": "Sort, filter and export scraped rows to CSV, JSON, JSONL or Excel.",
+  "dependencies": ["@tanstack/react-virtual", "papaparse", "xlsx", "@phosphor-icons/react"],
+  "registryDependencies": ["table", "button", "dropdown-menu", "input", "checkbox", "https://datacn.dev/r/export-menu.json"],
+  "files": [
+    { "path": "registry/datacn/ui/dataset-table.tsx", "type": "registry:ui" }
+  ],
+  "categories": ["tables"]
+}
