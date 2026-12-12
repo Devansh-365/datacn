@@ -1,0 +1,10 @@
+{
+  "name": "url-list-input",
+  "type": "registry:ui",
+  "title": "URL List Input",
+  "description": "Paste a pile of URLs and catch duplicates and typos before the crawl starts.",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["textarea"],
+  "files": [{ "path": "registry/datacn/ui/url-list-input.tsx", "type": "registry:ui" }],
+  "categories": ["forms"]
+}
