@@ -1,0 +1,19 @@
+{
+  "name": "usage-overview",
+  "type": "registry:block",
+  "title": "Usage Overview",
+  "description": "Budget meters, cost breakdown table and recent runs list for a single billing period.",
+  "registryDependencies": [
+    "https://datacn.dev/r/credit-meter.json",
+    "https://datacn.dev/r/cost-breakdown.json",
+    "https://datacn.dev/r/runs-table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/datacn/blocks/usage-overview.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/usage-overview.tsx"
+    }
+  ],
+  "categories": ["blocks"]
+}

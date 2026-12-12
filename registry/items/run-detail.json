@@ -1,0 +1,26 @@
+{
+  "name": "run-detail",
+  "type": "registry:block",
+  "title": "Run Detail",
+  "description": "Full-page section for a single actor run: status header, event timeline, log viewer and JSON output in tabs.",
+  "registryDependencies": [
+    "https://datacn.dev/r/run-status-badge.json",
+    "https://datacn.dev/r/timeline.json",
+    "https://datacn.dev/r/log-viewer.json",
+    "https://datacn.dev/r/json-viewer.json",
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "registry/datacn/blocks/run-detail.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/run-detail.tsx"
+    }
+  ],
+  "categories": [
+    "blocks"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react"
+  ]
+}
