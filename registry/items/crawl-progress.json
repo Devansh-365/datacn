@@ -1,0 +1,10 @@
+{
+  "name": "crawl-progress",
+  "type": "registry:ui",
+  "title": "Crawl Progress",
+  "description": "Show handled, queued and failed requests with a live rate and an ETA.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [{ "path": "registry/datacn/ui/crawl-progress.tsx", "type": "registry:ui" }],
+  "categories": ["monitoring"]
+}

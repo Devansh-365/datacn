@@ -1,0 +1,10 @@
+{
+  "name": "run-status-badge",
+  "type": "registry:ui",
+  "title": "Run Status Badge",
+  "description": "A badge for every run state, with an icon and a label so it reads without color.",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": [],
+  "files": [{ "path": "registry/datacn/ui/run-status-badge.tsx", "type": "registry:ui" }],
+  "categories": ["monitoring"]
+}
