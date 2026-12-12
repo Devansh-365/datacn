@@ -1,0 +1,10 @@
+{
+  "name": "source-vs-extracted",
+  "type": "registry:ui",
+  "title": "Source vs Extracted",
+  "description": "Put the page screenshot next to the extracted fields so anyone can check the data against the source.",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": [],
+  "files": [{ "path": "registry/datacn/ui/source-vs-extracted.tsx", "type": "registry:ui" }],
+  "categories": ["viewers"]
+}

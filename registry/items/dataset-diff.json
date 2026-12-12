@@ -1,0 +1,10 @@
+{
+  "name": "dataset-diff",
+  "type": "registry:ui",
+  "title": "Dataset Diff",
+  "description": "See what changed between two runs: added, removed and edited fields, side by side.",
+  "dependencies": ["diff", "@tanstack/react-virtual", "@phosphor-icons/react"],
+  "registryDependencies": ["button"],
+  "files": [{ "path": "registry/datacn/ui/dataset-diff.tsx", "type": "registry:ui" }],
+  "categories": ["viewers", "json"]
+}

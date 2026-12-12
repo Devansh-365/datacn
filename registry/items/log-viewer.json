@@ -1,0 +1,10 @@
+{
+  "name": "log-viewer",
+  "type": "registry:ui",
+  "title": "Log Viewer",
+  "description": "Follow live logs, filter by level and search for the line that broke.",
+  "dependencies": ["@tanstack/react-virtual", "@phosphor-icons/react"],
+  "registryDependencies": ["button", "input"],
+  "files": [{ "path": "registry/datacn/ui/log-viewer.tsx", "type": "registry:ui" }],
+  "categories": ["viewers"]
+}
