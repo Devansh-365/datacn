@@ -1,5 +1,6 @@
 import { ListIcon } from "@phosphor-icons/react/ssr"
 import { Logo } from "./logo"
+import { ByGetAScraper } from "./by-getascraper"
 import { ThemeToggle } from "./theme-toggle"
 import { GithubIcon } from "./icons"
 import { CommandMenuTrigger } from "./command-menu"
@@ -18,7 +19,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 backdrop-blur-xl">
       <div className="container-page flex h-14 items-center gap-6">
-        <Logo />
+        <div className="flex items-center gap-3">
+          <Logo />
+          <span aria-hidden className="hidden h-4 w-px bg-border sm:block" />
+          <ByGetAScraper className="hidden sm:inline-flex" />
+        </div>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           <NavLinks items={nav} />
         </nav>

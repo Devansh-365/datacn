@@ -7,7 +7,7 @@ Open source shadcn components for data pipeline and scraping apps. Install any c
 Add the registry to `components.json` once:
 
 ```json
-{ "registries": { "@datacn": "https://datacn.dev/r/{name}.json" } }
+{ "registries": { "@datacn": "https://ui.getascraper.com/r/{name}.json" } }
 ```
 
 Then install by name in any project that already has shadcn set up:
@@ -19,7 +19,7 @@ npx shadcn@latest add @datacn/json-viewer
 Or use the direct URL without any configuration:
 
 ```bash
-npx shadcn@latest add https://datacn.dev/r/json-viewer.json
+npx shadcn@latest add https://ui.getascraper.com/r/json-viewer.json
 ```
 
 ## MCP configuration
@@ -29,7 +29,7 @@ Add the `@datacn` namespace to your project's `components.json` so the CLI resol
 ```json
 {
   "registries": {
-    "@datacn": "https://datacn.dev/r/{name}.json"
+    "@datacn": "https://ui.getascraper.com/r/{name}.json"
   }
 }
 ```
@@ -39,20 +39,20 @@ Add the `@datacn` namespace to your project's `components.json` so the CLI resol
 The full catalog is at:
 
 ```
-https://datacn.dev/r/registry.json
+https://ui.getascraper.com/r/registry.json
 ```
 
 Each item is at:
 
 ```
-https://datacn.dev/r/<name>.json
+https://ui.getascraper.com/r/<name>.json
 ```
 
 ## Machine-readable docs
 
 ```
-https://datacn.dev/llms.txt        component list with one-line descriptions
-https://datacn.dev/llms-full.txt   full props, usage, and when-to-use for every component
+https://ui.getascraper.com/llms.txt        component list with one-line descriptions
+https://ui.getascraper.com/llms-full.txt   full props, usage, and when-to-use for every component
 ```
 
 ## Available components

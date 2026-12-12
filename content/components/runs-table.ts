@@ -9,7 +9,7 @@ export const meta: ComponentMeta = {
   wave: 2,
   files: ["registry/datacn/ui/runs-table.tsx"],
   dependencies: ["@phosphor-icons/react"],
-  registryDependencies: ["https://datacn.dev/r/dataset-table.json"],
+  registryDependencies: ["https://ui.getascraper.com/r/dataset-table.json"],
   usage: `import { RunsTable } from "@/components/ui/runs-table"
 import type { Run } from "@/components/ui/runs-table"
 

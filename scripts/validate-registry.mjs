@@ -154,7 +154,7 @@ function checkImports(source, itemName, label, registryDeps, npmDeps) {
     if (spec.startsWith("@/registry/datacn/ui/")) {
       // e.g. @/registry/datacn/ui/json-viewer
       const depName = spec.replace("@/registry/datacn/ui/", "")
-      const expectedUrl = `https://datacn.dev/r/${depName}.json`
+      const expectedUrl = `https://ui.getascraper.com/r/${depName}.json`
 
       if (!knownNames.has(depName)) {
         fail(`${label}: imports "@/registry/datacn/ui/${depName}" but "${depName}" is not a known registry item`)

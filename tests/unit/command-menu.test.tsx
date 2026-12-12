@@ -80,7 +80,7 @@ vi.mock("@/content/types", () => ({
 }))
 
 vi.mock("@/lib/site", () => ({
-  site: { github: "https://github.com/datacn/datacn", url: "https://datacn.dev" },
+  site: { github: "https://github.com/datacn/datacn", url: "https://ui.getascraper.com" },
   installCommand: (slug: string) => `npx shadcn@latest add @datacn/${slug}`,
 }))
 

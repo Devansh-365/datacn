@@ -20,7 +20,7 @@ export function generateStaticParams() {
   return components.map((c) => ({ slug: c.slug }))
 }
 
-export async function generateMetadata({ params }: PageProps<"/components/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const c = getComponent(slug)
   if (!c) return {}
@@ -44,7 +44,7 @@ async function loadFiles(paths: string[]) {
   ).then((files) => files.filter((f) => f !== null))
 }
 
-export default async function ComponentPage({ params }: PageProps<"/components/[slug]">) {
+export default async function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const c = getComponent(slug)
   if (!c) notFound()

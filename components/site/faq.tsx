@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: "Can my coding agent install it?",
-    a: "Yes. Copy the prompt from any component page and paste it into Claude Code, Cursor or v0. Agents can also read datacn.dev/llms.txt to see every component.",
+    a: "Yes. Copy the prompt from any component page and paste it into Claude Code, Cursor or v0. Agents can also read ui.getascraper.com/llms.txt to see every component.",
   },
   {
     q: "Does it only work with Apify?",

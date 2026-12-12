@@ -8,13 +8,13 @@ export const meta = {
 
 const registriesSnippet = `{
   "registries": {
-    "@datacn": "https://datacn.dev/r/{name}.json"
+    "@datacn": "https://ui.getascraper.com/r/{name}.json"
   }
 }`
 
 const cliSnippet = `npx shadcn@latest add @datacn/json-viewer`
 
-const urlSnippet = `npx shadcn@latest add https://datacn.dev/r/json-viewer.json`
+const urlSnippet = `npx shadcn@latest add https://ui.getascraper.com/r/json-viewer.json`
 
 const updateSnippet = `npx shadcn@latest add @datacn/json-viewer`
 

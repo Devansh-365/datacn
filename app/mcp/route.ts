@@ -244,7 +244,7 @@ const handler = createMcpHandler(
             .enum(["cli", "url"])
             .optional()
             .describe(
-              "cli (default): uses @datacn/name namespace; url: uses https://datacn.dev/r/name.json"
+              "cli (default): uses @datacn/name namespace; url: uses https://ui.getascraper.com/r/name.json"
             ),
         }),
       },

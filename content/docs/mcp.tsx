@@ -174,7 +174,7 @@ export default function McpContent() {
               </code>{" "}
               to see which servers are connected and check the error message.
             </>,
-            "Corporate proxies sometimes block server-sent events. Ask your IT team to allowlist datacn.dev.",
+            "Corporate proxies sometimes block server-sent events. Ask your IT team to allowlist ui.getascraper.com.",
           ].map((item, i) => (
             <li key={i} className="flex gap-2.5">
               <span className="mt-1 size-1.5 shrink-0 rounded-full bg-border" />

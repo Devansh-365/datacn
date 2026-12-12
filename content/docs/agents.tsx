@@ -9,7 +9,7 @@ export const meta = {
 
 const mcpConfig = `{
   "registries": {
-    "@datacn": "https://datacn.dev/r/{name}.json"
+    "@datacn": "https://ui.getascraper.com/r/{name}.json"
   }
 }`
 
@@ -25,7 +25,7 @@ import { JsonViewer } from "@/components/ui/json-viewer"
 
 After installing, replace sample data with real data from this codebase.`
 
-const registryIndexUrl = `https://datacn.dev/r/registry.json`
+const registryIndexUrl = `https://ui.getascraper.com/r/registry.json`
 
 const cursorPrompt = `Add @datacn/json-viewer to show the API response in the debug panel.
 Install it, then render it in components/debug-panel.tsx.`
@@ -57,13 +57,13 @@ export default function AgentsContent() {
         <ul className="space-y-3 text-[14px] text-muted-foreground">
           <li>
             <code className="rounded-md bg-surface-raised px-1.5 py-0.5 font-mono text-[12.5px]">
-              https://datacn.dev/llms.txt
+              https://ui.getascraper.com/llms.txt
             </code>{" "}
             lists every component with a one-line description and install command.
           </li>
           <li>
             <code className="rounded-md bg-surface-raised px-1.5 py-0.5 font-mono text-[12.5px]">
-              https://datacn.dev/llms-full.txt
+              https://ui.getascraper.com/llms-full.txt
             </code>{" "}
             includes props, usage examples, and when-to-use guidance for every component.
           </li>

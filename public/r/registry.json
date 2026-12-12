@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "datacn",
-  "homepage": "https://datacn.dev",
+  "homepage": "https://ui.getascraper.com",
   "items": [
     {
       "name": "adapter-apify",
@@ -9,14 +9,14 @@
       "title": "Apify Adapter",
       "description": "Maps Apify actor run objects, dataset items, and input schemas to datacn component props. Pure functions, no vendor SDK required.",
       "registryDependencies": [
-        "https://datacn.dev/r/run-status-badge.json",
-        "https://datacn.dev/r/timeline.json",
-        "https://datacn.dev/r/crawl-progress.json",
-        "https://datacn.dev/r/cost-breakdown.json",
-        "https://datacn.dev/r/credit-meter.json",
-        "https://datacn.dev/r/runs-table.json",
-        "https://datacn.dev/r/dataset-table.json",
-        "https://datacn.dev/r/input-schema-form.json"
+        "https://ui.getascraper.com/r/run-status-badge.json",
+        "https://ui.getascraper.com/r/timeline.json",
+        "https://ui.getascraper.com/r/crawl-progress.json",
+        "https://ui.getascraper.com/r/cost-breakdown.json",
+        "https://ui.getascraper.com/r/credit-meter.json",
+        "https://ui.getascraper.com/r/runs-table.json",
+        "https://ui.getascraper.com/r/dataset-table.json",
+        "https://ui.getascraper.com/r/input-schema-form.json"
       ],
       "files": [
         {
@@ -137,8 +137,8 @@
       "title": "Dataset Explorer",
       "description": "Sortable, exportable dataset table with a side panel for inspecting the selected row as JSON.",
       "registryDependencies": [
-        "https://datacn.dev/r/dataset-table.json",
-        "https://datacn.dev/r/json-viewer.json",
+        "https://ui.getascraper.com/r/dataset-table.json",
+        "https://ui.getascraper.com/r/json-viewer.json",
         "button"
       ],
       "files": [
@@ -172,7 +172,7 @@
         "dropdown-menu",
         "input",
         "checkbox",
-        "https://datacn.dev/r/export-menu.json"
+        "https://ui.getascraper.com/r/export-menu.json"
       ],
       "files": [
         {
@@ -288,10 +288,10 @@
       "title": "Run Detail",
       "description": "Full-page section for a single actor run: status header, event timeline, log viewer and JSON output in tabs.",
       "registryDependencies": [
-        "https://datacn.dev/r/run-status-badge.json",
-        "https://datacn.dev/r/timeline.json",
-        "https://datacn.dev/r/log-viewer.json",
-        "https://datacn.dev/r/json-viewer.json",
+        "https://ui.getascraper.com/r/run-status-badge.json",
+        "https://ui.getascraper.com/r/timeline.json",
+        "https://ui.getascraper.com/r/log-viewer.json",
+        "https://ui.getascraper.com/r/json-viewer.json",
         "tabs"
       ],
       "files": [
@@ -336,8 +336,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "https://datacn.dev/r/dataset-table.json",
-        "https://datacn.dev/r/run-status-badge.json"
+        "https://ui.getascraper.com/r/dataset-table.json",
+        "https://ui.getascraper.com/r/run-status-badge.json"
       ],
       "files": [
         {
@@ -415,9 +415,9 @@
       "title": "Usage Overview",
       "description": "Budget meters, cost breakdown table and recent runs list for a single billing period.",
       "registryDependencies": [
-        "https://datacn.dev/r/credit-meter.json",
-        "https://datacn.dev/r/cost-breakdown.json",
-        "https://datacn.dev/r/runs-table.json"
+        "https://ui.getascraper.com/r/credit-meter.json",
+        "https://ui.getascraper.com/r/cost-breakdown.json",
+        "https://ui.getascraper.com/r/runs-table.json"
       ],
       "files": [
         {

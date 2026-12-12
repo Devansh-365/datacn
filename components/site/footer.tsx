@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Logo } from "./logo"
+import { ByGetAScraper } from "./by-getascraper"
 import { ThemeToggle } from "./theme-toggle"
 import { site } from "@/lib/site"
 
@@ -36,6 +37,7 @@ const columns = [
     links: [
       { href: site.author.url, label: site.author.name },
       { href: site.getascraper, label: "GetAScraper" },
+      { href: site.getascraperApify, label: "GetAScraper on Apify" },
       { href: "/docs/license", label: "MIT license" },
     ],
   },
@@ -46,9 +48,12 @@ export function Footer() {
     <footer className="mt-24 border-t">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div className="space-y-3">
-          <Logo />
-          <p className="max-w-60 text-[13px] text-muted-foreground">
-            Screens for scrapers and data pipelines. MIT licensed.
+          <div className="flex items-center gap-3">
+            <Logo />
+            <ByGetAScraper />
+          </div>
+          <p className="max-w-64 text-[13px] leading-relaxed text-muted-foreground">
+            Screens for scrapers and data pipelines, built by GetAScraper, which runs hundreds of scrapers on Apify.
           </p>
         </div>
         {columns.map((col) => (
@@ -67,7 +72,7 @@ export function Footer() {
         ))}
       </div>
       <div className="container-page flex items-center justify-between border-t py-5 text-xs text-muted-foreground">
-        <span>© {new Date().getFullYear()} datacn. MIT licensed.</span>
+        <span>© {new Date().getFullYear()} datacn by GetAScraper. MIT licensed.</span>
         <ThemeToggle />
       </div>
     </footer>

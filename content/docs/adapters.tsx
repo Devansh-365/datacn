@@ -99,6 +99,19 @@ export default function AdaptersContent() {
           automatically.
         </p>
         <CodeBlock code={installCmd} lang="bash" />
+        <p className="mt-4 rounded-lg border bg-card px-4 py-3 text-[14px] leading-relaxed text-muted-foreground">
+          Need the scraper as well? GetAScraper, which makes datacn, publishes hundreds of
+          ready-made scrapers on the{" "}
+          <a
+            href="https://apify.com/getascraper"
+            target="_blank"
+            rel="noreferrer"
+            className="text-brand-text hover:underline"
+          >
+            Apify Store
+          </a>
+          . Their runs and datasets go straight into the adapter.
+        </p>
 
         <div className="mt-10 space-y-10">
 

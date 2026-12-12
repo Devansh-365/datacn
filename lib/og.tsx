@@ -58,7 +58,7 @@ function OgChrome({ children }: { children: React.ReactNode }) {
 
       {/* Bottom row */}
       <div style={{ display: "flex", alignItems: "center", marginTop: "auto" }}>
-        <span style={{ fontSize: 20, color: "#52525B" }}>datacn.dev</span>
+        <span style={{ fontSize: 20, color: "#52525B" }}>ui.getascraper.com</span>
       </div>
     </div>
   )

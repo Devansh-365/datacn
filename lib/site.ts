@@ -1,4 +1,4 @@
-const _siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://datacn.dev"
+const _siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ui.getascraper.com"
 
 export const site = {
   name: "datacn",
@@ -9,6 +9,7 @@ export const site = {
   github: "https://github.com/Devansh-365/datacn",
   author: { name: "Devansh Tiwari", url: "https://devanshtiwari.com" },
   getascraper: "https://getascraper.com",
+  getascraperApify: "https://apify.com/getascraper",
 } as const
 
 export function registryUrl(slug: string) {

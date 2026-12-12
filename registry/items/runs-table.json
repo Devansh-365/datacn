@@ -7,8 +7,8 @@
     "@phosphor-icons/react"
   ],
   "registryDependencies": [
-    "https://datacn.dev/r/dataset-table.json",
-    "https://datacn.dev/r/run-status-badge.json"
+    "https://ui.getascraper.com/r/dataset-table.json",
+    "https://ui.getascraper.com/r/run-status-badge.json"
   ],
   "files": [
     {

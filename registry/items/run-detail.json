@@ -4,10 +4,10 @@
   "title": "Run Detail",
   "description": "Full-page section for a single actor run: status header, event timeline, log viewer and JSON output in tabs.",
   "registryDependencies": [
-    "https://datacn.dev/r/run-status-badge.json",
-    "https://datacn.dev/r/timeline.json",
-    "https://datacn.dev/r/log-viewer.json",
-    "https://datacn.dev/r/json-viewer.json",
+    "https://ui.getascraper.com/r/run-status-badge.json",
+    "https://ui.getascraper.com/r/timeline.json",
+    "https://ui.getascraper.com/r/log-viewer.json",
+    "https://ui.getascraper.com/r/json-viewer.json",
     "tabs"
   ],
   "files": [

@@ -14,7 +14,7 @@ const items = readdirSync(dir)
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "datacn",
-  homepage: "https://datacn.dev",
+  homepage: "https://ui.getascraper.com",
   items,
 }
 writeFileSync(join(root, "registry.json"), JSON.stringify(registry, null, 2) + "\n")
