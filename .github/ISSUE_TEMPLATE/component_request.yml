@@ -1,0 +1,43 @@
+name: Component or adapter request
+description: Propose a new component, block or data adapter.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        datacn covers UI for scraping and data pipeline apps. Check the [component list](https://ui.getascraper.com) first, and see [CONTRIBUTING.md](https://github.com/Devansh-365/datacn/blob/main/CONTRIBUTING.md) if you plan to build it yourself.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Component
+        - Block (a full screen made of components)
+        - Data adapter (Crawlee, Firecrawl, Inngest and others)
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem it solves
+      description: The screen or job in your app that needs it today.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data it expects
+      description: The shape of the data, or the API response it would read.
+      render: ts
+  - type: textarea
+    id: api
+    attributes:
+      label: Props you would want
+      description: A rough props API. Optional.
+      render: tsx
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to build this myself

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/Devansh-365/datacn/discussions
+    about: Ask how to use a component or share what you built.
+  - name: Report a security issue
+    url: https://github.com/Devansh-365/datacn/security/advisories/new
+    about: Report it privately so it can be fixed before it is public.

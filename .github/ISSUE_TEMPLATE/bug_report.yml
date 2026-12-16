@@ -1,0 +1,52 @@
+name: Bug report
+description: A component renders, installs or behaves wrongly.
+labels: ["bug"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component or block
+      description: The registry item slug, for example runs-table or fleet-board.
+      placeholder: runs-table
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected to see instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The install command you ran and the props or data you passed. A minimal repo or sandbox link helps most.
+      placeholder: |
+        1. npx shadcn add https://ui.getascraper.com/r/runs-table.json
+        2. Render <RunsTable runs={...} />
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Next.js, React, Tailwind CSS and shadcn CLI versions.
+      placeholder: next 16.1, react 19.2, tailwindcss 4.1, shadcn 4.2
+  - type: dropdown
+    id: style
+    attributes:
+      label: shadcn style
+      description: The "style" value in your components.json.
+      options:
+        - base-nova
+        - radix-vega or another new style
+        - new-york-v4
+        - other
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors or logs
+      description: Console output, build errors or a screenshot.
+      render: shell
