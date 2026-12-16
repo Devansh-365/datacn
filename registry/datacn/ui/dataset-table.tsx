@@ -11,6 +11,7 @@ import {
   CaretUpIcon,
   FunnelIcon,
   MagnifyingGlassIcon,
+  PlusIcon,
   XIcon,
 } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
@@ -25,6 +26,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { ExportMenu } from "@/registry/datacn/ui/export-menu"
+import type { ExportFormat } from "@/registry/datacn/ui/export-menu"
 import {
   Table,
   TableBody,
@@ -33,6 +35,16 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import {
+  applyFilters,
+  describeRule,
+  isRuleActive,
+  OPERATOR_ARITY,
+  operatorsFor,
+} from "@/registry/datacn/lib/filter-rows"
+
+// Re-export filter types for consumer convenience
+export type { FilterRule, FilterOperator } from "@/registry/datacn/lib/filter-rows"
 
 // ---- Types ----------------------------------------------------------------
 
@@ -41,19 +53,47 @@ export interface ColumnDef {
   label?: string
   sortable?: boolean
   filterable?: boolean
+  /** Column value type. Used to suggest relevant operators. Inferred if omitted. */
+  type?: "text" | "number" | "date" | "boolean"
+  /** Override which operators are available for this column in the filter bar. */
+  operators?: import("@/registry/datacn/lib/filter-rows").FilterOperator[]
   align?: "left" | "right" | "center"
   render?: (value: unknown, row: Record<string, unknown>) => React.ReactNode
   width?: number | string
 }
+
+import type { FilterRule, FilterOperator } from "@/registry/datacn/lib/filter-rows"
 
 export interface DatasetTableProps {
   data: Record<string, unknown>[]
   columns?: ColumnDef[]
   sortable?: boolean
   filterable?: boolean
+  /**
+   * Show the filter bar with an "Add filter" control.
+   * When false (default), active filters still appear as chips but
+   * there is no button to add new operator-based filters.
+   */
+  filterBar?: boolean
+  /** Controlled filter rules. Provide `onFiltersChange` to handle updates. */
+  filters?: FilterRule[]
+  /** Initial filter rules for uncontrolled use. */
+  defaultFilters?: FilterRule[]
+  /** Called whenever filter rules change (controlled or uncontrolled). */
+  onFiltersChange?: (rules: FilterRule[]) => void
+  /**
+   * Map a row to a stable string key for selection.
+   * Falls back to the row's original index in the input array when omitted.
+   * A stable key keeps selection correct across filter and sort changes.
+   */
+  getRowKey?: (row: Record<string, unknown>, originalIndex: number) => string
   pagination?: boolean | { pageSize: number }
   selectable?: boolean
   exportable?: boolean
+  /** Extra formats to inject into the export dropdown. */
+  exportFormats?: ExportFormat[]
+  /** Add a built-in "PDF (print)" option to the export dropdown. Default false. */
+  includePdf?: boolean
   maxHeight?: string | number
   virtualize?: boolean | number
   onRowClick?: (row: Record<string, unknown>, index: number) => void
@@ -296,7 +336,7 @@ function FilterChip({
   )
 }
 
-// ---- Filter panel (floating input) ----------------------------------------
+// ---- Filter panel (floating input, for header funnel) ----------------------
 
 interface FilterPanelProps {
   value: string
@@ -308,7 +348,6 @@ interface FilterPanelProps {
 }
 
 function FilterPanel({ value, onChange, ariaLabel, pos, onClose }: FilterPanelProps) {
-
   return (
     <div
       style={{ top: pos.top, left: pos.left }}
@@ -326,6 +365,120 @@ function FilterPanel({ value, onChange, ariaLabel, pos, onClose }: FilterPanelPr
         autoFocus
       />
     </div>
+  )
+}
+
+// ---- Add filter form -------------------------------------------------------
+
+const OPERATOR_DISPLAY: Record<FilterOperator, string> = {
+  contains: "contains",
+  equals: "equals",
+  gt: "greater than",
+  lt: "less than",
+  isEmpty: "is empty",
+  isNotEmpty: "is not empty",
+}
+
+interface AddFilterFormProps {
+  columns: ColumnDef[]
+  data: Record<string, unknown>[]
+  onAdd: (rule: FilterRule) => void
+  onCancel: () => void
+}
+
+function AddFilterForm({ columns, data, onAdd, onCancel }: AddFilterFormProps) {
+  const firstKey = columns[0]?.key ?? ""
+  const [col, setCol] = React.useState(firstKey)
+  const [pickedOp, setOp] = React.useState<FilterOperator>("contains")
+  const [val, setVal] = React.useState("")
+
+  const availableOps = React.useMemo((): FilterOperator[] => {
+    const colDef = columns.find((c) => c.key === col)
+    if (colDef?.operators) return colDef.operators
+    const sample = data.slice(0, 20).map((r) => r[col])
+    return operatorsFor(sample)
+  }, [col, columns, data])
+
+  // Fall back to the first available operator when the column changes
+  const op: FilterOperator = availableOps.includes(pickedOp)
+    ? pickedOp
+    : (availableOps[0] ?? "contains")
+
+  const needsValue = OPERATOR_ARITY[op] === "one"
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (needsValue && !val.trim()) return
+    onAdd({
+      id: `rule-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      column: col,
+      operator: op,
+      value: needsValue ? val : undefined,
+    })
+    setVal("")
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-wrap items-center gap-1.5"
+    >
+      <Select value={col} onValueChange={(v) => { if (v !== null) setCol(v) }}>
+        <SelectTrigger
+          aria-label="Column"
+          className="h-7 min-w-[7rem] text-[12px]"
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {columns.map((c) => (
+            <SelectItem key={c.key} value={c.key}>
+              {c.label ?? formatLabel(c.key)}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
+      <Select value={op} onValueChange={(v) => { if (v !== null) setOp(v as FilterOperator) }}>
+        <SelectTrigger
+          aria-label="Operator"
+          className="h-7 min-w-[8.5rem] text-[12px]"
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {availableOps.map((o) => (
+            <SelectItem key={o} value={o}>
+              {OPERATOR_DISPLAY[o]}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
+      {needsValue && (
+        <Input
+          value={val}
+          onChange={(e) => setVal(e.target.value)}
+          placeholder="Value"
+          aria-label="Filter value"
+          className="h-7 w-28 text-[12px]"
+          autoFocus
+        />
+      )}
+
+      <Button type="submit" size="sm" className="h-7 text-[12px] px-2.5">
+        Apply
+      </Button>
+      <Button
+        type="button"
+        size="sm"
+        variant="ghost"
+        className="h-7 text-[12px] px-2.5"
+        onClick={onCancel}
+      >
+        Cancel
+      </Button>
+    </form>
   )
 }
 
@@ -410,9 +563,16 @@ export function DatasetTable({
   columns: columnsProp,
   sortable = true,
   filterable = false,
+  filterBar = false,
+  filters: filtersProp,
+  defaultFilters,
+  onFiltersChange,
+  getRowKey,
   pagination = true,
   selectable = false,
   exportable = true,
+  exportFormats,
+  includePdf,
   maxHeight = "480px",
   virtualize = DEFAULT_VIRTUALIZE_THRESHOLD,
   onRowClick,
@@ -433,40 +593,127 @@ export function DatasetTable({
         ? pagination.pageSize
         : DEFAULT_PAGE_SIZE
 
+  // ---- Sort state -----------------------------------------------------------
   const [sortKey, setSortKey] = React.useState<string | null>(null)
   const [sortDir, setSortDir] = React.useState<SortDir>(null)
-  const [filters, setFilters] = React.useState<Record<string, string>>({})
+
+  // ---- Filter state (controlled / uncontrolled) ----------------------------
+  const isControlled = filtersProp !== undefined
+  const [internalRules, setInternalRules] = React.useState<FilterRule[]>(
+    () => defaultFilters ?? []
+  )
+  const activeRules: FilterRule[] = isControlled ? (filtersProp ?? []) : internalRules
+
+  const updateRules = React.useCallback(
+    (next: FilterRule[]) => {
+      if (!isControlled) setInternalRules(next)
+      onFiltersChange?.(next)
+    },
+    [isControlled, onFiltersChange]
+  )
+
+  // Header-funnel helpers (maintain a "contains" rule per column keyed by id)
+  const headerFilterValue = (colKey: string): string =>
+    activeRules.find((r) => r.id === `header:${colKey}`)?.value ?? ""
+
+  const hasHeaderFilter = (colKey: string): boolean => {
+    const rule = activeRules.find((r) => r.id === `header:${colKey}`)
+    return !!(rule?.value?.trim())
+  }
+
+  const setHeaderFilter = (colKey: string, value: string) => {
+    const ruleId = `header:${colKey}`
+    if (!value.trim()) {
+      updateRules(activeRules.filter((r) => r.id !== ruleId))
+    } else {
+      const existing = activeRules.find((r) => r.id === ruleId)
+      if (existing) {
+        updateRules(activeRules.map((r) => (r.id === ruleId ? { ...r, value } : r)))
+      } else {
+        updateRules([
+          ...activeRules,
+          { id: ruleId, column: colKey, operator: "contains" as const, value },
+        ])
+      }
+    }
+  }
+
+  // ---- UI state ------------------------------------------------------------
   const [globalSearch, setGlobalSearch] = React.useState("")
   const [page, setPage] = React.useState(0)
   const [localPageSize, setLocalPageSize] = React.useState(initialPageSize)
-  const [selected, setSelected] = React.useState<Set<number>>(new Set())
   const [openFilterCol, setOpenFilterCol] = React.useState<string | null>(null)
-
-  // Track funnel button elements for popover positioning
   const [filterPos, setFilterPos] = React.useState({ top: 0, left: 0 })
+  const [addingFilter, setAddingFilter] = React.useState(false)
 
+  // ---- Stable row identity for selection -----------------------------------
+  const rowKeyMap = React.useMemo(() => {
+    const m = new WeakMap<Record<string, unknown>, string>()
+    data.forEach((row, i) => {
+      m.set(row, getRowKey ? getRowKey(row, i) : String(i))
+    })
+    return m
+  }, [data, getRowKey])
+
+  const getKeyFor = React.useCallback(
+    (row: Record<string, unknown>) => rowKeyMap.get(row) ?? "",
+    [rowKeyMap]
+  )
+
+  // ---- Selection (keyed by stable row key, not sort index) ----------------
+  const [selected, setSelected] = React.useState<Set<string>>(new Set())
+
+  // Clear selection when the data array reference changes
+  React.useEffect(() => {
+    setSelected(new Set())
+  }, [data])
+
+  const isSelectedRow = React.useCallback(
+    (row: Record<string, unknown>) => selected.has(getKeyFor(row)),
+    [selected, getKeyFor]
+  )
+
+  const toggleRow = (row: Record<string, unknown>) => {
+    const key = getKeyFor(row)
+    setSelected((prev) => {
+      const next = new Set(prev)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      onSelectionChange?.(data.filter((r) => next.has(getKeyFor(r))))
+      return next
+    })
+  }
+
+  const toggleAll = () => {
+    if (selected.size === sorted.length && sorted.length > 0) {
+      setSelected(new Set())
+      onSelectionChange?.([])
+    } else {
+      const allKeys = new Set(sorted.map(getKeyFor))
+      setSelected(allKeys)
+      onSelectionChange?.(sorted)
+    }
+  }
+
+  // ---- Deferred values for smooth typing ----------------------------------
   const deferredSearch = React.useDeferredValue(globalSearch.trim().toLowerCase())
-  const deferredFilters = React.useDeferredValue(filters)
+  const deferredRules = React.useDeferredValue(activeRules)
 
   const pageSize = localPageSize
 
-  // Filter
+  // ---- Filter + sort -------------------------------------------------------
   const filtered = React.useMemo(() => {
-    let rows = data
-    for (const [key, q] of Object.entries(deferredFilters)) {
-      if (!q) continue
-      const lq = q.toLowerCase()
-      rows = rows.filter((r) => cellText(r[key]).toLowerCase().includes(lq))
-    }
+    let rows = applyFilters(data, deferredRules)
     if (deferredSearch) {
       rows = rows.filter((r) =>
-        columns.some((col) => cellText(r[col.key]).toLowerCase().includes(deferredSearch))
+        columns.some((col) =>
+          cellText(r[col.key]).toLowerCase().includes(deferredSearch)
+        )
       )
     }
     return rows
-  }, [data, deferredFilters, deferredSearch, columns])
+  }, [data, deferredRules, deferredSearch, columns])
 
-  // Sort
   const sorted = React.useMemo(() => {
     if (!sortKey || !sortDir) return filtered
     return [...filtered].sort((a, b) => {
@@ -475,7 +722,7 @@ export function DatasetTable({
     })
   }, [filtered, sortKey, sortDir])
 
-  // Pagination
+  // ---- Pagination ----------------------------------------------------------
   const isUnpaginated = pagination === false
   const pageCount = Math.max(
     1,
@@ -486,16 +733,18 @@ export function DatasetTable({
     ? sorted
     : sorted.slice(safePage * pageSize, (safePage + 1) * pageSize)
 
+  // Reset page when search, filters, or sort change
+  const rulesKey = deferredRules.map((r) => `${r.id}:${r.operator}:${r.value ?? ""}`).join("|")
   React.useEffect(() => {
     setPage(0)
-  }, [deferredSearch, deferredFilters, sortKey, sortDir])
+  }, [deferredSearch, rulesKey, sortKey, sortDir])
 
   // Sync local page size if pagination prop changes
   React.useEffect(() => {
     if (initialPageSize !== Infinity) setLocalPageSize(initialPageSize)
   }, [initialPageSize])
 
-  // Virtualization
+  // ---- Virtualization ------------------------------------------------------
   const scrollRef = React.useRef<HTMLDivElement>(null)
   const shouldVirtualize =
     pagination === false &&
@@ -509,28 +758,7 @@ export function DatasetTable({
     enabled: shouldVirtualize,
   })
 
-  // Selection
-  const toggleRow = (idx: number) => {
-    setSelected((prev) => {
-      const next = new Set(prev)
-      if (next.has(idx)) next.delete(idx)
-      else next.add(idx)
-      onSelectionChange?.(Array.from(next).map((i) => sorted[i]))
-      return next
-    })
-  }
-
-  const toggleAll = () => {
-    if (selected.size === sorted.length) {
-      setSelected(new Set())
-      onSelectionChange?.([])
-    } else {
-      const all = new Set(sorted.map((_, i) => i))
-      setSelected(all)
-      onSelectionChange?.(sorted)
-    }
-  }
-
+  // ---- Sort handler -------------------------------------------------------
   const handleSort = (key: string) => {
     if (!sortable) return
     if (sortKey === key) {
@@ -545,8 +773,12 @@ export function DatasetTable({
     }
   }
 
+  // ---- Export data --------------------------------------------------------
+  // When rows are selected, export those; otherwise export all filtered rows.
   const exportData =
-    selected.size > 0 ? Array.from(selected).map((i) => sorted[i]) : filtered
+    selected.size > 0
+      ? data.filter((r) => selected.has(getKeyFor(r)))
+      : filtered
 
   const renderSortIcon = (key: string) => {
     if (sortKey !== key)
@@ -557,12 +789,12 @@ export function DatasetTable({
     return <CaretDownIcon className="size-3 text-brand" />
   }
 
-  // Active filter keys
-  const activeFilters = Object.entries(filters).filter(([, v]) => v)
+  // ---- Active rules for chip display --------------------------------------
+  const activeRulesList = activeRules.filter(isRuleActive)
 
   const renderHeaderCell = (col: ColumnDef) => {
     const isFilterable = filterable && col.filterable !== false
-    const hasActiveFilter = !!(filters[col.key])
+    const hasActiveColFilter = hasHeaderFilter(col.key)
     const label = col.label ?? formatLabel(col.key)
     const colIsSortable = sortable && col.sortable !== false
 
@@ -610,12 +842,12 @@ export function DatasetTable({
               className={cn(
                 "inline-flex size-5 items-center justify-center rounded-sm transition-[color,background-color,opacity] duration-100",
                 "hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60",
-                hasActiveFilter || openFilterCol === col.key
+                hasActiveColFilter || openFilterCol === col.key
                   ? "text-brand opacity-100"
                   : "text-muted-foreground opacity-0 group-hover/head:opacity-100"
               )}
             >
-              <FunnelIcon className="size-3" weight={hasActiveFilter ? "fill" : "regular"} />
+              <FunnelIcon className="size-3" weight={hasActiveColFilter ? "fill" : "regular"} />
             </button>
           )}
         </div>
@@ -645,15 +877,15 @@ export function DatasetTable({
             const globalIdx = isUnpaginated
               ? item.index
               : safePage * pageSize + item.index
-            const isSelected = selected.has(globalIdx)
+            const rowSelected = isSelectedRow(row)
             return (
               <tr
                 key={item.index}
-                data-state={isSelected ? "selected" : undefined}
+                data-state={rowSelected ? "selected" : undefined}
                 onClick={() => onRowClick?.(row, globalIdx)}
                 className={cn(
                   "group/row absolute left-0 right-0 border-b transition-colors duration-100 hover:bg-foreground/[0.03]",
-                  isSelected && "bg-brand-soft [box-shadow:inset_2px_0_0_var(--color-brand)]",
+                  rowSelected && "bg-brand-soft [box-shadow:inset_2px_0_0_var(--color-brand)]",
                   onRowClick && "cursor-pointer"
                 )}
                 style={{ top: item.start, height: item.size }}
@@ -661,8 +893,8 @@ export function DatasetTable({
                 {selectable && (
                   <td className="h-9 w-8 px-2 align-middle">
                     <Checkbox
-                      checked={isSelected}
-                      onCheckedChange={() => toggleRow(globalIdx)}
+                      checked={rowSelected}
+                      onCheckedChange={() => toggleRow(row)}
                       aria-label={`Select row ${globalIdx + 1}`}
                       onClick={(e) => e.stopPropagation()}
                     />
@@ -689,16 +921,16 @@ export function DatasetTable({
 
     return pageRows.map((row, i) => {
       const globalIdx = isUnpaginated ? i : safePage * pageSize + i
-      const isSelected = selected.has(globalIdx)
+      const rowSelected = isSelectedRow(row)
       return (
         <TableRow
           key={globalIdx}
-          data-state={isSelected ? "selected" : undefined}
+          data-state={rowSelected ? "selected" : undefined}
           onClick={() => onRowClick?.(row, globalIdx)}
           className={cn(
             "group/row h-9 border-b border-border/60 transition-colors duration-100",
             "hover:bg-foreground/[0.03]",
-            isSelected &&
+            rowSelected &&
               "bg-brand-soft hover:bg-brand-soft [box-shadow:inset_2px_0_0_var(--color-brand)]",
             onRowClick && "cursor-pointer"
           )}
@@ -706,8 +938,8 @@ export function DatasetTable({
           {selectable && (
             <TableCell className="h-9 w-8 px-2 py-0 align-middle">
               <Checkbox
-                checked={isSelected}
-                onCheckedChange={() => toggleRow(globalIdx)}
+                checked={rowSelected}
+                onCheckedChange={() => toggleRow(row)}
                 aria-label={`Select row ${globalIdx + 1}`}
                 onClick={(e) => e.stopPropagation()}
               />
@@ -746,13 +978,11 @@ export function DatasetTable({
         />
       )}
 
-      {/* Filter panel (floating) */}
+      {/* Filter panel (floating, for header funnel) */}
       {openFilterCol && (
         <FilterPanel
-          value={filters[openFilterCol] ?? ""}
-          onChange={(v) =>
-            setFilters((f) => ({ ...f, [openFilterCol]: v }))
-          }
+          value={headerFilterValue(openFilterCol)}
+          onChange={(v) => setHeaderFilter(openFilterCol, v)}
           ariaLabel={`Filter by ${columns.find((c) => c.key === openFilterCol)?.label ?? formatLabel(openFilterCol)}`}
           pos={filterPos}
           onClose={() => setOpenFilterCol(null)}
@@ -792,30 +1022,80 @@ export function DatasetTable({
             {filtered.length} {filtered.length === 1 ? "row" : "rows"}
           </span>
           {exportable && (
-            <ExportMenu data={exportData} filename={exportFilename} />
+            <ExportMenu
+              data={exportData}
+              filename={exportFilename}
+              extraFormats={exportFormats}
+              includePdf={includePdf}
+            />
           )}
         </div>
 
-        {/* Active filter chips */}
-        {activeFilters.length > 0 && (
+        {/* Filter bar (when filterBar=true) */}
+        {filterBar && (
+          <div className="flex flex-wrap items-center gap-1.5 border-t border-border/40 px-3 py-1.5">
+            {addingFilter ? (
+              <AddFilterForm
+                columns={columns}
+                data={data}
+                onAdd={(rule) => {
+                  updateRules([...activeRules, rule])
+                  setAddingFilter(false)
+                }}
+                onCancel={() => setAddingFilter(false)}
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setAddingFilter(true)}
+                aria-label="Add filter"
+                className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] text-muted-foreground transition-colors duration-100 hover:bg-foreground/[0.06] hover:text-foreground"
+              >
+                <PlusIcon className="size-3" />
+                Add filter
+              </button>
+            )}
+            {activeRulesList.map((rule) => {
+              const col = columns.find((c) => c.key === rule.column)
+              const colLabel = col?.label ?? formatLabel(rule.column)
+              return (
+                <FilterChip
+                  key={rule.id}
+                  label={describeRule(rule, colLabel)}
+                  onRemove={() => updateRules(activeRules.filter((r) => r.id !== rule.id))}
+                />
+              )
+            })}
+            {activeRulesList.length > 0 && (
+              <button
+                type="button"
+                onClick={() => updateRules([])}
+                className="text-[11px] text-muted-foreground transition-colors duration-100 hover:text-foreground"
+              >
+                Clear all
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Legacy chips row (when filterBar=false and there are active rules) */}
+        {!filterBar && activeRulesList.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 border-t border-border/40 px-3 py-1.5">
             <span className="text-[11px] text-muted-foreground">Filters:</span>
-            {activeFilters.map(([key, val]) => (
-              <FilterChip
-                key={key}
-                label={`${columns.find((c) => c.key === key)?.label ?? formatLabel(key)}: ${val}`}
-                onRemove={() =>
-                  setFilters((f) => {
-                    const next = { ...f }
-                    delete next[key]
-                    return next
-                  })
-                }
-              />
-            ))}
+            {activeRulesList.map((rule) => {
+              const col = columns.find((c) => c.key === rule.column)
+              const colLabel = col?.label ?? formatLabel(rule.column)
+              return (
+                <FilterChip
+                  key={rule.id}
+                  label={describeRule(rule, colLabel)}
+                  onRemove={() => updateRules(activeRules.filter((r) => r.id !== rule.id))}
+                />
+              )
+            })}
             <button
               type="button"
-              onClick={() => setFilters({})}
+              onClick={() => updateRules([])}
               className="text-[11px] text-muted-foreground transition-colors duration-100 hover:text-foreground"
             >
               Clear all
@@ -848,7 +1128,7 @@ export function DatasetTable({
                 {columns.map((col) => {
                   const label = col.label ?? formatLabel(col.key)
                   const isFilterable = filterable && col.filterable !== false
-                  const hasActiveFilter = !!(filters[col.key])
+                  const hasActiveColFilter = hasHeaderFilter(col.key)
                   return (
                     <th
                       key={col.key}
@@ -894,14 +1174,14 @@ export function DatasetTable({
                             className={cn(
                               "inline-flex size-5 items-center justify-center rounded-sm transition-[color,background-color,opacity] duration-100",
                               "hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60",
-                              hasActiveFilter || openFilterCol === col.key
+                              hasActiveColFilter || openFilterCol === col.key
                                 ? "text-brand opacity-100"
                                 : "text-muted-foreground opacity-0 group-hover/head:opacity-100"
                             )}
                           >
                             <FunnelIcon
                               className="size-3"
-                              weight={hasActiveFilter ? "fill" : "regular"}
+                              weight={hasActiveColFilter ? "fill" : "regular"}
                             />
                           </button>
                         )}

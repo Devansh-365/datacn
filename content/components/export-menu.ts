@@ -24,6 +24,9 @@ export function MyTable({ rows }: { rows: Record<string, unknown>[] }) {
     { name: "filename", type: "string", default: '"export"', description: "Base filename without extension." },
     { name: "formats", type: '("csv" | "json" | "jsonl" | "xlsx")[]', description: "Formats to show. Default: all four." },
     { name: "onExport", type: "(format, rowCount) => void", description: "Called after a download, for example to show a toast." },
+    { name: "includePdf", type: "boolean", default: "false", description: "Show a built-in PDF (print) option that renders the table in a hidden iframe and calls window.print(). Zero deps. Safari note: repeated headers require a print stylesheet on the host page." },
+    { name: "extraFormats", type: "ExportFormat[]", description: "Additional custom export formats. Each item has { id, label, hint?, icon?, run(rows, filename) }." },
+    { name: "onExtraExport", type: "(id: string) => void", description: "Called after an extra format or PDF export runs, with the format id." },
     { name: "className", type: "string", description: "Extra classes for the trigger button." },
   ],
   accessibility: [

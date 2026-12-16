@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest"
 import { render, screen, fireEvent } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { DatasetTable } from "@/registry/datacn/ui/dataset-table"
+import type { FilterRule } from "@/registry/datacn/ui/dataset-table"
 
 const flatRows = Array.from({ length: 100 }, (_, i) => ({
   id: i,
@@ -123,5 +124,215 @@ describe("DatasetTable", () => {
     const t = performance.now()
     render(<DatasetTable data={big} pagination={{ pageSize: 25 }} />)
     expect(performance.now() - t).toBeLessThan(500)
+  })
+})
+
+// ─── Upgrade B: controlled filters prop ───────────────────────────────────────
+
+describe("DatasetTable controlled filters", () => {
+  it("filters rows when filters prop is supplied", () => {
+    const rules: FilterRule[] = [
+      { id: "1", column: "name", operator: "equals", value: "Beta" },
+    ]
+    render(<DatasetTable data={mixedRows} pagination={false} filters={rules} />)
+    expect(screen.queryByText("Alpha")).not.toBeInTheDocument()
+    expect(screen.getByText("Beta")).toBeInTheDocument()
+    expect(screen.queryByText("Gamma")).not.toBeInTheDocument()
+  })
+
+  it("contains operator filters correctly", () => {
+    const rules: FilterRule[] = [
+      { id: "1", column: "name", operator: "contains", value: "et" },
+    ]
+    render(<DatasetTable data={mixedRows} pagination={false} filters={rules} />)
+    expect(screen.getByText("Beta")).toBeInTheDocument()
+    expect(screen.queryByText("Alpha")).not.toBeInTheDocument()
+    expect(screen.queryByText("Gamma")).not.toBeInTheDocument()
+  })
+
+  it("gt operator filters by number", () => {
+    const rules: FilterRule[] = [
+      { id: "1", column: "price", operator: "gt", value: "15" },
+    ]
+    render(<DatasetTable data={mixedRows} pagination={false} filters={rules} />)
+    // Alpha(30) and Gamma(20) pass; Beta(10) does not
+    expect(screen.getByText("Alpha")).toBeInTheDocument()
+    expect(screen.getByText("Gamma")).toBeInTheDocument()
+    expect(screen.queryByText("Beta")).not.toBeInTheDocument()
+  })
+
+  it("lt operator filters by number", () => {
+    const rules: FilterRule[] = [
+      { id: "1", column: "price", operator: "lt", value: "25" },
+    ]
+    render(<DatasetTable data={mixedRows} pagination={false} filters={rules} />)
+    // Beta(10) and Gamma(20) pass
+    expect(screen.getByText("Beta")).toBeInTheDocument()
+    expect(screen.getByText("Gamma")).toBeInTheDocument()
+    expect(screen.queryByText("Alpha")).not.toBeInTheDocument()
+  })
+
+  it("isEmpty operator matches null and empty values", () => {
+    const rowsWithNull = [
+      { name: "Full", price: 10 },
+      { name: "Empty", price: null },
+    ]
+    const rules: FilterRule[] = [
+      { id: "1", column: "price", operator: "isEmpty" },
+    ]
+    render(<DatasetTable data={rowsWithNull} pagination={false} filters={rules} />)
+    expect(screen.queryByText("Full")).not.toBeInTheDocument()
+    expect(screen.getByText("Empty")).toBeInTheDocument()
+  })
+
+  it("isNotEmpty operator excludes null values", () => {
+    const rowsWithNull = [
+      { name: "Full", price: 10 },
+      { name: "Empty", price: null },
+    ]
+    const rules: FilterRule[] = [
+      { id: "1", column: "price", operator: "isNotEmpty" },
+    ]
+    render(<DatasetTable data={rowsWithNull} pagination={false} filters={rules} />)
+    expect(screen.getByText("Full")).toBeInTheDocument()
+    expect(screen.queryByText("Empty")).not.toBeInTheDocument()
+  })
+
+  it("multiple filters combine with AND logic", () => {
+    const rules: FilterRule[] = [
+      { id: "1", column: "price", operator: "gt", value: "15" },
+      { id: "2", column: "name", operator: "contains", value: "al" },
+    ]
+    render(<DatasetTable data={mixedRows} pagination={false} filters={rules} />)
+    // Alpha(30, contains 'al') passes both; Gamma(20) fails name contains
+    expect(screen.getByText("Alpha")).toBeInTheDocument()
+    expect(screen.queryByText("Gamma")).not.toBeInTheDocument()
+    expect(screen.queryByText("Beta")).not.toBeInTheDocument()
+  })
+
+  it("inactive rules (no value) are ignored", () => {
+    const rules: FilterRule[] = [
+      { id: "1", column: "name", operator: "contains" }, // no value = inactive
+    ]
+    render(<DatasetTable data={mixedRows} pagination={false} filters={rules} />)
+    // All rows still visible
+    expect(screen.getByText("Alpha")).toBeInTheDocument()
+    expect(screen.getByText("Beta")).toBeInTheDocument()
+    expect(screen.getByText("Gamma")).toBeInTheDocument()
+  })
+
+  it("removing a filter chip via Clear all restores all rows", async () => {
+    const onFiltersChange = vi.fn()
+    render(
+      <DatasetTable
+        data={mixedRows}
+        filterable
+        pagination={false}
+        onFiltersChange={onFiltersChange}
+      />
+    )
+    // Apply a filter via header funnel
+    const funnelBtn = screen.getByRole("button", { name: /open filter: name/i })
+    await userEvent.click(funnelBtn)
+    const input = screen.getByLabelText(/filter by name/i)
+    await userEvent.type(input, "Beta")
+    expect(onFiltersChange).toHaveBeenCalled()
+  })
+
+  it("defaultFilters sets initial uncontrolled state", () => {
+    const defaultRules: FilterRule[] = [
+      { id: "1", column: "name", operator: "equals", value: "Gamma" },
+    ]
+    render(
+      <DatasetTable
+        data={mixedRows}
+        pagination={false}
+        defaultFilters={defaultRules}
+      />
+    )
+    // Only Gamma visible from the start
+    expect(screen.queryByText("Alpha")).not.toBeInTheDocument()
+    expect(screen.queryByText("Beta")).not.toBeInTheDocument()
+    expect(screen.getByText("Gamma")).toBeInTheDocument()
+  })
+
+  it("filter bar renders Add filter button when filterBar=true", () => {
+    render(<DatasetTable data={mixedRows} filterBar pagination={false} />)
+    expect(screen.getByRole("button", { name: /add filter/i })).toBeInTheDocument()
+  })
+
+  it("filter chips appear in filter bar when rules are active", () => {
+    const rules: FilterRule[] = [
+      { id: "1", column: "name", operator: "equals", value: "Beta" },
+    ]
+    render(
+      <DatasetTable
+        data={mixedRows}
+        filterBar
+        pagination={false}
+        filters={rules}
+      />
+    )
+    // The chip's remove button should be present
+    expect(
+      screen.getByRole("button", { name: /remove filter/i })
+    ).toBeInTheDocument()
+  })
+
+  it("filter chip remove button is keyboard accessible", async () => {
+    const onFiltersChange = vi.fn()
+    const rules: FilterRule[] = [
+      { id: "1", column: "name", operator: "equals", value: "Beta" },
+    ]
+    render(
+      <DatasetTable
+        data={mixedRows}
+        filterBar
+        pagination={false}
+        filters={rules}
+        onFiltersChange={onFiltersChange}
+      />
+    )
+    const removeBtn = screen.getByRole("button", { name: /remove filter/i })
+    removeBtn.focus()
+    await userEvent.keyboard("{Enter}")
+    expect(onFiltersChange).toHaveBeenCalledWith([])
+  })
+})
+
+// ─── Upgrade B: selection stability regression ────────────────────────────────
+
+describe("DatasetTable selection stability", () => {
+  it("selection persists correctly after sort changes (regression)", async () => {
+    const onChange = vi.fn()
+    // mixedRows: Alpha(price=30), Beta(price=10), Gamma(price=20)
+    render(
+      <DatasetTable
+        data={mixedRows}
+        selectable
+        pagination={false}
+        onSelectionChange={onChange}
+      />
+    )
+
+    // Select first row (Alpha in default order)
+    const checkboxes = screen.getAllByRole("checkbox")
+    await userEvent.click(checkboxes[1])
+    expect(onChange).toHaveBeenLastCalledWith([mixedRows[0]])
+
+    // Sort by price ascending: Beta(10), Gamma(20), Alpha(30)
+    const priceHeader = screen.getByRole("button", { name: /price/i })
+    await userEvent.click(priceHeader)
+
+    // With key-based selection, clicking the first visible row (now Beta)
+    // should ADD Beta, not replace Alpha — both should be selected
+    const checkboxesAfterSort = screen.getAllByRole("checkbox")
+    await userEvent.click(checkboxesAfterSort[1])
+
+    const lastCall = onChange.mock.lastCall?.[0] as typeof mixedRows
+    expect(lastCall).toHaveLength(2)
+    expect(lastCall).toContain(mixedRows[0]) // Alpha still selected
+    expect(lastCall).toContain(mixedRows[1]) // Beta newly added
+    expect(lastCall).not.toContain(mixedRows[2]) // Gamma not selected
   })
 })

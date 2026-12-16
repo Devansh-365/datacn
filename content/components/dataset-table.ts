@@ -29,6 +29,13 @@ export function ProductsTable({ rows }: { rows: Record<string, unknown>[] }) {
     { name: "onSelectionChange", type: "(selected) => void", description: "Called when the selection changes." },
     { name: "emptyMessage", type: "string", default: '"No data"', description: "Message shown when data is empty." },
     { name: "exportFilename", type: "string", default: '"export"', description: "Base filename for exported files." },
+    { name: "exportFormats", type: "ExportFormat[]", description: "Extra export formats passed through to ExportMenu." },
+    { name: "includePdf", type: "boolean", default: "false", description: "Show a built-in PDF (print) option in the export menu." },
+    { name: "filterBar", type: "boolean", default: "false", description: "Show a persistent filter bar with Add filter, chips, and Clear all." },
+    { name: "filters", type: "FilterRule[]", description: "Controlled filter rules. When supplied the component is controlled; omit to use internal state." },
+    { name: "defaultFilters", type: "FilterRule[]", description: "Initial filter rules for uncontrolled use." },
+    { name: "onFiltersChange", type: "(rules: FilterRule[]) => void", description: "Called whenever the active filter rules change." },
+    { name: "getRowKey", type: "(row, index) => string", description: "Returns a stable string key for each row. Used for selection. Defaults to String(index)." },
     { name: "className", type: "string", description: "Extra classes for the root element." },
   ],
   accessibility: [
