@@ -30,6 +30,84 @@
       ]
     },
     {
+      "name": "agent-trace",
+      "type": "registry:ui",
+      "title": "Agent Trace",
+      "description": "Step-through view of an AI scraping agent run: pages visited, tool calls, model usage, extracted fields, and cost per step.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "trace",
+        "button",
+        "skeleton",
+        "https://ui.getascraper.com/r/json-viewer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/agent-trace.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "viewers"
+      ]
+    },
+    {
+      "name": "alert-rules",
+      "type": "registry:ui",
+      "title": "Alert Rules",
+      "description": "Build alert rules with conditions, channels, cooldown, and mute controls. Emits a serializable rules object — no sending logic included.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "input",
+        "label",
+        "select",
+        "sheet",
+        "skeleton",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/alert-rules.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "monitoring"
+      ]
+    },
+    {
+      "name": "change-feed",
+      "type": "registry:ui",
+      "title": "Change Feed",
+      "description": "Monitor mode output for buyers: new items, removed items, and field-level changes across scraper runs, with old and new values and direction indicators.",
+      "dependencies": [
+        "@tanstack/react-virtual",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "skeleton",
+        "https://ui.getascraper.com/r/monitoring.json"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/change-feed.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "monitoring"
+      ]
+    },
+    {
       "name": "cost-breakdown",
       "type": "registry:ui",
       "title": "Cost Breakdown",
@@ -172,12 +250,17 @@
         "dropdown-menu",
         "input",
         "checkbox",
+        "select",
         "https://ui.getascraper.com/r/export-menu.json"
       ],
       "files": [
         {
           "path": "registry/datacn/ui/dataset-table.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "registry/datacn/lib/filter-rows.ts",
+          "type": "registry:lib"
         }
       ],
       "categories": [
@@ -207,6 +290,57 @@
       "categories": [
         "tables",
         "export"
+      ]
+    },
+    {
+      "name": "field-health",
+      "type": "registry:ui",
+      "title": "Field Health",
+      "description": "Show per-field fill rates for the current run against the trailing-median baseline, plus item count vs expected. Flags drops like price filled in 9% of rows when it is usually 98%.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "skeleton",
+        "https://ui.getascraper.com/r/monitoring.json"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/field-health.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "monitoring"
+      ]
+    },
+    {
+      "name": "fleet-board",
+      "type": "registry:block",
+      "title": "Fleet Board",
+      "description": "One screen for all your scrapers. Spot silently stale, failing, and degraded scrapers at a glance, then drill into field health from a side panel.",
+      "registryDependencies": [
+        "https://ui.getascraper.com/r/run-status-badge.json",
+        "https://ui.getascraper.com/r/field-health.json",
+        "https://ui.getascraper.com/r/monitoring.json",
+        "input",
+        "skeleton",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/blocks/fleet-board.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/fleet-board.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
       ]
     },
     {
@@ -280,6 +414,73 @@
       ],
       "categories": [
         "viewers"
+      ]
+    },
+    {
+      "name": "monitoring",
+      "type": "registry:lib",
+      "title": "Monitoring Utilities",
+      "description": "Pure functions for fill-rate analysis, change detection, and baseline comparison across scraper runs. Zero dependencies, no React required.",
+      "files": [
+        {
+          "path": "registry/datacn/lib/monitoring.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "categories": [
+        "monitoring"
+      ]
+    },
+    {
+      "name": "proxy-health",
+      "type": "registry:ui",
+      "title": "Proxy Health",
+      "description": "Monitor a proxy pool: alive vs dead counts, per-group success rates, latency, block and captcha rates, bandwidth budget, and dead proxy retirement.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "skeleton",
+        "https://ui.getascraper.com/r/credit-meter.json"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/proxy-health.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "monitoring"
+      ]
+    },
+    {
+      "name": "results-map",
+      "type": "registry:ui",
+      "title": "Results Map",
+      "description": "Plot scraped rows on an interactive map with clustering, popups, dark-mode tile switching, and an accessible list-view fallback.",
+      "dependencies": [
+        "maplibre-gl",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/results-map.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/datacn/ui/results-map-lazy.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "viewers",
+        "maps"
       ]
     },
     {
@@ -428,6 +629,34 @@
       ],
       "categories": [
         "blocks"
+      ]
+    },
+    {
+      "name": "webhook-deliveries",
+      "type": "registry:ui",
+      "title": "Webhook Deliveries",
+      "description": "Delivery log for outgoing webhooks with status, retry timeline, duplicate detection and inline payload inspection.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "https://ui.getascraper.com/r/json-viewer.json",
+        "table",
+        "badge",
+        "button",
+        "sheet",
+        "input",
+        "skeleton",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/datacn/ui/webhook-deliveries.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "tables"
       ]
     }
   ]

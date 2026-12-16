@@ -1,0 +1,23 @@
+{
+  "fields": [
+    { "field": "title",        "currentRate": 1.00, "baselineRate": 1.00, "status": "healthy"  },
+    { "field": "price",        "currentRate": 0.09, "baselineRate": 0.98, "status": "critical" },
+    { "field": "description",  "currentRate": 0.87, "baselineRate": 0.91, "status": "degraded" },
+    { "field": "image_url",    "currentRate": 0.95, "baselineRate": 0.97, "status": "healthy"  },
+    { "field": "sku",          "currentRate": 0.72, "baselineRate": 0.70, "status": "healthy"  },
+    { "field": "availability", "currentRate": 0.11, "baselineRate": 0.95, "status": "critical" },
+    { "field": "rating",       "currentRate": 0.63, "baselineRate": 0.65, "status": "healthy"  },
+    { "field": "review_count", "currentRate": 0.60, "baselineRate": 0.63, "status": "healthy"  }
+  ],
+  "itemCount": { "current": 42, "baseline": 487 },
+  "history": {
+    "title":        [1.00, 1.00, 1.00, 1.00, 1.00],
+    "price":        [0.97, 0.98, 0.98, 0.95, 0.09],
+    "description":  [0.93, 0.92, 0.91, 0.90, 0.87],
+    "image_url":    [0.98, 0.97, 0.97, 0.96, 0.95],
+    "sku":          [0.68, 0.69, 0.70, 0.71, 0.72],
+    "availability": [0.95, 0.94, 0.93, 0.92, 0.11],
+    "rating":       [0.66, 0.65, 0.65, 0.64, 0.63],
+    "review_count": [0.63, 0.62, 0.61, 0.62, 0.60]
+  }
+}

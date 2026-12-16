@@ -1,0 +1,10 @@
+{
+  "name": "alert-rules",
+  "type": "registry:ui",
+  "title": "Alert Rules",
+  "description": "Build alert rules with conditions, channels, cooldown, and mute controls. Emits a serializable rules object — no sending logic included.",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["badge", "button", "checkbox", "input", "label", "select", "sheet", "skeleton", "switch"],
+  "files": [{ "path": "registry/datacn/ui/alert-rules.tsx", "type": "registry:ui" }],
+  "categories": ["monitoring"]
+}

@@ -1,0 +1,97 @@
+{
+  "summary": {
+    "total": 120,
+    "alive": 98,
+    "dead": 14,
+    "coolingDown": 8,
+    "successRate": 0.91
+  },
+  "groups": [
+    {
+      "name": "us-east",
+      "alive": 28,
+      "total": 30,
+      "successRate": 0.97,
+      "medianLatencyMs": 420,
+      "blockRate": 0.02,
+      "captchaRate": 0.01,
+      "bandwidthGb": 12.4
+    },
+    {
+      "name": "us-west",
+      "alive": 22,
+      "total": 25,
+      "successRate": 0.94,
+      "medianLatencyMs": 510,
+      "blockRate": 0.03,
+      "captchaRate": 0.02,
+      "bandwidthGb": 9.1
+    },
+    {
+      "name": "eu-central",
+      "alive": 24,
+      "total": 30,
+      "successRate": 0.63,
+      "medianLatencyMs": 2140,
+      "blockRate": 0.21,
+      "captchaRate": 0.09,
+      "bandwidthGb": 6.3
+    },
+    {
+      "name": "ap-south",
+      "alive": 12,
+      "total": 15,
+      "successRate": 0.92,
+      "medianLatencyMs": 870,
+      "blockRate": 0.05,
+      "captchaRate": 0.03,
+      "bandwidthGb": 4.7
+    },
+    {
+      "name": "sa-east",
+      "alive": 12,
+      "total": 20,
+      "successRate": 0.88,
+      "medianLatencyMs": 1250,
+      "blockRate": 0.08,
+      "captchaRate": 0.04,
+      "bandwidthGb": 3.2
+    }
+  ],
+  "bandwidth": {
+    "usedGb": 35.7,
+    "budgetGb": 100
+  },
+  "deadProxies": [
+    {
+      "id": "px-eu-07",
+      "lastError": "Connection refused (port 8080)",
+      "lastSeen": "2026-12-17T08:12:00Z"
+    },
+    {
+      "id": "px-eu-13",
+      "lastError": "ETIMEDOUT after 30s",
+      "lastSeen": "2026-12-17T07:55:00Z"
+    },
+    {
+      "id": "px-sa-04",
+      "lastError": "407 Proxy Authentication Required",
+      "lastSeen": "2026-12-17T07:40:00Z"
+    },
+    {
+      "id": "px-sa-09",
+      "lastError": "SSL handshake failed",
+      "lastSeen": "2026-12-17T06:30:00Z"
+    },
+    {
+      "id": "px-eu-21",
+      "lastError": "Connection refused (port 8080)",
+      "lastSeen": "2026-12-17T05:00:00Z"
+    },
+    {
+      "id": "px-us-18",
+      "lastError": "ECONNRESET",
+      "lastSeen": "2026-12-16T22:10:00Z"
+    }
+  ]
+}

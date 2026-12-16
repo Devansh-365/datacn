@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/copy-maplibre-worker.mjs",
+    "prebuild": "node scripts/copy-maplibre-worker.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -26,6 +28,7 @@
     "cron-parser": "^5.10.7",
     "cronstrue": "^3.67.0",
     "diff": "^9.0.0",
+    "maplibre-gl": "^6.22.0",
     "mcp-handler": "^2.5.0",
     "next": "16.5.1",
     "next-themes": "^0.4.6",

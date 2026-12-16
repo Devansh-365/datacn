@@ -8,6 +8,7 @@ import { highlight } from "@/lib/highlight"
 import { RunDetail } from "@/registry/datacn/blocks/run-detail"
 import { DatasetExplorer } from "@/registry/datacn/blocks/dataset-explorer"
 import { UsageOverview } from "@/registry/datacn/blocks/usage-overview"
+import { FleetBoard, type FleetScraper } from "@/registry/datacn/blocks/fleet-board"
 import type { TimelineEvent } from "@/registry/datacn/ui/timeline"
 import type { LogLine } from "@/registry/datacn/ui/log-viewer"
 import type { Run } from "@/registry/datacn/ui/runs-table"
@@ -18,6 +19,7 @@ import logs from "@/content/fixtures/logs.json"
 import dataset from "@/content/fixtures/dataset.json"
 import costs from "@/content/fixtures/costs.json"
 import runs from "@/content/fixtures/runs.json"
+import fleetBoard from "@/content/fixtures/fleet-board.json"
 
 export const metadata: Metadata = {
   title: "Blocks",
@@ -41,10 +43,11 @@ async function loadFiles(paths: string[]) {
 }
 
 export default async function BlocksPage() {
-  const [runDetailFiles, datasetExplorerFiles, usageOverviewFiles] = await Promise.all([
+  const [runDetailFiles, datasetExplorerFiles, usageOverviewFiles, fleetBoardFiles] = await Promise.all([
     loadFiles(["registry/datacn/blocks/run-detail.tsx"]),
     loadFiles(["registry/datacn/blocks/dataset-explorer.tsx"]),
     loadFiles(["registry/datacn/blocks/usage-overview.tsx"]),
+    loadFiles(["registry/datacn/blocks/fleet-board.tsx"]),
   ])
 
   const previews: Record<string, React.ReactNode> = {
@@ -78,12 +81,14 @@ export default async function BlocksPage() {
         proxyResetsOn="Jan 1"
       />
     ),
+    "fleet-board": <FleetBoard scrapers={fleetBoard as FleetScraper[]} staleAfterHours={24} />,
   }
 
   const filesBySlug: Record<string, { name: string; html: string; source: string }[]> = {
     "run-detail": runDetailFiles,
     "dataset-explorer": datasetExplorerFiles,
     "usage-overview": usageOverviewFiles,
+    "fleet-board": fleetBoardFiles,
   }
 
   return (

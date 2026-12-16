@@ -1,0 +1,63 @@
+[
+  {
+    "id": "rule-01",
+    "name": "Product scraper health",
+    "enabled": true,
+    "condition": {
+      "type": "item_count_drop",
+      "threshold": 50,
+      "baselineWindow": 7
+    },
+    "scope": { "all": false, "scraperIds": ["scraper-products"] },
+    "channels": [
+      { "kind": "slack", "target": "#scraper-alerts" },
+      { "kind": "email", "target": "ops@example.com" }
+    ],
+    "cooldownMinutes": 120,
+    "mutedUntil": null
+  },
+  {
+    "id": "rule-02",
+    "name": "Price field degradation",
+    "enabled": true,
+    "condition": {
+      "type": "field_fill_rate_below",
+      "threshold": 90,
+      "field": "price"
+    },
+    "scope": { "all": true, "scraperIds": [] },
+    "channels": [
+      { "kind": "slack", "target": "#data-quality" }
+    ],
+    "cooldownMinutes": 60,
+    "mutedUntil": null
+  },
+  {
+    "id": "rule-03",
+    "name": "Run failure",
+    "enabled": false,
+    "condition": { "type": "run_failed" },
+    "scope": { "all": true, "scraperIds": [] },
+    "channels": [
+      { "kind": "discord", "target": "#incidents" },
+      { "kind": "webhook", "target": "https://hooks.example.com/datacn" }
+    ],
+    "cooldownMinutes": 30,
+    "mutedUntil": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "rule-04",
+    "name": "Long run timeout",
+    "enabled": true,
+    "condition": {
+      "type": "run_duration_exceeded",
+      "value": 45
+    },
+    "scope": { "all": false, "scraperIds": ["scraper-maps", "scraper-reviews"] },
+    "channels": [
+      { "kind": "telegram", "target": "-1001234567890" }
+    ],
+    "cooldownMinutes": 240,
+    "mutedUntil": null
+  }
+]

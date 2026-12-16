@@ -1,0 +1,187 @@
+[
+  {
+    "id": "sc_01",
+    "name": "Riverstore Product Scraper",
+    "status": "RUNNING",
+    "lastRunAt": "2026-12-17T08:30:00.000Z",
+    "lastSuccessAt": "2026-12-17T07:00:00.000Z",
+    "itemsPerHour": 1240,
+    "itemsPerHourHistory": [1180, 1220, 1190, 1210, 1240],
+    "fields": [
+      { "field": "title",       "currentRate": 1.00, "baselineRate": 1.00, "status": "healthy" },
+      { "field": "price",       "currentRate": 0.98, "baselineRate": 0.97, "status": "healthy" },
+      { "field": "image_url",   "currentRate": 0.96, "baselineRate": 0.95, "status": "healthy" },
+      { "field": "rating",      "currentRate": 0.91, "baselineRate": 0.90, "status": "healthy" }
+    ],
+    "itemCount": 1840
+  },
+  {
+    "id": "sc_02",
+    "name": "Bidhall Price Monitor",
+    "status": "RUNNING",
+    "lastRunAt": "2026-12-17T09:10:00.000Z",
+    "lastSuccessAt": "2026-12-17T08:45:00.000Z",
+    "itemsPerHour": 480,
+    "itemsPerHourHistory": [920, 870, 760, 620, 480],
+    "fields": [
+      { "field": "title",         "currentRate": 1.00, "baselineRate": 1.00, "status": "healthy"  },
+      { "field": "price",         "currentRate": 0.88, "baselineRate": 0.98, "status": "degraded" },
+      { "field": "seller_rating", "currentRate": 0.61, "baselineRate": 0.95, "status": "critical" },
+      { "field": "condition",     "currentRate": 0.93, "baselineRate": 0.91, "status": "healthy"  }
+    ],
+    "itemCount": 640
+  },
+  {
+    "id": "sc_03",
+    "name": "Everymart Category Scraper",
+    "status": "SUCCEEDED",
+    "lastRunAt": "2026-12-17T07:55:00.000Z",
+    "lastSuccessAt": "2026-12-17T07:55:00.000Z",
+    "itemsPerHour": 2100,
+    "itemsPerHourHistory": [2050, 2080, 2100, 2110, 2100],
+    "fields": [
+      { "field": "title",         "currentRate": 1.00, "baselineRate": 1.00, "status": "healthy" },
+      { "field": "price",         "currentRate": 0.99, "baselineRate": 0.99, "status": "healthy" },
+      { "field": "category",      "currentRate": 0.97, "baselineRate": 0.96, "status": "healthy" },
+      { "field": "review_count",  "currentRate": 0.88, "baselineRate": 0.87, "status": "healthy" }
+    ],
+    "itemCount": 5240
+  },
+  {
+    "id": "sc_04",
+    "name": "Voltline Electronics",
+    "status": "SUCCEEDED",
+    "lastRunAt": "2026-12-12T03:00:00.000Z",
+    "lastSuccessAt": "2026-12-12T03:00:00.000Z",
+    "itemsPerHour": 310,
+    "itemsPerHourHistory": [340, 330, 320, 315, 310],
+    "fields": [
+      { "field": "title",          "currentRate": 1.00, "baselineRate": 1.00, "status": "healthy" },
+      { "field": "price",          "currentRate": 0.97, "baselineRate": 0.96, "status": "healthy" },
+      { "field": "availability",   "currentRate": 0.94, "baselineRate": 0.93, "status": "healthy" }
+    ],
+    "itemCount": 820
+  },
+  {
+    "id": "sc_05",
+    "name": "Northgate Price Tracker",
+    "status": "FAILED",
+    "lastRunAt": "2026-12-17T06:15:00.000Z",
+    "lastSuccessAt": "2026-12-17T05:00:00.000Z",
+    "itemsPerHour": 0,
+    "itemsPerHourHistory": [1100, 1080, 1120, 1090, 0],
+    "fields": [
+      { "field": "title",    "currentRate": 1.00, "baselineRate": 1.00, "status": "healthy" },
+      { "field": "price",    "currentRate": 0.96, "baselineRate": 0.95, "status": "healthy" },
+      { "field": "sku",      "currentRate": 0.88, "baselineRate": 0.87, "status": "healthy" }
+    ],
+    "itemCount": 0
+  },
+  {
+    "id": "sc_06",
+    "name": "Storefront Directory Indexer",
+    "status": "FAILED",
+    "lastRunAt": "2026-12-17T05:30:00.000Z",
+    "lastSuccessAt": "2026-12-16T22:00:00.000Z",
+    "itemsPerHour": 0,
+    "itemsPerHourHistory": [780, 760, 720, 540, 0],
+    "fields": [
+      { "field": "title",       "currentRate": 1.00, "baselineRate": 1.00, "status": "healthy"  },
+      { "field": "price",       "currentRate": 0.12, "baselineRate": 0.98, "status": "critical" },
+      { "field": "description", "currentRate": 0.80, "baselineRate": 0.91, "status": "degraded" },
+      { "field": "image_url",   "currentRate": 0.96, "baselineRate": 0.95, "status": "healthy"  }
+    ],
+    "itemCount": 0
+  },
+  {
+    "id": "sc_07",
+    "name": "Craftmarket Listings Crawler",
+    "status": "TIMED_OUT",
+    "lastRunAt": "2026-12-17T04:00:00.000Z",
+    "lastSuccessAt": "2026-12-16T18:00:00.000Z",
+    "itemsPerHour": 95,
+    "itemsPerHourHistory": [420, 380, 310, 200, 95],
+    "fields": [
+      { "field": "title",       "currentRate": 0.99, "baselineRate": 1.00, "status": "healthy"  },
+      { "field": "price",       "currentRate": 0.78, "baselineRate": 0.95, "status": "degraded" },
+      { "field": "materials",   "currentRate": 0.52, "baselineRate": 0.60, "status": "degraded" }
+    ],
+    "itemCount": 240
+  },
+  {
+    "id": "sc_08",
+    "name": "Farbazaar Product Feed",
+    "status": "ABORTED",
+    "lastRunAt": "2026-12-17T03:20:00.000Z",
+    "lastSuccessAt": "2026-12-16T12:00:00.000Z",
+    "itemsPerHour": 0,
+    "itemsPerHourHistory": [1500, 1480, 1510, 1490, 0],
+    "fields": [
+      { "field": "title",       "currentRate": 1.00, "baselineRate": 1.00, "status": "healthy" },
+      { "field": "price",       "currentRate": 0.99, "baselineRate": 0.99, "status": "healthy" },
+      { "field": "shipping",    "currentRate": 0.85, "baselineRate": 0.84, "status": "healthy" }
+    ],
+    "itemCount": 0
+  },
+  {
+    "id": "sc_09",
+    "name": "Oakden Furniture Catalog",
+    "status": "ABORTING",
+    "lastRunAt": "2026-12-17T09:00:00.000Z",
+    "lastSuccessAt": "2026-12-17T06:30:00.000Z",
+    "itemsPerHour": 320,
+    "itemsPerHourHistory": [600, 580, 560, 460, 320],
+    "fields": [
+      { "field": "title",       "currentRate": 1.00, "baselineRate": 1.00, "status": "healthy" },
+      { "field": "dimensions",  "currentRate": 0.82, "baselineRate": 0.90, "status": "degraded" },
+      { "field": "price",       "currentRate": 0.98, "baselineRate": 0.97, "status": "healthy" }
+    ],
+    "itemCount": 1020
+  },
+  {
+    "id": "sc_10",
+    "name": "Toolyard Hardware",
+    "status": "TIMING_OUT",
+    "lastRunAt": "2026-12-17T08:00:00.000Z",
+    "lastSuccessAt": "2026-12-17T05:00:00.000Z",
+    "itemsPerHour": 180,
+    "itemsPerHourHistory": [650, 580, 450, 310, 180],
+    "fields": [
+      { "field": "title",       "currentRate": 1.00, "baselineRate": 1.00, "status": "healthy" },
+      { "field": "price",       "currentRate": 0.95, "baselineRate": 0.96, "status": "healthy" },
+      { "field": "sku",         "currentRate": 0.91, "baselineRate": 0.90, "status": "healthy" }
+    ],
+    "itemCount": 490
+  },
+  {
+    "id": "sc_11",
+    "name": "Bulkbarn Wholesale Tracker",
+    "status": "READY",
+    "lastRunAt": "2026-12-17T02:00:00.000Z",
+    "lastSuccessAt": "2026-12-17T02:00:00.000Z",
+    "itemsPerHour": 0,
+    "itemsPerHourHistory": [870, 860, 850, 870, 865],
+    "fields": [
+      { "field": "title",          "currentRate": 1.00, "baselineRate": 1.00, "status": "healthy" },
+      { "field": "price",          "currentRate": 0.99, "baselineRate": 0.99, "status": "healthy" },
+      { "field": "member_price",   "currentRate": 0.88, "baselineRate": 0.87, "status": "healthy" }
+    ],
+    "itemCount": 1740
+  },
+  {
+    "id": "sc_12",
+    "name": "Fjordhome Product Catalog",
+    "status": "SUCCEEDED",
+    "lastRunAt": "2026-12-17T07:30:00.000Z",
+    "lastSuccessAt": "2026-12-17T07:30:00.000Z",
+    "itemsPerHour": 740,
+    "itemsPerHourHistory": [810, 800, 790, 770, 740],
+    "fields": [
+      { "field": "title",       "currentRate": 1.00, "baselineRate": 1.00, "status": "healthy"  },
+      { "field": "price",       "currentRate": 0.97, "baselineRate": 0.98, "status": "healthy"  },
+      { "field": "dimensions",  "currentRate": 0.74, "baselineRate": 0.88, "status": "degraded" },
+      { "field": "materials",   "currentRate": 0.65, "baselineRate": 0.66, "status": "healthy"  }
+    ],
+    "itemCount": 2910
+  }
+]

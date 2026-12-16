@@ -1,0 +1,140 @@
+[
+  {
+    "id": "evt-001",
+    "type": "changed",
+    "itemKey": "Stride Runner 270",
+    "timestamp": "2026-12-17T09:15:00Z",
+    "changes": [
+      { "field": "price", "oldValue": 149.99, "newValue": 119.99 },
+      { "field": "stock", "oldValue": "in stock", "newValue": "low stock (3 left)" }
+    ],
+    "current": {
+      "name": "Stride Runner 270",
+      "sku": "NK-AM270-BLK",
+      "price": 119.99,
+      "stock": "low stock (3 left)"
+    },
+    "previous": {
+      "name": "Stride Runner 270",
+      "sku": "NK-AM270-BLK",
+      "price": 149.99,
+      "stock": "in stock"
+    }
+  },
+  {
+    "id": "evt-002",
+    "type": "changed",
+    "itemKey": "Peak Boost Trainer 22",
+    "timestamp": "2026-12-17T08:30:00Z",
+    "changes": [
+      { "field": "stock", "oldValue": "out of stock", "newValue": "in stock" },
+      { "field": "price", "oldValue": 189.99, "newValue": 164.99 }
+    ],
+    "current": {
+      "name": "Peak Boost Trainer 22",
+      "sku": "AD-UB22-WHT",
+      "price": 164.99,
+      "stock": "in stock"
+    },
+    "previous": {
+      "name": "Peak Boost Trainer 22",
+      "sku": "AD-UB22-WHT",
+      "price": 189.99,
+      "stock": "out of stock"
+    }
+  },
+  {
+    "id": "evt-003",
+    "type": "added",
+    "itemKey": "New Balance 574 Core",
+    "timestamp": "2026-12-17T07:45:00Z",
+    "current": {
+      "name": "New Balance 574 Core",
+      "sku": "NB-574-NVY",
+      "price": 89.99,
+      "stock": "in stock"
+    }
+  },
+  {
+    "id": "evt-004",
+    "type": "removed",
+    "itemKey": "Ridge RS-X Reinvention",
+    "timestamp": "2026-12-16T22:10:00Z",
+    "previous": {
+      "name": "Ridge RS-X Reinvention",
+      "sku": "PM-RSX-REI",
+      "price": 109.99,
+      "stock": "out of stock"
+    }
+  },
+  {
+    "id": "evt-005",
+    "type": "changed",
+    "itemKey": "Asics Gel-Kayano 29",
+    "timestamp": "2026-12-16T18:00:00Z",
+    "changes": [
+      { "field": "price", "oldValue": 159.99, "newValue": 143.99 },
+      { "field": "rating", "oldValue": 4.5, "newValue": 4.3 }
+    ],
+    "current": {
+      "name": "Asics Gel-Kayano 29",
+      "sku": "AS-GK29-BLU",
+      "price": 143.99,
+      "rating": 4.3,
+      "stock": "in stock"
+    },
+    "previous": {
+      "name": "Asics Gel-Kayano 29",
+      "sku": "AS-GK29-BLU",
+      "price": 159.99,
+      "rating": 4.5,
+      "stock": "in stock"
+    }
+  },
+  {
+    "id": "evt-006",
+    "type": "added",
+    "itemKey": "Brooks Ghost 15",
+    "timestamp": "2026-12-16T16:30:00Z",
+    "current": {
+      "name": "Brooks Ghost 15",
+      "sku": "BK-GH15-GRY",
+      "price": 139.99,
+      "stock": "in stock"
+    }
+  },
+  {
+    "id": "evt-007",
+    "type": "changed",
+    "itemKey": "Hoka Clifton 9",
+    "timestamp": "2026-12-16T14:00:00Z",
+    "changes": [
+      { "field": "price", "oldValue": 139.95, "newValue": 155.95 },
+      { "field": "stock", "oldValue": "in stock", "newValue": "out of stock" }
+    ],
+    "current": {
+      "name": "Hoka Clifton 9",
+      "sku": "HK-CL9-BLK",
+      "price": 155.95,
+      "stock": "out of stock"
+    },
+    "previous": {
+      "name": "Hoka Clifton 9",
+      "sku": "HK-CL9-BLK",
+      "price": 139.95,
+      "stock": "in stock"
+    }
+  },
+  {
+    "id": "evt-008",
+    "type": "removed",
+    "itemKey": "Saucony Ride 15",
+    "timestamp": "2026-12-16T12:00:00Z",
+    "previous": {
+      "name": "Saucony Ride 15",
+      "sku": "SC-RD15-YLW",
+      "price": 129.99,
+      "stock": "in stock"
+    }
+  }
+]

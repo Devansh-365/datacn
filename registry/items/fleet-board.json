@@ -1,0 +1,27 @@
+{
+  "name": "fleet-board",
+  "type": "registry:block",
+  "title": "Fleet Board",
+  "description": "One screen for all your scrapers. Spot silently stale, failing, and degraded scrapers at a glance, then drill into field health from a side panel.",
+  "registryDependencies": [
+    "https://ui.getascraper.com/r/run-status-badge.json",
+    "https://ui.getascraper.com/r/field-health.json",
+    "https://ui.getascraper.com/r/monitoring.json",
+    "input",
+    "skeleton",
+    "sheet"
+  ],
+  "files": [
+    {
+      "path": "registry/datacn/blocks/fleet-board.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/fleet-board.tsx"
+    }
+  ],
+  "categories": [
+    "blocks"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "proxy-health",
+  "type": "registry:ui",
+  "title": "Proxy Health",
+  "description": "Monitor a proxy pool: alive vs dead counts, per-group success rates, latency, block and captcha rates, bandwidth budget, and dead proxy retirement.",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": [
+    "table",
+    "badge",
+    "skeleton",
+    "https://ui.getascraper.com/r/credit-meter.json"
+  ],
+  "files": [
+    {
+      "path": "registry/datacn/ui/proxy-health.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": ["monitoring"]
+}

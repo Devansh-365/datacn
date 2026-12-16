@@ -29,6 +29,13 @@ export const blocks: BlockMeta[] = [
       "Track compute and proxy spend against your plan limits, see the cost breakdown for the current period, and review recent runs.",
     files: ["registry/datacn/blocks/usage-overview.tsx"],
   },
+  {
+    slug: "fleet-board",
+    name: "Fleet Board",
+    description:
+      "See every scraper on one screen and spot the ones that failed, went quiet or started returning thin data.",
+    files: ["registry/datacn/blocks/fleet-board.tsx"],
+  },
 ]
 
 export function getBlock(slug: string) {

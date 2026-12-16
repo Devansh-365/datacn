@@ -1,0 +1,13 @@
+{
+  "name": "results-map",
+  "type": "registry:ui",
+  "title": "Results Map",
+  "description": "Plot scraped rows on an interactive map with clustering, popups, dark-mode tile switching, and an accessible list-view fallback.",
+  "dependencies": ["maplibre-gl", "@phosphor-icons/react"],
+  "registryDependencies": ["button", "skeleton"],
+  "files": [
+    { "path": "registry/datacn/ui/results-map.tsx", "type": "registry:ui" },
+    { "path": "registry/datacn/ui/results-map-lazy.tsx", "type": "registry:ui" }
+  ],
+  "categories": ["viewers", "maps"]
+}

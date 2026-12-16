@@ -17,4 +17,11 @@ export const demos: Record<string, ComponentType> = {
   "credit-meter": dynamic(() => import("./credit-meter")),
   "cost-breakdown": dynamic(() => import("./cost-breakdown")),
   "url-list-input": dynamic(() => import("./url-list-input")),
+  "change-feed": dynamic(() => import("./change-feed")),
+  "field-health": dynamic(() => import("./field-health")),
+  "alert-rules": dynamic(() => import("./alert-rules")),
+  "webhook-deliveries": dynamic(() => import("./webhook-deliveries")),
+  "proxy-health": dynamic(() => import("./proxy-health")),
+  "results-map": dynamic(() => import("./results-map")),
+  "agent-trace": dynamic(() => import("./agent-trace")),
 }

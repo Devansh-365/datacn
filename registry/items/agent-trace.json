@@ -1,0 +1,15 @@
+{
+  "name": "agent-trace",
+  "type": "registry:ui",
+  "title": "Agent Trace",
+  "description": "Step-through view of an AI scraping agent run: pages visited, tool calls, model usage, extracted fields, and cost per step.",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": [
+    "trace",
+    "button",
+    "skeleton",
+    "https://ui.getascraper.com/r/json-viewer.json"
+  ],
+  "files": [{ "path": "registry/datacn/ui/agent-trace.tsx", "type": "registry:ui" }],
+  "categories": ["viewers"]
+}

@@ -1,0 +1,147 @@
+[
+  {
+    "id": "wh_01",
+    "event": "run.succeeded",
+    "url": "https://hooks.example.com/datacn/notify?source=apify&env=production",
+    "status": "success",
+    "httpStatus": 200,
+    "attempts": 1,
+    "maxAttempts": 3,
+    "idempotencyKey": "run_abc123_succeeded",
+    "isDuplicate": false,
+    "payload": {
+      "event": "run.succeeded",
+      "runId": "run_abc123",
+      "actorName": "apify/web-scraper",
+      "itemCount": 1842,
+      "costUsd": 0.42,
+      "finishedAt": "2026-12-17T07:04:23.000Z"
+    },
+    "responseBody": "{\"ok\":true}",
+    "durationMs": 243,
+    "createdAt": "2026-12-17T07:04:25.000Z",
+    "lastAttemptAt": "2026-12-17T07:04:25.000Z",
+    "attemptLog": [
+      { "attemptNumber": 1, "timestamp": "2026-12-17T07:04:25.000Z", "httpStatus": 200, "durationMs": 243 }
+    ]
+  },
+  {
+    "id": "wh_02",
+    "event": "run.succeeded",
+    "url": "https://hooks.example.com/datacn/notify?source=apify&env=production",
+    "status": "success",
+    "httpStatus": 200,
+    "attempts": 1,
+    "maxAttempts": 3,
+    "idempotencyKey": "run_abc123_succeeded",
+    "isDuplicate": true,
+    "payload": {
+      "event": "run.succeeded",
+      "runId": "run_abc123",
+      "actorName": "apify/web-scraper",
+      "itemCount": 1842,
+      "costUsd": 0.42,
+      "finishedAt": "2026-12-17T07:04:23.000Z"
+    },
+    "responseBody": "{\"ok\":true}",
+    "durationMs": 198,
+    "createdAt": "2026-12-17T07:04:26.000Z",
+    "lastAttemptAt": "2026-12-17T07:04:26.000Z",
+    "attemptLog": [
+      { "attemptNumber": 1, "timestamp": "2026-12-17T07:04:26.000Z", "httpStatus": 200, "durationMs": 198 }
+    ]
+  },
+  {
+    "id": "wh_03",
+    "event": "run.failed",
+    "url": "https://hooks.acme-corp.io/scraper-alerts",
+    "status": "failed",
+    "httpStatus": 503,
+    "attempts": 3,
+    "maxAttempts": 3,
+    "idempotencyKey": "run_def456_failed",
+    "isDuplicate": false,
+    "payload": {
+      "event": "run.failed",
+      "runId": "run_def456",
+      "actorName": "apify/playwright-scraper",
+      "errorMessage": "Memory limit exceeded"
+    },
+    "responseBody": "{\"error\":\"Service temporarily unavailable\"}",
+    "durationMs": 12050,
+    "createdAt": "2026-12-17T06:31:10.000Z",
+    "lastAttemptAt": "2026-12-17T06:38:40.000Z",
+    "attemptLog": [
+      { "attemptNumber": 1, "timestamp": "2026-12-17T06:31:10.000Z", "httpStatus": 503, "durationMs": 2100, "error": "503 Service Unavailable" },
+      { "attemptNumber": 2, "timestamp": "2026-12-17T06:34:10.000Z", "httpStatus": 503, "durationMs": 4800, "error": "503 Service Unavailable" },
+      { "attemptNumber": 3, "timestamp": "2026-12-17T06:38:40.000Z", "httpStatus": 503, "durationMs": 5150, "error": "503 Service Unavailable" }
+    ]
+  },
+  {
+    "id": "wh_04",
+    "event": "dataset.updated",
+    "url": "https://api.my-pipeline.dev/webhooks/inbound",
+    "status": "retrying",
+    "httpStatus": 429,
+    "attempts": 2,
+    "maxAttempts": 5,
+    "idempotencyKey": "ds_ghi789_updated",
+    "isDuplicate": false,
+    "payload": {
+      "event": "dataset.updated",
+      "datasetId": "ds_ghi789",
+      "newItemCount": 320,
+      "runId": "run_xyz999"
+    },
+    "durationMs": 892,
+    "createdAt": "2026-12-17T05:50:00.000Z",
+    "lastAttemptAt": "2026-12-17T05:55:00.000Z",
+    "nextRetryAt": "2026-12-17T06:05:00.000Z",
+    "attemptLog": [
+      { "attemptNumber": 1, "timestamp": "2026-12-17T05:50:00.000Z", "httpStatus": 429, "durationMs": 410, "error": "429 Too Many Requests" },
+      { "attemptNumber": 2, "timestamp": "2026-12-17T05:55:00.000Z", "httpStatus": 429, "durationMs": 482, "error": "429 Too Many Requests" }
+    ]
+  },
+  {
+    "id": "wh_05",
+    "event": "run.succeeded",
+    "url": "https://hooks.example.com/datacn/notify?source=apify&env=production",
+    "status": "pending",
+    "attempts": 0,
+    "maxAttempts": 3,
+    "idempotencyKey": "run_jkl012_succeeded",
+    "isDuplicate": false,
+    "payload": {
+      "event": "run.succeeded",
+      "runId": "run_jkl012",
+      "actorName": "my-org/product-scraper",
+      "itemCount": 988,
+      "costUsd": 0.19
+    },
+    "durationMs": null,
+    "createdAt": "2026-12-17T07:10:00.000Z"
+  },
+  {
+    "id": "wh_06",
+    "event": "run.aborted",
+    "url": "https://notify.internal.corp/datacn-events",
+    "status": "success",
+    "httpStatus": 204,
+    "attempts": 1,
+    "maxAttempts": 3,
+    "idempotencyKey": "run_mno345_aborted",
+    "isDuplicate": false,
+    "payload": {
+      "event": "run.aborted",
+      "runId": "run_mno345",
+      "actorName": "apify/google-maps-scraper",
+      "abortedBy": "user"
+    },
+    "durationMs": 155,
+    "createdAt": "2026-12-17T04:03:35.000Z",
+    "lastAttemptAt": "2026-12-17T04:03:35.000Z",
+    "attemptLog": [
+      { "attemptNumber": 1, "timestamp": "2026-12-17T04:03:35.000Z", "httpStatus": 204, "durationMs": 155 }
+    ]
+  }
+]

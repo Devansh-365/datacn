@@ -1,0 +1,132 @@
+{
+  "steps": [
+    {
+      "id": "agent-1",
+      "kind": "agent",
+      "title": "Scrape product: Meridian AX Pro Blender",
+      "status": "success",
+      "durationMs": 4821,
+      "children": [
+        {
+          "id": "page-1",
+          "kind": "page",
+          "title": "Product detail page",
+          "status": "success",
+          "url": "https://shop.meridiantools.com/products/ax-pro-blender",
+          "durationMs": 2341,
+          "children": [
+            {
+              "id": "tool-1",
+              "kind": "tool",
+              "title": "fetch_html",
+              "status": "success",
+              "durationMs": 892,
+              "toolName": "fetch_html",
+              "toolInput": {
+                "url": "https://shop.meridiantools.com/products/ax-pro-blender",
+                "timeout": 10000,
+                "headers": { "accept": "text/html" }
+              },
+              "toolOutput": { "status": 200, "bytes": 48291, "cached": false }
+            },
+            {
+              "id": "model-1",
+              "kind": "model",
+              "title": "Extract product fields",
+              "status": "success",
+              "durationMs": 1104,
+              "modelName": "gpt-4o-mini",
+              "tokens": { "input": 2104, "output": 312 },
+              "costUsd": 0.00041
+            },
+            {
+              "id": "extract-1",
+              "kind": "extract",
+              "title": "Extracted fields",
+              "status": "success",
+              "durationMs": 12,
+              "fields": {
+                "name": { "value": "Meridian AX Pro Blender", "selector": "h1.product-title" },
+                "price": { "value": 149.99, "selector": ".price-current" },
+                "currency": { "value": "USD" },
+                "in_stock": { "value": true, "selector": "[data-stock]" },
+                "sku": { "value": "MRD-AX-PRO-BLK", "selector": ".sku-code" },
+                "rating": { "value": 4.7, "selector": ".rating-score" },
+                "review_count": { "value": 1284, "selector": ".review-count" }
+              }
+            }
+          ]
+        },
+        {
+          "id": "page-2",
+          "kind": "page",
+          "title": "Specifications page",
+          "status": "success",
+          "url": "https://shop.meridiantools.com/products/ax-pro-blender/specs",
+          "durationMs": 1948,
+          "children": [
+            {
+              "id": "tool-2",
+              "kind": "tool",
+              "title": "fetch_html (attempt 1)",
+              "status": "error",
+              "durationMs": 408,
+              "toolName": "fetch_html",
+              "toolInput": {
+                "url": "https://shop.meridiantools.com/products/ax-pro-blender/specs",
+                "timeout": 5000
+              },
+              "toolOutput": { "error": "ETIMEDOUT", "code": 408 }
+            },
+            {
+              "id": "tool-3",
+              "kind": "tool",
+              "title": "fetch_html (attempt 2)",
+              "status": "success",
+              "durationMs": 711,
+              "toolName": "fetch_html",
+              "toolInput": {
+                "url": "https://shop.meridiantools.com/products/ax-pro-blender/specs",
+                "timeout": 10000
+              },
+              "toolOutput": { "status": 200, "bytes": 12881, "cached": false }
+            },
+            {
+              "id": "model-2",
+              "kind": "model",
+              "title": "Extract spec fields",
+              "status": "success",
+              "durationMs": 788,
+              "modelName": "gpt-4o-mini",
+              "tokens": { "input": 988, "output": 198 },
+              "costUsd": 0.00022
+            },
+            {
+              "id": "extract-2",
+              "kind": "extract",
+              "title": "Extracted specifications",
+              "status": "success",
+              "durationMs": 9,
+              "fields": {
+                "wattage": { "value": "1200W", "selector": "td[data-spec=wattage]" },
+                "capacity": { "value": "2.0L", "selector": "td[data-spec=capacity]" },
+                "blade_material": { "value": "Stainless Steel", "selector": "td[data-spec=blade]" },
+                "warranty": { "value": "3 years", "selector": "td[data-spec=warranty]" }
+              }
+            }
+          ]
+        },
+        {
+          "id": "tool-4",
+          "kind": "tool",
+          "title": "validate_schema",
+          "status": "success",
+          "durationMs": 23,
+          "toolName": "validate_schema",
+          "toolInput": { "schema": "product_v2", "strict": true },
+          "toolOutput": { "valid": true, "errors": [] }
+        }
+      ]
+    }
+  ]
+}
