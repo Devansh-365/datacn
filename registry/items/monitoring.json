@@ -1,0 +1,13 @@
+{
+  "name": "monitoring",
+  "type": "registry:lib",
+  "title": "Monitoring Utilities",
+  "description": "Pure functions for fill-rate analysis, change detection, and baseline comparison across scraper runs. Zero dependencies, no React required.",
+  "files": [
+    {
+      "path": "registry/datacn/lib/monitoring.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "categories": ["monitoring"]
+}

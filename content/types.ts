@@ -15,7 +15,7 @@ export interface ComponentMeta {
   description: string
   category: Category
   status: "live" | "soon"
-  wave: 1 | 2
+  wave: 1 | 2 | 3
   /** Source files shown in the Code tab, relative to the repo root. */
   files: string[]
   dependencies: string[]
