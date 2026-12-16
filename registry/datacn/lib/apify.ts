@@ -16,6 +16,15 @@ import type { CreditMeterProps } from "@/registry/datacn/ui/credit-meter"
 import type { Run }              from "@/registry/datacn/ui/runs-table"
 import type { ColumnDef }        from "@/registry/datacn/ui/dataset-table"
 import type { JSONSchema7 }      from "@/registry/datacn/ui/input-schema-form"
+import type { FleetScraper }    from "@/registry/datacn/blocks/fleet-board"
+import type { FieldHealthItem } from "@/registry/datacn/ui/field-health"
+import type { ChangeEvent }     from "@/registry/datacn/ui/change-feed"
+import type { WebhookDelivery } from "@/registry/datacn/ui/webhook-deliveries"
+import {
+  fieldFillRates,
+  median,
+  detectChanges,
+} from "@/registry/datacn/lib/monitoring"
 
 // ─── Input types ─────────────────────────────────────────────────────────────
 
@@ -423,4 +432,378 @@ export function fromApifyDataset(
  */
 export function fromApifyInputSchema(schema: ApifyInputSchema): JSONSchema7 {
   return schema
+}
+
+// ─── Monitoring adapter types ─────────────────────────────────────────────────
+
+/**
+ * One HTTP call attempt recorded by an Apify webhook dispatch.
+ * Field names follow the Apify API v2 /v2/webhook-dispatches shape.
+ * All fields are optional because availability varies across account plans.
+ *
+ * Note: `responseBody` and `responseStatus` could not be verified against
+ * live Apify API docs at authoring time; they are kept optional for safety.
+ */
+export interface ApifyWebhookDispatchCall {
+  startedAt?: string
+  finishedAt?: string
+  errorMessage?: string | null
+  responseStatus?: number | null
+  responseBody?: string | null
+}
+
+/**
+ * Minimal Apify webhook dispatch object (subset of /v2/webhook-dispatches).
+ * Field names follow the Apify REST API v2 response.
+ *
+ * Note: `url` and `actorId` presence could not be verified against live Apify
+ * API docs at authoring time; they are kept optional.
+ */
+export interface ApifyWebhookDispatch {
+  id: string
+  status?: string
+  eventType?: string
+  createdAt?: string
+  webhookId?: string
+  actorRunId?: string
+  actorId?: string
+  /** Destination URL the webhook fired at. Present on some Apify account plans. */
+  url?: string
+  calls?: ApifyWebhookDispatchCall[]
+}
+
+/**
+ * Runs and optional dataset items for a single actor, used by fromApifyRunsToFleet.
+ * Runs may be in any order; the adapter sorts them by startedAt internally.
+ */
+export interface ApifyActorRuns {
+  actorId: string
+  actorName?: string
+  /** All available runs for this actor. Sorted by startedAt internally. */
+  runs: ApifyRun[]
+  /**
+   * Item counts per run, in the same order as runs[].
+   * Used to compute itemsPerHour and itemsPerHourHistory.
+   */
+  itemCounts?: number[]
+  /** Dataset items from the latest run, for field health computation. */
+  currentItems?: Record<string, unknown>[]
+  /** Dataset items from previous runs, oldest first. Used as the baseline for field health. */
+  previousItems?: Record<string, unknown>[][]
+}
+
+export interface FromApifyRunsToFleetOptions {
+  /**
+   * Minimum fill-rate drop before a field is flagged degraded.
+   * Fraction 0–1. Default 0.1 (10 pp).
+   */
+  degradedThreshold?: number
+  /**
+   * Drop fraction at which a field becomes critical. Default 0.3 (30 pp).
+   */
+  criticalThreshold?: number
+}
+
+export interface FromApifyDatasetsToFieldHealthOptions {
+  degradedThreshold?: number
+  criticalThreshold?: number
+}
+
+// ─── Monitoring adapter helpers ───────────────────────────────────────────────
+
+function computeItemsPerHour(itemCount: number, run: ApifyRun): number {
+  const durationMs =
+    run.stats?.durationMillis ??
+    (run.finishedAt && run.startedAt
+      ? new Date(run.finishedAt).getTime() - new Date(run.startedAt).getTime()
+      : null)
+  if (!durationMs || durationMs <= 0) return 0
+  return Math.round(itemCount / (durationMs / 3_600_000))
+}
+
+// ─── fromApifyDatasetsToFieldHealth ──────────────────────────────────────────
+
+/**
+ * Builds FieldHealthItem[] from two dataset snapshots.
+ *
+ * The baseline fill rate per field is the median across all previous runs.
+ * When no previous runs are supplied the baseline equals the current rate
+ * (all fields show healthy).
+ *
+ * @example
+ * ```tsx
+ * import { fromApifyDatasetsToFieldHealth } from "@/lib/adapter-apify"
+ * import { FieldHealth } from "@/components/ui/field-health"
+ *
+ * const { fields, itemCount } = fromApifyDatasetsToFieldHealth(currentItems, previousItems)
+ * return <FieldHealth fields={fields} itemCount={itemCount} />
+ * ```
+ */
+export function fromApifyDatasetsToFieldHealth(
+  currentItems: Record<string, unknown>[],
+  previousRunsItems: Record<string, unknown>[][],
+  options: FromApifyDatasetsToFieldHealthOptions = {},
+): { fields: FieldHealthItem[]; itemCount: { current: number; baseline: number } } {
+  const { degradedThreshold = 0.1, criticalThreshold = 0.3 } = options
+
+  const currentRates = fieldFillRates(currentItems)
+  const prevRatesPerRun = previousRunsItems.map(fieldFillRates)
+
+  const allFields = new Set([
+    ...Object.keys(currentRates),
+    ...prevRatesPerRun.flatMap((r) => Object.keys(r)),
+  ])
+
+  const fields: FieldHealthItem[] = Array.from(allFields).map((field) => {
+    const currentRate = currentRates[field] ?? 0
+    const prevValues = prevRatesPerRun.map((r) => r[field] ?? 0)
+    const baselineRate = prevValues.length > 0 ? median(prevValues) : currentRate
+    const drop = baselineRate - currentRate
+
+    let status: "healthy" | "degraded" | "critical"
+    if (drop >= criticalThreshold) status = "critical"
+    else if (drop >= degradedThreshold) status = "degraded"
+    else status = "healthy"
+
+    return { field, currentRate, baselineRate, status }
+  })
+
+  const baselineItemCount =
+    previousRunsItems.length > 0
+      ? median(previousRunsItems.map((items) => items.length))
+      : currentItems.length
+
+  return {
+    fields,
+    itemCount: { current: currentItems.length, baseline: baselineItemCount },
+  }
+}
+
+// ─── fromApifyDatasetsToChangeFeed ────────────────────────────────────────────
+
+/**
+ * Produces ChangeEvent[] by comparing two Apify dataset snapshots.
+ * Pass the events directly to ChangeFeed.
+ *
+ * @example
+ * ```tsx
+ * import { fromApifyDatasetsToChangeFeed } from "@/lib/adapter-apify"
+ * import { ChangeFeed } from "@/components/ui/change-feed"
+ *
+ * const events = fromApifyDatasetsToChangeFeed(previousItems, currentItems, "url")
+ * return <ChangeFeed events={events} keyField="url" />
+ * ```
+ */
+export function fromApifyDatasetsToChangeFeed(
+  previousItems: Record<string, unknown>[],
+  currentItems: Record<string, unknown>[],
+  keyField: string | ((item: Record<string, unknown>) => string),
+): ChangeEvent[] {
+  const { added, removed, changed } = detectChanges(previousItems, currentItems, keyField)
+
+  const getKeyStr: (item: Record<string, unknown>) => string =
+    typeof keyField === "function"
+      ? keyField
+      : (item) => String(item[keyField] ?? "")
+
+  const now = new Date().toISOString()
+  const events: ChangeEvent[] = []
+
+  for (const item of added) {
+    const itemKey = getKeyStr(item)
+    events.push({
+      id: `added-${itemKey}`,
+      type: "added",
+      itemKey,
+      timestamp: now,
+      current: item,
+    })
+  }
+
+  for (const item of removed) {
+    const itemKey = getKeyStr(item)
+    events.push({
+      id: `removed-${itemKey}`,
+      type: "removed",
+      itemKey,
+      timestamp: now,
+      previous: item,
+    })
+  }
+
+  for (const { key, previous, current, changedFields } of changed) {
+    events.push({
+      id: `changed-${key}`,
+      type: "changed",
+      itemKey: key,
+      timestamp: now,
+      changes: changedFields,
+      current,
+      previous,
+    })
+  }
+
+  return events
+}
+
+// ─── fromApifyWebhookDispatches ───────────────────────────────────────────────
+
+function mapDispatchStatus(
+  dispatch: ApifyWebhookDispatch,
+): "success" | "failed" | "pending" | "retrying" {
+  const s = dispatch.status?.toUpperCase() ?? ""
+  if (s === "SUCCEEDED") return "success"
+  if (s === "FAILED") {
+    const attempts = dispatch.calls?.length ?? 0
+    return attempts > 1 ? "retrying" : "failed"
+  }
+  return "pending"
+}
+
+/**
+ * Converts an Apify webhook dispatch list to WebhookDelivery[] for
+ * WebhookDeliveries. Marks isDuplicate when the same (eventType, actorRunId)
+ * pair appears more than once in the list.
+ *
+ * @example
+ * ```tsx
+ * import { fromApifyWebhookDispatches } from "@/lib/adapter-apify"
+ * import { WebhookDeliveries } from "@/components/ui/webhook-deliveries"
+ *
+ * const deliveries = fromApifyWebhookDispatches(dispatches)
+ * return <WebhookDeliveries deliveries={deliveries} />
+ * ```
+ */
+export function fromApifyWebhookDispatches(
+  dispatches: ApifyWebhookDispatch[],
+): WebhookDelivery[] {
+  const seenKeys = new Map<string, boolean>()
+
+  return dispatches.map((dispatch) => {
+    const calls = dispatch.calls ?? []
+    const lastCall = calls[calls.length - 1]
+
+    const dupeKey = `${dispatch.eventType ?? ""}::${dispatch.actorRunId ?? dispatch.id}`
+    const isDuplicate = seenKeys.has(dupeKey)
+    if (!isDuplicate) seenKeys.set(dupeKey, true)
+
+    let durationMs: number | null = null
+    if (lastCall?.startedAt && lastCall?.finishedAt) {
+      durationMs =
+        new Date(lastCall.finishedAt).getTime() - new Date(lastCall.startedAt).getTime()
+    }
+
+    const idempotencyKey =
+      dispatch.actorRunId
+        ? `${dispatch.eventType ?? ""}::${dispatch.actorRunId}`
+        : undefined
+
+    return {
+      id: dispatch.id,
+      event: dispatch.eventType ?? "ACTOR.RUN.UNKNOWN",
+      url: dispatch.url ?? `webhook:${dispatch.webhookId ?? dispatch.id}`,
+      status: mapDispatchStatus(dispatch),
+      httpStatus: lastCall?.responseStatus ?? undefined,
+      attempts: calls.length,
+      maxAttempts: Math.max(calls.length, 1),
+      idempotencyKey,
+      isDuplicate: isDuplicate || undefined,
+      payload: {
+        eventType: dispatch.eventType,
+        actorRunId: dispatch.actorRunId,
+        actorId: dispatch.actorId,
+        webhookId: dispatch.webhookId,
+      },
+      responseBody: lastCall?.responseBody ?? undefined,
+      durationMs,
+      createdAt: dispatch.createdAt ?? new Date().toISOString(),
+      lastAttemptAt: lastCall?.startedAt ?? undefined,
+    } satisfies WebhookDelivery
+  })
+}
+
+// ─── fromApifyRunsToFleet ─────────────────────────────────────────────────────
+
+/**
+ * Converts grouped Apify actor runs to FleetScraper[] for FleetBoard.
+ *
+ * Status comes from the latest run. lastSuccessAt comes from the most recent
+ * SUCCEEDED run. itemsPerHourHistory is derived from itemCounts and run
+ * durations. When currentItems and previousItems are supplied, field health is
+ * computed via fromApifyDatasetsToFieldHealth.
+ *
+ * @example
+ * ```tsx
+ * import { fromApifyRunsToFleet } from "@/lib/adapter-apify"
+ * import { FleetBoard } from "@/components/blocks/fleet-board"
+ *
+ * const scrapers = fromApifyRunsToFleet([
+ *   { actorId: "my-org/product-scraper", actorName: "Product Scraper", runs, itemCounts },
+ * ])
+ * return <FleetBoard scrapers={scrapers} />
+ * ```
+ */
+export function fromApifyRunsToFleet(
+  actors: ApifyActorRuns[],
+  options?: FromApifyRunsToFleetOptions,
+): FleetScraper[] {
+  return actors.map((actor) => {
+    const sorted = [...actor.runs].sort(
+      (a, b) => new Date(a.startedAt).getTime() - new Date(b.startedAt).getTime(),
+    )
+
+    if (sorted.length === 0) {
+      return {
+        id: actor.actorId,
+        name: actor.actorName ?? actor.actorId,
+        status: "READY" as const,
+        lastRunAt: null,
+        lastSuccessAt: null,
+        itemsPerHour: 0,
+        itemsPerHourHistory: [],
+        fields: [],
+        itemCount: 0,
+      }
+    }
+
+    const latest = sorted[sorted.length - 1]
+    const status = toRunStatus(latest.status)
+    const lastRunAt = latest.startedAt ?? null
+
+    const lastSuccess = [...sorted].reverse().find((r) => r.status === "SUCCEEDED")
+    const lastSuccessAt = lastSuccess?.finishedAt ?? null
+
+    const itemsPerHourHistory = sorted.map((run, idx) => {
+      const count = actor.itemCounts?.[idx] ?? 0
+      return computeItemsPerHour(count, run)
+    })
+
+    const latestIdx = sorted.length - 1
+    const latestItemCount = actor.itemCounts?.[latestIdx] ?? 0
+
+    let fields: FieldHealthItem[] = []
+    let itemCount = latestItemCount
+
+    if (actor.currentItems) {
+      const result = fromApifyDatasetsToFieldHealth(
+        actor.currentItems,
+        actor.previousItems ?? [],
+        options,
+      )
+      fields = result.fields
+      itemCount = result.itemCount.current
+    }
+
+    return {
+      id: actor.actorId,
+      name: actor.actorName ?? actor.actorId,
+      status,
+      lastRunAt,
+      lastSuccessAt,
+      itemsPerHour: itemsPerHourHistory[latestIdx] ?? 0,
+      itemsPerHourHistory,
+      fields,
+      itemCount,
+    }
+  })
 }

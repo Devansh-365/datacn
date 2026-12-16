@@ -73,6 +73,64 @@ const fromApifyDatasetSig = `function fromApifyDataset(
 
 const fromApifyInputSchemaSig = `function fromApifyInputSchema(schema: ApifyInputSchema): JSONSchema7`
 
+const fromApifyRunsToFleetSig = `function fromApifyRunsToFleet(
+  actors: ApifyActorRuns[],
+  options?: { degradedThreshold?: number; criticalThreshold?: number },
+): FleetScraper[]`
+
+const fromApifyRunsToFleetExample = `import { fromApifyRunsToFleet } from "@/lib/adapter-apify"
+import { FleetBoard } from "@/components/blocks/fleet-board"
+
+// runs and itemCounts come from your Apify API responses
+const scrapers = fromApifyRunsToFleet([
+  {
+    actorId: "my-org/product-scraper",
+    actorName: "Product Scraper",
+    runs,
+    itemCounts,
+    currentItems,
+    previousItems,
+  },
+])
+return <FleetBoard scrapers={scrapers} />`
+
+const fromApifyDatasetsToFieldHealthSig = `function fromApifyDatasetsToFieldHealth(
+  currentItems: Record<string, unknown>[],
+  previousRunsItems: Record<string, unknown>[][],
+  options?: { degradedThreshold?: number; criticalThreshold?: number },
+): { fields: FieldHealthItem[]; itemCount: { current: number; baseline: number } }`
+
+const fromApifyDatasetsToFieldHealthExample = `import { fromApifyDatasetsToFieldHealth } from "@/lib/adapter-apify"
+import { FieldHealth } from "@/components/ui/field-health"
+
+// currentItems: latest dataset, previousRunsItems: prior datasets oldest-first
+const { fields, itemCount } = fromApifyDatasetsToFieldHealth(currentItems, previousRunsItems)
+return <FieldHealth fields={fields} itemCount={itemCount} />`
+
+const fromApifyDatasetsToChangeFeedSig = `function fromApifyDatasetsToChangeFeed(
+  previousItems: Record<string, unknown>[],
+  currentItems: Record<string, unknown>[],
+  keyField: string | ((item: Record<string, unknown>) => string),
+): ChangeEvent[]`
+
+const fromApifyDatasetsToChangeFeedExample = `import { fromApifyDatasetsToChangeFeed } from "@/lib/adapter-apify"
+import { ChangeFeed } from "@/components/ui/change-feed"
+
+// Compare two consecutive dataset snapshots by URL
+const events = fromApifyDatasetsToChangeFeed(previousItems, currentItems, "url")
+return <ChangeFeed events={events} keyField="url" />`
+
+const fromApifyWebhookDispatchesSig = `function fromApifyWebhookDispatches(
+  dispatches: ApifyWebhookDispatch[],
+): WebhookDelivery[]`
+
+const fromApifyWebhookDispatchesExample = `import { fromApifyWebhookDispatches } from "@/lib/adapter-apify"
+import { WebhookDeliveries } from "@/components/ui/webhook-deliveries"
+
+// dispatches: response from GET /v2/webhook-dispatches
+const deliveries = fromApifyWebhookDispatches(dispatches)
+return <WebhookDeliveries deliveries={deliveries} />`
+
 export default function AdaptersContent() {
   return (
     <div>
@@ -220,6 +278,108 @@ export default function AdaptersContent() {
             <CodeBlock code={fromApifyInputSchemaSig} lang="ts" />
             <div className="mt-4">
               <CodeBlock code={inputSchemaExample} lang="tsx" />
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="mb-3 text-2xl">Monitoring adapters</h2>
+        <p className="mb-4 text-[15px] text-muted-foreground leading-relaxed">
+          These four functions connect Apify run and dataset data to the monitoring components.
+          They all require the{" "}
+          <code className="rounded-md bg-surface-raised px-1 py-0.5 font-mono text-[12px]">
+            monitoring
+          </code>{" "}
+          lib (installed automatically as a dependency).
+        </p>
+
+        <div className="mt-10 space-y-10">
+
+          <div>
+            <p className="mb-1 text-[14px] font-medium text-foreground">fromApifyRunsToFleet</p>
+            <p className="mb-3 text-[13px] text-muted-foreground">
+              Groups actor runs by actor and builds a{" "}
+              <code className="rounded-md bg-surface-raised px-1 py-0.5 font-mono text-[12px]">
+                FleetScraper[]
+              </code>{" "}
+              for FleetBoard. Status comes from the latest run. Items per hour and the sparkline
+              history are computed from run durations and item counts. Pass{" "}
+              <code className="rounded-md bg-surface-raised px-1 py-0.5 font-mono text-[12px]">
+                currentItems
+              </code>{" "}
+              and{" "}
+              <code className="rounded-md bg-surface-raised px-1 py-0.5 font-mono text-[12px]">
+                previousItems
+              </code>{" "}
+              to get per-field health data alongside each scraper card.
+            </p>
+            <CodeBlock code={fromApifyRunsToFleetSig} lang="ts" />
+            <div className="mt-4">
+              <CodeBlock code={fromApifyRunsToFleetExample} lang="tsx" />
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-1 text-[14px] font-medium text-foreground">fromApifyDatasetsToFieldHealth</p>
+            <p className="mb-3 text-[13px] text-muted-foreground">
+              Computes per-field fill rates for the current run and compares them against the
+              median across previous runs. Returns{" "}
+              <code className="rounded-md bg-surface-raised px-1 py-0.5 font-mono text-[12px]">
+                fields
+              </code>{" "}
+              and an{" "}
+              <code className="rounded-md bg-surface-raised px-1 py-0.5 font-mono text-[12px]">
+                itemCount
+              </code>{" "}
+              object ready for FieldHealth. Fields with no previous runs use the current rate as
+              their own baseline, so they always start healthy.
+            </p>
+            <CodeBlock code={fromApifyDatasetsToFieldHealthSig} lang="ts" />
+            <div className="mt-4">
+              <CodeBlock code={fromApifyDatasetsToFieldHealthExample} lang="tsx" />
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-1 text-[14px] font-medium text-foreground">fromApifyDatasetsToChangeFeed</p>
+            <p className="mb-3 text-[13px] text-muted-foreground">
+              Compares two dataset snapshots and returns a{" "}
+              <code className="rounded-md bg-surface-raised px-1 py-0.5 font-mono text-[12px]">
+                ChangeEvent[]
+              </code>{" "}
+              for ChangeFeed. Each event describes an added, removed, or changed item with
+              field-level old and new values. Pass a field name or a key function to identify
+              items across runs.
+            </p>
+            <CodeBlock code={fromApifyDatasetsToChangeFeedSig} lang="ts" />
+            <div className="mt-4">
+              <CodeBlock code={fromApifyDatasetsToChangeFeedExample} lang="tsx" />
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-1 text-[14px] font-medium text-foreground">fromApifyWebhookDispatches</p>
+            <p className="mb-3 text-[13px] text-muted-foreground">
+              Converts the Apify webhook dispatch list to{" "}
+              <code className="rounded-md bg-surface-raised px-1 py-0.5 font-mono text-[12px]">
+                WebhookDelivery[]
+              </code>{" "}
+              for WebhookDeliveries. HTTP status and duration come from the last call attempt.
+              Dispatches with the same{" "}
+              <code className="rounded-md bg-surface-raised px-1 py-0.5 font-mono text-[12px]">
+                eventType
+              </code>{" "}
+              and{" "}
+              <code className="rounded-md bg-surface-raised px-1 py-0.5 font-mono text-[12px]">
+                actorRunId
+              </code>{" "}
+              are marked as duplicates.
+            </p>
+            <CodeBlock code={fromApifyWebhookDispatchesSig} lang="ts" />
+            <div className="mt-4">
+              <CodeBlock code={fromApifyWebhookDispatchesExample} lang="tsx" />
             </div>
           </div>
 

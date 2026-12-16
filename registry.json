@@ -16,7 +16,12 @@
         "https://ui.getascraper.com/r/credit-meter.json",
         "https://ui.getascraper.com/r/runs-table.json",
         "https://ui.getascraper.com/r/dataset-table.json",
-        "https://ui.getascraper.com/r/input-schema-form.json"
+        "https://ui.getascraper.com/r/input-schema-form.json",
+        "https://ui.getascraper.com/r/monitoring.json",
+        "https://ui.getascraper.com/r/field-health.json",
+        "https://ui.getascraper.com/r/change-feed.json",
+        "https://ui.getascraper.com/r/webhook-deliveries.json",
+        "https://ui.getascraper.com/r/fleet-board.json"
       ],
       "files": [
         {
@@ -57,7 +62,7 @@
       "name": "alert-rules",
       "type": "registry:ui",
       "title": "Alert Rules",
-      "description": "Build alert rules with conditions, channels, cooldown, and mute controls. Emits a serializable rules object — no sending logic included.",
+      "description": "Build alert rules with conditions, channels, cooldown, and mute controls. Emits a serializable rules object \u2014 no sending logic included.",
       "dependencies": [
         "@phosphor-icons/react"
       ],

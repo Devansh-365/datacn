@@ -11,7 +11,12 @@
     "https://ui.getascraper.com/r/credit-meter.json",
     "https://ui.getascraper.com/r/runs-table.json",
     "https://ui.getascraper.com/r/dataset-table.json",
-    "https://ui.getascraper.com/r/input-schema-form.json"
+    "https://ui.getascraper.com/r/input-schema-form.json",
+    "https://ui.getascraper.com/r/monitoring.json",
+    "https://ui.getascraper.com/r/field-health.json",
+    "https://ui.getascraper.com/r/change-feed.json",
+    "https://ui.getascraper.com/r/webhook-deliveries.json",
+    "https://ui.getascraper.com/r/fleet-board.json"
   ],
   "files": [
     {
