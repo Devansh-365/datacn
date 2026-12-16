@@ -5,6 +5,7 @@ import { CronExpressionParser } from "cron-parser"
 import cronstrue from "cronstrue"
 import { cn } from "@/lib/utils"
 import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -37,7 +38,42 @@ export interface CronBuilderProps {
   presets?: Array<{ label: string; cron: string }>
   /** Timezone for next-run calculations. Defaults to the user's local timezone. */
   timezone?: string
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function CronBuilderSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="cron-builder-skeleton"
+      className={cn("flex flex-col gap-4 rounded-lg border bg-card p-4", className)}
+    >
+      <span className="sr-only">Loading ...</span>
+      {/* human-readable placeholder */}
+      <Skeleton className="h-5 w-56" />
+      {/* 5 field token buttons */}
+      <div className="flex gap-1.5">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Skeleton key={i} className="h-12 flex-1 rounded-md" />
+        ))}
+      </div>
+      {/* expression input */}
+      <div className="flex flex-col gap-1.5">
+        <Skeleton className="h-3 w-20" />
+        <Skeleton className="h-9 w-full rounded-md" />
+      </div>
+      {/* presets row */}
+      <div className="flex gap-1.5">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Skeleton key={i} className="h-6 w-20 rounded-full" />
+        ))}
+      </div>
+    </div>
+  )
 }
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -333,6 +369,7 @@ export function CronBuilder({
   showNextRuns = 5,
   presets = DEFAULT_PRESETS,
   timezone,
+  loading = false,
   className,
 }: CronBuilderProps) {
   const [fields,      setFields     ] = React.useState<CronField[]>(() => parseExpressionFields(valueProp))
@@ -392,6 +429,8 @@ export function CronBuilder({
 
   const exprTokens = canonicalExpr.split(" ")
   const rawHasFiveTokens = rawInput.trim().split(/\s+/).length >= 5
+
+  if (loading) return <CronBuilderSkeleton className={className} />
 
   return (
     <div

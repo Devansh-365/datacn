@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest"
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { CronBuilder } from "@/registry/datacn/ui/cron-builder"
+import { CronBuilder, CronBuilderSkeleton } from "@/registry/datacn/ui/cron-builder"
 
 describe("CronBuilder", () => {
   it("renders with default expression", () => {
@@ -83,5 +83,26 @@ describe("CronBuilder", () => {
     const presets = [{ label: "My schedule", cron: "30 6 * * *" }]
     render(<CronBuilder presets={presets} />)
     expect(screen.getByRole("button", { name: /my schedule/i })).toBeInTheDocument()
+  })
+
+  it("renders skeleton when loading=true", () => {
+    const { container } = render(<CronBuilder loading />)
+    expect(container.querySelector("[data-slot='cron-builder-skeleton']")).not.toBeNull()
+    expect(container.querySelector("[role='status']")).not.toBeNull()
+    expect(screen.queryByRole("textbox", { name: /cron expression/i })).toBeNull()
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<CronBuilder />)
+    expect(screen.getByDisplayValue("* * * * *")).toBeInTheDocument()
+  })
+})
+
+describe("CronBuilderSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    const { container } = render(<CronBuilderSkeleton />)
+    const el = container.querySelector("[role='status']")
+    expect(el).not.toBeNull()
+    expect(el?.getAttribute("aria-busy")).toBe("true")
   })
 })

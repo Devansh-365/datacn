@@ -4,7 +4,7 @@
   "title": "Credit Meter",
   "description": "Show how much of a plan or budget is used, and warn before it runs out.",
   "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": [],
+  "registryDependencies": ["skeleton"],
   "files": [{ "path": "registry/datacn/ui/credit-meter.tsx", "type": "registry:ui" }],
   "categories": ["monitoring"]
 }

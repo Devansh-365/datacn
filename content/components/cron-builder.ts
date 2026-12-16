@@ -9,7 +9,7 @@ export const meta: ComponentMeta = {
   wave: 1,
   files: ["registry/datacn/ui/cron-builder.tsx"],
   dependencies: ["cron-parser", "cronstrue", "@phosphor-icons/react"],
-  registryDependencies: ["badge", "input"],
+  registryDependencies: ["badge", "input", "skeleton"],
   usage: `import { CronBuilder } from "@/components/ui/cron-builder"
 
 export function SchedulePicker() {
@@ -27,6 +27,7 @@ export function SchedulePicker() {
     { name: "showNextRuns", type: "boolean | number", default: "5", description: "Show next N scheduled run times. Pass false to hide." },
     { name: "presets", type: "Array<{ label: string; cron: string }>", description: "Quick-select preset buttons. Defaults to 7 common schedules." },
     { name: "timezone", type: "string", description: "IANA timezone for next-run calculations. Defaults to the user's local timezone." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a skeleton placeholder while data is loading." },
     { name: "className", type: "string", description: "Extra classes for the root element." },
   ],
   accessibility: [

@@ -4,6 +4,7 @@ import * as React from "react"
 import { XIcon } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
 import { Textarea } from "@/components/ui/textarea"
+import { Skeleton } from "@/components/ui/skeleton"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -17,7 +18,30 @@ export interface UrlListInputProps {
   maxUrls?: number
   placeholder?: string
   disabled?: boolean
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function UrlListInputSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="url-list-input-skeleton"
+      className={cn("flex flex-col gap-3", className)}
+    >
+      <span className="sr-only">Loading ...</span>
+      {/* textarea placeholder */}
+      <Skeleton className="h-28 w-full rounded-md" />
+      {/* count chips row */}
+      <div className="flex gap-1.5">
+        <Skeleton className="h-5 w-14 rounded-full" />
+        <Skeleton className="h-5 w-20 rounded-full" />
+      </div>
+    </div>
+  )
 }
 
 interface ParseResult {
@@ -128,6 +152,7 @@ export function UrlListInput({
   maxUrls,
   placeholder = "https://example.com\nhttps://another.com",
   disabled    = false,
+  loading     = false,
   className,
 }: UrlListInputProps) {
   const [text, setText] = React.useState(() => (value ?? []).join("\n"))
@@ -150,6 +175,8 @@ export function UrlListInput({
       onChange?.(cappedValid)
     }
   }, [cappedValid, onChange])
+
+  if (loading) return <UrlListInputSkeleton className={className} />
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setText(e.target.value)

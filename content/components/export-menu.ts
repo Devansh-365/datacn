@@ -9,7 +9,7 @@ export const meta: ComponentMeta = {
   wave: 1,
   files: ["registry/datacn/ui/export-menu.tsx"],
   dependencies: ["papaparse", "xlsx", "@phosphor-icons/react"],
-  registryDependencies: ["button", "dropdown-menu"],
+  registryDependencies: ["button", "dropdown-menu", "skeleton"],
   usage: `import { ExportMenu } from "@/components/ui/export-menu"
 
 export function MyTable({ rows }: { rows: Record<string, unknown>[] }) {
@@ -27,6 +27,7 @@ export function MyTable({ rows }: { rows: Record<string, unknown>[] }) {
     { name: "includePdf", type: "boolean", default: "false", description: "Show a built-in PDF (print) option that renders the table in a hidden iframe and calls window.print(). Zero deps. Safari note: repeated headers require a print stylesheet on the host page." },
     { name: "extraFormats", type: "ExportFormat[]", description: "Additional custom export formats. Each item has { id, label, hint?, icon?, run(rows, filename) }." },
     { name: "onExtraExport", type: "(id: string) => void", description: "Called after an extra format or PDF export runs, with the format id." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a skeleton button placeholder while data is loading." },
     { name: "className", type: "string", description: "Extra classes for the trigger button." },
   ],
   accessibility: [

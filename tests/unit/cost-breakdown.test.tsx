@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { render, screen } from "@testing-library/react"
-import { CostBreakdown } from "@/registry/datacn/ui/cost-breakdown"
+import { CostBreakdown, CostBreakdownSkeleton } from "@/registry/datacn/ui/cost-breakdown"
 import type { CostItem } from "@/registry/datacn/ui/cost-breakdown"
 
 const items: CostItem[] = [
@@ -59,5 +59,26 @@ describe("CostBreakdown", () => {
   it("handles empty items array without crash", () => {
     render(<CostBreakdown items={[]} />)
     expect(screen.getByText("Total")).toBeInTheDocument()
+  })
+
+  it("renders skeleton when loading=true", () => {
+    const { container } = render(<CostBreakdown items={items} loading />)
+    expect(container.querySelector("[data-slot='cost-breakdown-skeleton']")).not.toBeNull()
+    expect(container.querySelector("[role='status']")).not.toBeNull()
+    expect(screen.queryByText("Total")).toBeNull()
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<CostBreakdown items={items} />)
+    expect(screen.getByText("Total")).toBeInTheDocument()
+  })
+})
+
+describe("CostBreakdownSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    const { container } = render(<CostBreakdownSkeleton />)
+    const el = container.querySelector("[role='status']")
+    expect(el).not.toBeNull()
+    expect(el?.getAttribute("aria-busy")).toBe("true")
   })
 })

@@ -118,7 +118,9 @@
       "title": "Cost Breakdown",
       "description": "Break a run's cost into line items, with a total at the bottom.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "skeleton"
+      ],
       "files": [
         {
           "path": "registry/datacn/ui/cost-breakdown.tsx",
@@ -155,7 +157,9 @@
       "dependencies": [
         "@phosphor-icons/react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "skeleton"
+      ],
       "files": [
         {
           "path": "registry/datacn/ui/credit-meter.tsx",
@@ -178,7 +182,8 @@
       ],
       "registryDependencies": [
         "badge",
-        "input"
+        "input",
+        "skeleton"
       ],
       "files": [
         {
@@ -284,7 +289,8 @@
       ],
       "registryDependencies": [
         "button",
-        "dropdown-menu"
+        "dropdown-menu",
+        "skeleton"
       ],
       "files": [
         {
@@ -362,7 +368,8 @@
         "select",
         "switch",
         "textarea",
-        "label"
+        "label",
+        "skeleton"
       ],
       "files": [
         {
@@ -522,7 +529,9 @@
       "dependencies": [
         "@phosphor-icons/react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "skeleton"
+      ],
       "files": [
         {
           "path": "registry/datacn/ui/run-status-badge.tsx",
@@ -603,7 +612,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "textarea"
+        "textarea",
+        "skeleton"
       ],
       "files": [
         {

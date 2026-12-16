@@ -4,7 +4,7 @@
   "title": "Input Schema Form",
   "description": "Turn a JSON Schema or Apify input schema into a validated settings form.",
   "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["button", "input", "select", "switch", "textarea", "label"],
+  "registryDependencies": ["button", "input", "select", "switch", "textarea", "label", "skeleton"],
   "files": [{ "path": "registry/datacn/ui/input-schema-form.tsx", "type": "registry:ui" }],
   "categories": ["forms"]
 }

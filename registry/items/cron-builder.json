@@ -4,7 +4,7 @@
   "title": "Cron Builder",
   "description": "Pick a schedule, read it in plain English and check the next five runs.",
   "dependencies": ["cron-parser", "cronstrue", "@phosphor-icons/react"],
-  "registryDependencies": ["badge", "input"],
+  "registryDependencies": ["badge", "input", "skeleton"],
   "files": [{ "path": "registry/datacn/ui/cron-builder.tsx", "type": "registry:ui" }],
   "categories": ["forms"]
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest"
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { InputSchemaForm, type JSONSchema7 } from "@/registry/datacn/ui/input-schema-form"
+import { InputSchemaForm, InputSchemaFormSkeleton, type JSONSchema7 } from "@/registry/datacn/ui/input-schema-form"
 
 const basicSchema: JSONSchema7 = {
   type: "object",
@@ -139,5 +139,26 @@ describe("InputSchemaForm", () => {
     expect(sectionBtn).toHaveAttribute("aria-expanded", "true")
     await userEvent.click(sectionBtn)
     expect(sectionBtn).toHaveAttribute("aria-expanded", "false")
+  })
+
+  it("renders skeleton when loading=true", () => {
+    const { container } = render(<InputSchemaForm schema={basicSchema} loading />)
+    expect(container.querySelector("[data-slot='input-schema-form-skeleton']")).not.toBeNull()
+    expect(container.querySelector("[role='status']")).not.toBeNull()
+    expect(screen.queryByLabelText(/name/i)).toBeNull()
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<InputSchemaForm schema={basicSchema} />)
+    expect(screen.getByLabelText(/name/i)).toBeInTheDocument()
+  })
+})
+
+describe("InputSchemaFormSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    const { container } = render(<InputSchemaFormSkeleton />)
+    const el = container.querySelector("[role='status']")
+    expect(el).not.toBeNull()
+    expect(el?.getAttribute("aria-busy")).toBe("true")
   })
 })

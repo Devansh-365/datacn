@@ -4,7 +4,7 @@
   "title": "Export Menu",
   "description": "One menu that downloads any rows as CSV, JSON, JSONL or Excel.",
   "dependencies": ["papaparse", "xlsx", "@phosphor-icons/react"],
-  "registryDependencies": ["button", "dropdown-menu"],
+  "registryDependencies": ["button", "dropdown-menu", "skeleton"],
   "files": [{ "path": "registry/datacn/ui/export-menu.tsx", "type": "registry:ui" }],
   "categories": ["tables", "export"]
 }

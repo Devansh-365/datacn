@@ -3,6 +3,7 @@
 import * as React from "react"
 import { CaretDownIcon, PlusIcon, XIcon } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -57,8 +58,42 @@ export interface InputSchemaFormProps {
   onSubmit?: (values: Record<string, unknown>) => void
   layout?: "default" | "compact"
   disabled?: boolean
+  loading?: boolean
   className?: string
   submitLabel?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function InputSchemaFormSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="input-schema-form-skeleton"
+      className={cn("flex flex-col gap-4", className)}
+    >
+      <span className="sr-only">Loading ...</span>
+      {[3, 2].map((fieldCount, si) => (
+        <div key={si} className="overflow-hidden rounded-lg border bg-card">
+          {/* section header */}
+          <div className="flex items-center gap-3 border-b px-4 py-3">
+            <Skeleton className="h-4 flex-1" />
+            <Skeleton className="h-3 w-14 shrink-0" />
+          </div>
+          {/* fields */}
+          <div className="flex flex-col gap-4 px-4 py-4">
+            {Array.from({ length: fieldCount }).map((_, fi) => (
+              <div key={fi} className="flex flex-col gap-1.5">
+                <Skeleton className="h-3.5 w-24" />
+                <Skeleton className="h-9 w-full rounded-md" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -228,6 +263,7 @@ export function InputSchemaForm({
   onSubmit,
   layout   = "default",
   disabled = false,
+  loading  = false,
   className,
   submitLabel = "Submit",
 }: InputSchemaFormProps) {
@@ -580,6 +616,8 @@ export function InputSchemaForm({
       />
     )
   }
+
+  if (loading) return <InputSchemaFormSkeleton className={className} />
 
   // Renders a full field row: label + input + description + error
   const renderField = (key: string, prop: SchemaProperty) => {

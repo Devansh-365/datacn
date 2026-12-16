@@ -10,6 +10,7 @@ import {
   TableIcon,
 } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -68,7 +69,24 @@ export interface ExportMenuProps {
    * annotate `onExport` with the current four-format union are unaffected.
    */
   onExtraExport?: (id: string) => void
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function ExportMenuSkeleton({ className }: { className?: string }) {
+  return (
+    <span
+      role="status"
+      aria-busy="true"
+      data-slot="export-menu-skeleton"
+      className={cn("inline-flex", className)}
+    >
+      <span className="sr-only">Loading ...</span>
+      <Skeleton className="h-7 w-20 rounded-md" />
+    </span>
+  )
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -113,8 +131,10 @@ export function ExportMenu({
   extraFormats,
   includePdf = false,
   onExtraExport,
+  loading = false,
   className,
 }: ExportMenuProps) {
+  if (loading) return <ExportMenuSkeleton className={className} />
   const exportCsv = async () => {
     const Papa = (await import("papaparse")).default
     const csv = Papa.unparse(data)

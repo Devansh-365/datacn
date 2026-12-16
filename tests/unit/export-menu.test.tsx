@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest"
 import { render, screen, fireEvent } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { ExportMenu } from "@/registry/datacn/ui/export-menu"
+import { ExportMenu, ExportMenuSkeleton } from "@/registry/datacn/ui/export-menu"
 import type { ExportFormat } from "@/registry/datacn/ui/export-menu"
 
 vi.mock("papaparse", () => ({
@@ -106,5 +106,28 @@ describe("ExportMenu extraFormats", () => {
       />
     )
     expect(screen.getByRole("button", { name: /export data/i })).toBeInTheDocument()
+  })
+})
+
+describe("ExportMenu loading", () => {
+  it("renders skeleton when loading=true", () => {
+    const { container } = render(<ExportMenu data={rows} loading />)
+    expect(container.querySelector("[data-slot='export-menu-skeleton']")).not.toBeNull()
+    expect(container.querySelector("[role='status']")).not.toBeNull()
+    expect(screen.queryByRole("button", { name: /export data/i })).toBeNull()
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<ExportMenu data={rows} />)
+    expect(screen.getByRole("button", { name: /export data/i })).toBeInTheDocument()
+  })
+})
+
+describe("ExportMenuSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    const { container } = render(<ExportMenuSkeleton />)
+    const el = container.querySelector("[role='status']")
+    expect(el).not.toBeNull()
+    expect(el?.getAttribute("aria-busy")).toBe("true")
   })
 })

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton"
 
 export interface CreditMeterProps {
   /** Amount used. */
@@ -24,7 +25,31 @@ export interface CreditMeterProps {
   errorThreshold?: number
   /** Optional text shown below the bar, e.g. "Resets on Jan 1". */
   resetsOn?: string
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function CreditMeterSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="credit-meter-skeleton"
+      className={cn("flex flex-col gap-2", className)}
+    >
+      <span className="sr-only">Loading ...</span>
+      <div className="flex items-start justify-between gap-2">
+        <Skeleton className="h-3.5 w-24" />
+        <Skeleton className="h-3.5 w-28" />
+      </div>
+      <Skeleton className="h-1.5 w-full rounded-full" />
+      <div className="flex items-center justify-between gap-2">
+        <Skeleton className="h-3 w-12" />
+      </div>
+    </div>
+  )
 }
 
 function formatValue(value: number, format: CreditMeterProps["format"], unit: string): string {
@@ -60,8 +85,11 @@ export function CreditMeter({
   warningThreshold = 0.7,
   errorThreshold = 0.9,
   resetsOn,
+  loading = false,
   className,
 }: CreditMeterProps) {
+  if (loading) return <CreditMeterSkeleton className={className} />
+
   const fraction = total > 0 ? Math.min(used / total, 1) : 0
   const pct = Math.round(fraction * 100)
 

@@ -9,7 +9,7 @@ export const meta: ComponentMeta = {
   wave: 2,
   files: ["registry/datacn/ui/credit-meter.tsx"],
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ["skeleton"],
   usage: `import { CreditMeter } from "@/components/ui/credit-meter"
 
 <CreditMeter label="API credits" used={7200} total={10000} />
@@ -23,6 +23,7 @@ export const meta: ComponentMeta = {
     { name: "warningThreshold", type: "number", default: "0.7", description: "Fraction at which the bar turns warning." },
     { name: "errorThreshold", type: "number", default: "0.9", description: "Fraction at which the bar turns error." },
     { name: "resetsOn", type: "string", description: "Optional reset date string shown below the bar." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a skeleton placeholder while data is loading." },
     { name: "className", type: "string", description: "Extra classes on the root element." },
   ],
   accessibility: [

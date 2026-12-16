@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { render, screen } from "@testing-library/react"
-import { RunStatusBadge, runStatusMeta } from "@/registry/datacn/ui/run-status-badge"
+import { RunStatusBadge, RunStatusBadgeSkeleton, runStatusMeta } from "@/registry/datacn/ui/run-status-badge"
 import type { RunStatus } from "@/registry/datacn/ui/run-status-badge"
 
 const ALL_STATUSES: RunStatus[] = [
@@ -97,5 +97,34 @@ describe("runStatusMeta", () => {
 
   it("FAILED has tone: error", () => {
     expect(runStatusMeta["FAILED"].tone).toBe("error")
+  })
+})
+
+describe("RunStatusBadge loading", () => {
+  it("renders skeleton when loading=true", () => {
+    const { container } = render(<RunStatusBadge status="RUNNING" loading />)
+    expect(container.querySelector("[data-slot='run-status-badge-skeleton']")).not.toBeNull()
+    expect(container.querySelector("[role='status']")).not.toBeNull()
+    expect(container.querySelector("[data-slot='run-status-badge']")).toBeNull()
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<RunStatusBadge status="RUNNING" />)
+    expect(screen.getAllByText("Running").length).toBeGreaterThan(0)
+  })
+})
+
+describe("RunStatusBadgeSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    const { container } = render(<RunStatusBadgeSkeleton />)
+    const el = container.querySelector("[role='status']")
+    expect(el).not.toBeNull()
+    expect(el?.getAttribute("aria-busy")).toBe("true")
+  })
+
+  it("renders sm height when size=sm", () => {
+    const { container } = render(<RunStatusBadgeSkeleton size="sm" />)
+    const skeleton = container.querySelector(".h-5")
+    expect(skeleton).not.toBeNull()
   })
 })

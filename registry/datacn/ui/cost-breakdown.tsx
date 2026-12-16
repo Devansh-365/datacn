@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton"
 
 // ---- Types -----------------------------------------------------------------
 
@@ -17,7 +18,49 @@ export interface CostBreakdownProps {
   items: CostItem[]
   currency?: string
   showPercentBars?: boolean
+  loading?: boolean
   className?: string
+}
+
+// ---- Skeleton --------------------------------------------------------------
+
+export function CostBreakdownSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="cost-breakdown-skeleton"
+      className={cn("overflow-hidden rounded-lg border bg-card", className)}
+    >
+      <span className="sr-only">Loading ...</span>
+      {/* header */}
+      <div className="flex h-9 items-center gap-4 border-b px-3">
+        <Skeleton className="h-2.5 w-24 shrink-0" />
+        <Skeleton className="ml-auto h-2.5 w-10 shrink-0" />
+        <Skeleton className="h-2.5 w-10 shrink-0" />
+        <Skeleton className="h-2.5 w-16 shrink-0" />
+        <Skeleton className="h-2.5 w-16 shrink-0" />
+      </div>
+      {/* body rows */}
+      {Array.from({ length: 3 }).map((_, i) => (
+        <div
+          key={i}
+          className="flex items-center gap-4 border-b px-3 py-2 last:border-0"
+        >
+          <Skeleton className="h-3.5 w-28 shrink-0" />
+          <Skeleton className="ml-auto h-3 w-10 shrink-0" />
+          <Skeleton className="h-3 w-8 shrink-0" />
+          <Skeleton className="h-3 w-16 shrink-0" />
+          <Skeleton className="h-3 w-16 shrink-0" />
+        </div>
+      ))}
+      {/* footer */}
+      <div className="flex items-center justify-between border-t px-3 py-2.5">
+        <Skeleton className="h-3.5 w-10" />
+        <Skeleton className="h-3.5 w-16" />
+      </div>
+    </div>
+  )
 }
 
 // ---- Formatting ------------------------------------------------------------
@@ -51,8 +94,11 @@ export function CostBreakdown({
   items,
   currency = "USD",
   showPercentBars = true,
+  loading = false,
   className,
 }: CostBreakdownProps) {
+  if (loading) return <CostBreakdownSkeleton className={className} />
+
   const total = items.reduce((sum, item) => sum + item.subtotal, 0)
 
   return (

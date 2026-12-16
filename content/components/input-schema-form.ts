@@ -9,7 +9,7 @@ export const meta: ComponentMeta = {
   wave: 1,
   files: ["registry/datacn/ui/input-schema-form.tsx"],
   dependencies: ["@phosphor-icons/react"],
-  registryDependencies: ["button", "input", "select", "switch", "textarea", "label"],
+  registryDependencies: ["button", "input", "select", "switch", "textarea", "label", "skeleton"],
   usage: `import { InputSchemaForm } from "@/components/ui/input-schema-form"
 
 const schema = {
@@ -37,6 +37,7 @@ export function MyForm() {
     { name: "layout", type: '"default" | "compact"', default: '"default"', description: "Compact reduces vertical spacing between fields." },
     { name: "disabled", type: "boolean", default: "false", description: "Disables all inputs." },
     { name: "submitLabel", type: "string", default: '"Submit"', description: "Label for the submit button. The button is hidden when onSubmit is not set." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a skeleton placeholder while the schema is loading." },
     { name: "className", type: "string", description: "Extra classes for the root element." },
   ],
   accessibility: [

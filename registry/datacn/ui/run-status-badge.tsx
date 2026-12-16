@@ -11,6 +11,7 @@ import {
   XCircleIcon,
 } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton"
 
 export type RunStatus =
   | "READY"
@@ -84,10 +85,36 @@ export interface RunStatusBadgeProps {
   status: RunStatus
   /** Badge size. Default "md". */
   size?: "sm" | "md"
+  loading?: boolean
   className?: string
 }
 
-export function RunStatusBadge({ status, size = "md", className }: RunStatusBadgeProps) {
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function RunStatusBadgeSkeleton({
+  size = "md",
+  className,
+}: {
+  size?: "sm" | "md"
+  className?: string
+}) {
+  return (
+    <span
+      role="status"
+      aria-busy="true"
+      data-slot="run-status-badge-skeleton"
+      className={cn("inline-flex items-center", className)}
+    >
+      <span className="sr-only">Loading ...</span>
+      <Skeleton
+        className={cn("w-20 rounded-full", size === "sm" ? "h-5" : "h-6")}
+      />
+    </span>
+  )
+}
+
+export function RunStatusBadge({ status, size = "md", loading = false, className }: RunStatusBadgeProps) {
+  if (loading) return <RunStatusBadgeSkeleton size={size} className={className} />
   const meta = runStatusMeta[status]
   const tone = toneClasses[meta.tone]
   const sz   = sizeClasses[size]

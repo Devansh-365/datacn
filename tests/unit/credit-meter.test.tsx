@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { render, screen } from "@testing-library/react"
-import { CreditMeter } from "@/registry/datacn/ui/credit-meter"
+import { CreditMeter, CreditMeterSkeleton } from "@/registry/datacn/ui/credit-meter"
 
 describe("CreditMeter", () => {
   it("renders a meter role with correct aria attributes", () => {
@@ -70,5 +70,26 @@ describe("CreditMeter", () => {
     const { container } = render(<CreditMeter used={1500} total={1000} />)
     const bar = container.querySelector("[data-slot='credit-meter'] div[style]") as HTMLElement
     expect(bar.style.width).toBe("100%")
+  })
+
+  it("renders skeleton when loading=true", () => {
+    const { container } = render(<CreditMeter used={500} total={1000} loading />)
+    expect(container.querySelector("[data-slot='credit-meter-skeleton']")).not.toBeNull()
+    expect(container.querySelector("[role='status']")).not.toBeNull()
+    expect(screen.queryByRole("meter")).toBeNull()
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<CreditMeter used={500} total={1000} />)
+    expect(screen.getByRole("meter")).toBeInTheDocument()
+  })
+})
+
+describe("CreditMeterSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    const { container } = render(<CreditMeterSkeleton />)
+    const el = container.querySelector("[role='status']")
+    expect(el).not.toBeNull()
+    expect(el?.getAttribute("aria-busy")).toBe("true")
   })
 })

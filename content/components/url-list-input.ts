@@ -9,7 +9,7 @@ export const meta: ComponentMeta = {
   wave: 2,
   files: ["registry/datacn/ui/url-list-input.tsx"],
   dependencies: ["@phosphor-icons/react"],
-  registryDependencies: ["textarea"],
+  registryDependencies: ["textarea", "skeleton"],
   usage: `import { UrlListInput } from "@/components/ui/url-list-input"
 
 export function StartUrlsField() {
@@ -27,6 +27,7 @@ export function StartUrlsField() {
     { name: "maxUrls", type: "number", description: "Cap on the number of URLs passed to onChange. Extra URLs are silently ignored." },
     { name: "placeholder", type: "string", description: "Textarea placeholder." },
     { name: "disabled", type: "boolean", default: "false", description: "Disables the textarea and remove buttons." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a skeleton placeholder while data is loading." },
     { name: "className", type: "string", description: "Extra classes for the root element." },
   ],
   accessibility: [

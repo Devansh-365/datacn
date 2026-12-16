@@ -9,7 +9,7 @@ export const meta: ComponentMeta = {
   wave: 2,
   files: ["registry/datacn/ui/run-status-badge.tsx"],
   dependencies: ["@phosphor-icons/react"],
-  registryDependencies: [],
+  registryDependencies: ["skeleton"],
   usage: `import { RunStatusBadge } from "@/components/ui/run-status-badge"
 
 <RunStatusBadge status="RUNNING" />
@@ -27,6 +27,12 @@ export const meta: ComponentMeta = {
       type: '"sm" | "md"',
       default: '"md"',
       description: "Badge height: sm is 20px, md is 24px.",
+    },
+    {
+      name: "loading",
+      type: "boolean",
+      default: "false",
+      description: "Show a skeleton pill placeholder while the status is loading.",
     },
     {
       name: "className",

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest"
 import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { UrlListInput } from "@/registry/datacn/ui/url-list-input"
+import { UrlListInput, UrlListInputSkeleton } from "@/registry/datacn/ui/url-list-input"
 
 describe("UrlListInput", () => {
   it("renders an empty textarea with placeholder", () => {
@@ -96,5 +96,26 @@ describe("UrlListInput", () => {
     await userEvent.type(screen.getByRole("textbox"), "not-a-url")
     const lastCall = onChange.mock.calls[onChange.mock.calls.length - 1]
     expect(lastCall[0]).toContain("not-a-url")
+  })
+
+  it("renders skeleton when loading=true", () => {
+    const { container } = render(<UrlListInput loading />)
+    expect(container.querySelector("[data-slot='url-list-input-skeleton']")).not.toBeNull()
+    expect(container.querySelector("[role='status']")).not.toBeNull()
+    expect(screen.queryByRole("textbox", { name: /url list/i })).toBeNull()
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<UrlListInput />)
+    expect(screen.getByRole("textbox", { name: /url list/i })).toBeInTheDocument()
+  })
+})
+
+describe("UrlListInputSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    const { container } = render(<UrlListInputSkeleton />)
+    const el = container.querySelector("[role='status']")
+    expect(el).not.toBeNull()
+    expect(el?.getAttribute("aria-busy")).toBe("true")
   })
 })

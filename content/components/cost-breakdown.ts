@@ -9,7 +9,7 @@ export const meta: ComponentMeta = {
   wave: 2,
   files: ["registry/datacn/ui/cost-breakdown.tsx"],
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ["skeleton"],
   usage: `import { CostBreakdown } from "@/components/ui/cost-breakdown"
 
 const items = [
@@ -24,6 +24,7 @@ export function Usage() {
     { name: "items", type: "CostItem[]", required: true, description: "Line items. Each needs label, quantity, unit, unitCost, subtotal." },
     { name: "currency", type: "string", default: '"USD"', description: "ISO 4217 currency code passed to Intl.NumberFormat." },
     { name: "showPercentBars", type: "boolean", default: "true", description: "Shade each subtotal by its share of the total." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a skeleton placeholder while data is loading." },
     { name: "className", type: "string", description: "Extra classes for the root element." },
   ],
   accessibility: [
