@@ -87,3 +87,27 @@ describe("Timeline", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(10)
   })
 })
+
+import { TimelineSkeleton } from "@/registry/datacn/ui/timeline"
+
+describe("Timeline loading", () => {
+  it("renders skeleton when loading=true", () => {
+    render(<Timeline events={[]} loading />)
+    expect(screen.getByRole("status")).toBeInTheDocument()
+    expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true")
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<Timeline events={[{ id: "1", title: "Start", status: "success", timestamp: new Date() }]} />)
+    expect(screen.queryByRole("status")).not.toBeInTheDocument()
+  })
+})
+
+describe("TimelineSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    render(<TimelineSkeleton />)
+    const el = screen.getByRole("status")
+    expect(el).toBeInTheDocument()
+    expect(el).toHaveAttribute("aria-busy", "true")
+  })
+})

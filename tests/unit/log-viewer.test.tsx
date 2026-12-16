@@ -96,3 +96,27 @@ describe("LogViewer", () => {
     expect(rendered.length).toBeLessThan(600)
   })
 })
+
+import { LogViewerSkeleton } from "@/registry/datacn/ui/log-viewer"
+
+describe("LogViewer loading", () => {
+  it("renders skeleton when loading=true", () => {
+    render(<LogViewer lines={[]} loading />)
+    expect(screen.getByRole("status")).toBeInTheDocument()
+    expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true")
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<LogViewer lines={[{ level: "info", message: "hello", timestamp: "2024-01-01T00:00:00Z" }]} />)
+    expect(screen.queryByRole("status")).not.toBeInTheDocument()
+  })
+})
+
+describe("LogViewerSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    render(<LogViewerSkeleton />)
+    const el = screen.getByRole("status")
+    expect(el).toBeInTheDocument()
+    expect(el).toHaveAttribute("aria-busy", "true")
+  })
+})

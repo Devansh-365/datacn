@@ -24,6 +24,7 @@ export function RunLogs() {
     { name: "maxLines", type: "number", description: "Trim oldest lines beyond this count." },
     { name: "virtualizeThreshold", type: "number", default: "500", description: "Virtualize once line count exceeds this." },
     { name: "defaultWrap", type: "boolean", default: "false", description: "Initial line-wrap state." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a loading skeleton that mirrors the viewer layout." },
     { name: "className", type: "string", description: "Extra classes on the root element." },
   ],
   accessibility: [

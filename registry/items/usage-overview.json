@@ -6,7 +6,8 @@
   "registryDependencies": [
     "https://ui.getascraper.com/r/credit-meter.json",
     "https://ui.getascraper.com/r/cost-breakdown.json",
-    "https://ui.getascraper.com/r/runs-table.json"
+    "https://ui.getascraper.com/r/runs-table.json",
+    "skeleton"
   ],
   "files": [
     {

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton"
 
 export interface CrawlStats {
   /** Number of requests handled so far. */
@@ -27,7 +28,41 @@ export interface CrawlProgressProps {
    * Pass an empty array or omit to hide the sparkline.
    */
   history?: number[]
+  /** Show a loading skeleton instead of content. Default false. */
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function CrawlProgressSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="crawl-progress-skeleton"
+      className={cn("flex flex-col gap-3", className)}
+    >
+      <span className="sr-only">Loading crawl progress...</span>
+      {/* Hero stat row */}
+      <div className="flex items-baseline gap-2">
+        <Skeleton className="h-7 w-20 rounded-sm" />
+        <Skeleton className="h-4 w-16 rounded-sm opacity-60" />
+        <Skeleton className="ml-auto h-4 w-12 rounded-sm opacity-60" />
+      </div>
+      {/* Progress bar */}
+      <Skeleton className="h-1.5 w-full rounded-full" />
+      {/* Stats grid */}
+      <div className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
+        {[48, 56, 40, 52, 44, 60].map((w, i) => (
+          <div key={i} className="flex flex-col gap-0.5">
+            <Skeleton className="h-3 w-14 rounded-sm opacity-60" />
+            <Skeleton className="h-4 rounded-sm" style={{ width: w }} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
 }
 
 function formatDuration(ms: number): string {
@@ -109,12 +144,16 @@ function useNow(): number | null {
   return React.useSyncExternalStore(subscribeNow, getNow, getServerNow)
 }
 
-export function CrawlProgress({ stats, history = [], className }: CrawlProgressProps) {
+export function CrawlProgress({ stats, history = [], loading = false, className }: CrawlProgressProps) {
   const { handled, total, queued, failed, retries, startedAt, ratePerMinute } = stats
 
   const startMs = (startedAt instanceof Date ? startedAt : new Date(startedAt)).getTime()
   const now = useNow()
   const elapsedMs = now === null ? null : Math.max(0, now - startMs)
+
+  if (loading) {
+    return <CrawlProgressSkeleton className={className} />
+  }
 
   const pct = total && total > 0 ? Math.min((handled / total) * 100, 100) : null
   const remaining = total ? total - handled : null

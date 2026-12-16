@@ -6,6 +6,7 @@ import { ArrowBendRightDownIcon, CaretDownIcon, ColumnsIcon, ListIcon, MinusIcon
 import { useVirtualizer } from "@tanstack/react-virtual"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 
 // ─── Utility ─────────────────────────────────────────────────────────────────
 
@@ -288,7 +289,52 @@ export interface DatasetDiffProps {
   leftLabel?: string
   /** Label for the right (modified) column in split view. Default "Modified". */
   rightLabel?: string
+  /** Show a loading skeleton instead of content. Default false. */
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function DatasetDiffSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="dataset-diff-skeleton"
+      className={cn("flex flex-col overflow-hidden rounded-lg border bg-card", className)}
+    >
+      <span className="sr-only">Loading diff viewer...</span>
+      {/* Toolbar */}
+      <div className="flex items-center gap-1.5 border-b border-border/60 px-2 py-1.5">
+        <Skeleton className="h-5 w-20 rounded-sm" />
+        <Skeleton className="h-5 w-24 rounded-sm" />
+        <div className="ml-auto flex gap-1">
+          <Skeleton className="size-7 rounded-md" />
+          <Skeleton className="size-7 rounded-md" />
+          <Skeleton className="size-7 rounded-md" />
+        </div>
+      </div>
+      {/* Column labels */}
+      <div className="grid grid-cols-2 divide-x border-b border-border/60 bg-muted/20">
+        <div className="px-10 py-1"><Skeleton className="h-3 w-16 rounded-sm" /></div>
+        <div className="px-10 py-1"><Skeleton className="h-3 w-16 rounded-sm" /></div>
+      </div>
+      {/* Diff rows */}
+      {[90, 60, 140, 70, 110, 55, 95, 80, 65, 120].map((w, i) => (
+        <div key={i} className="grid grid-cols-2 divide-x">
+          <div className={cn("flex h-[22px] items-center gap-2 px-2", i === 2 && "bg-error/10", i === 5 && "bg-success/10")}>
+            <Skeleton className="w-6 h-3 shrink-0 rounded-sm opacity-50" />
+            <Skeleton className="h-3 rounded-sm" style={{ width: w }} />
+          </div>
+          <div className={cn("flex h-[22px] items-center gap-2 px-2", i === 2 && "bg-success/10", i === 5 && "bg-success/10")}>
+            <Skeleton className="w-6 h-3 shrink-0 rounded-sm opacity-50" />
+            <Skeleton className="h-3 rounded-sm" style={{ width: Math.round(w * 0.9) }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  )
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -306,6 +352,7 @@ export function DatasetDiff({
   onPathSelect,
   leftLabel = "Original",
   rightLabel = "Modified",
+  loading = false,
   className,
 }: DatasetDiffProps) {
   const [mode, setMode] = React.useState<"split" | "unified">(initialMode)
@@ -361,6 +408,10 @@ export function DatasetDiff({
     },
     [hunkIds, renderList, shouldVirtualize, virtualizer]
   )
+
+  if (loading) {
+    return <DatasetDiffSkeleton className={className} />
+  }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (!hasChanges) return

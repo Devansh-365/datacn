@@ -125,3 +125,27 @@ describe("DatasetDiff", () => {
     expect(lines.length).toBeLessThan(50)
   })
 })
+
+import { DatasetDiffSkeleton } from "@/registry/datacn/ui/dataset-diff"
+
+describe("DatasetDiff loading", () => {
+  it("renders skeleton when loading=true", () => {
+    render(<DatasetDiff original={original} modified={modified} loading />)
+    expect(screen.getByRole("status")).toBeInTheDocument()
+    expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true")
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<DatasetDiff original={original} modified={modified} />)
+    expect(screen.queryByRole("status")).not.toBeInTheDocument()
+  })
+})
+
+describe("DatasetDiffSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    render(<DatasetDiffSkeleton />)
+    const el = screen.getByRole("status")
+    expect(el).toBeInTheDocument()
+    expect(el).toHaveAttribute("aria-busy", "true")
+  })
+})

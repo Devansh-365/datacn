@@ -25,6 +25,7 @@ export function RunOutput({ run }: { run: unknown }) {
     { name: "onSelect", type: "(path: string, value: unknown) => void", description: "Called when a node is clicked or focused with the keyboard." },
     { name: "highlightPaths", type: "string[]", description: "JSONPaths to highlight, such as $.status." },
     { name: "label", type: "string", default: '"JSON document"', description: "Accessible name for the tree." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a loading skeleton that mirrors the viewer layout." },
     { name: "className", type: "string", description: "Extra classes for the root element." },
   ],
   keyboard: [

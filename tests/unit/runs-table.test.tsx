@@ -69,3 +69,27 @@ describe("RunsTable", () => {
     expect(screen.getByText("No runs yet")).toBeInTheDocument()
   })
 })
+
+import { RunsTableSkeleton } from "@/registry/datacn/ui/runs-table"
+
+describe("RunsTable loading", () => {
+  it("renders skeleton when loading=true", () => {
+    render(<RunsTable runs={[]} loading />)
+    expect(screen.getByRole("status")).toBeInTheDocument()
+    expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true")
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<RunsTable runs={runs} />)
+    expect(screen.queryByRole("status")).not.toBeInTheDocument()
+  })
+})
+
+describe("RunsTableSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    render(<RunsTableSkeleton />)
+    const el = screen.getByRole("status")
+    expect(el).toBeInTheDocument()
+    expect(el).toHaveAttribute("aria-busy", "true")
+  })
+})

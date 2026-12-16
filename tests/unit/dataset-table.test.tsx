@@ -336,3 +336,27 @@ describe("DatasetTable selection stability", () => {
     expect(lastCall).not.toContain(mixedRows[2]) // Gamma not selected
   })
 })
+
+import { DatasetTableSkeleton } from "@/registry/datacn/ui/dataset-table"
+
+describe("DatasetTable loading", () => {
+  it("renders skeleton when loading=true", () => {
+    render(<DatasetTable data={[]} loading />)
+    expect(screen.getByRole("status")).toBeInTheDocument()
+    expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true")
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<DatasetTable data={flatRows} />)
+    expect(screen.queryByRole("status")).not.toBeInTheDocument()
+  })
+})
+
+describe("DatasetTableSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    render(<DatasetTableSkeleton />)
+    const el = screen.getByRole("status")
+    expect(el).toBeInTheDocument()
+    expect(el).toHaveAttribute("aria-busy", "true")
+  })
+})

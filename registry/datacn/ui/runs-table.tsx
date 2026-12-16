@@ -5,6 +5,7 @@ import { CaretRightIcon } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
 import { DatasetTable, type ColumnDef } from "@/registry/datacn/ui/dataset-table"
 import { RunStatusBadge, type RunStatus } from "@/registry/datacn/ui/run-status-badge"
+import { Skeleton } from "@/components/ui/skeleton"
 
 export type { RunStatus }
 
@@ -24,7 +25,46 @@ export interface Run {
 export interface RunsTableProps {
   runs: Run[]
   onRowClick?: (run: Run) => void
+  /** Show a loading skeleton instead of content. Default false. */
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function RunsTableSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="runs-table-skeleton"
+      className={cn("overflow-hidden rounded-lg border bg-card", className)}
+    >
+      <span className="sr-only">Loading runs table...</span>
+      {/* Toolbar */}
+      <div className="flex h-10 items-center gap-2 border-b px-3">
+        <Skeleton className="h-7 w-48 rounded-md" />
+        <Skeleton className="ml-auto size-7 rounded-md" />
+      </div>
+      {/* Header */}
+      <div className="flex items-center gap-4 border-b bg-muted/30 px-3 py-2">
+        {[110, 160, 110, 90, 80, 80].map((w, i) => (
+          <Skeleton key={i} className="h-3 rounded-sm" style={{ width: w }} />
+        ))}
+      </div>
+      {/* Rows */}
+      {Array.from({ length: 6 }).map((_, i) => (
+        <div key={i} className="flex items-center gap-4 border-b px-3 py-2.5 last:border-0">
+          <Skeleton className="h-5 w-[90px] rounded-full" />
+          <Skeleton className="h-3 w-40 rounded-sm" />
+          <Skeleton className="h-3 w-20 rounded-sm" />
+          <Skeleton className="ml-auto h-3 w-16 rounded-sm" />
+          <Skeleton className="h-3 w-14 rounded-sm" />
+          <Skeleton className="h-3 w-14 rounded-sm" />
+        </div>
+      ))}
+    </div>
+  )
 }
 
 // ---- Formatting helpers ----------------------------------------------------
@@ -183,7 +223,11 @@ const RUNS_COLUMNS: ColumnDef[] = [
 
 // ---- Component -------------------------------------------------------------
 
-export function RunsTable({ runs, onRowClick, className }: RunsTableProps) {
+export function RunsTable({ runs, onRowClick, loading = false, className }: RunsTableProps) {
+  if (loading) {
+    return <RunsTableSkeleton className={className} />
+  }
+
   // Filter out the chevron column data from each run when exporting
   const rows = runs as unknown as Record<string, unknown>[]
 

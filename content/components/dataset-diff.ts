@@ -24,6 +24,7 @@ export function RunComparison({ before, after }: { before: unknown; after: unkno
     { name: "maxHeight", type: "string | number", default: '"520px"', description: "Max height of the scroll area." },
     { name: "virtualize", type: "boolean | number", default: "1000", description: "Window the rows once their count passes this number." },
     { name: "onPathSelect", type: "(path: string) => void", description: "Called when a changed line is clicked with its inferred JSON path." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a loading skeleton that mirrors the diff viewer layout." },
     { name: "className", type: "string", description: "Extra classes for the root element." },
   ],
   keyboard: [

@@ -56,3 +56,28 @@ describe("JsonViewer", () => {
     expect(screen.queryAllByRole("treeitem").length).toBeLessThan(200)
   })
 })
+
+describe("JsonViewer loading", () => {
+  it("renders skeleton when loading=true", () => {
+    render(<JsonViewer data={{}} loading />)
+    expect(screen.getByRole("status")).toBeInTheDocument()
+    expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true")
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<JsonViewer data={{ key: "value" }} />)
+    expect(screen.queryByRole("status")).not.toBeInTheDocument()
+    expect(screen.getByRole("tree")).toBeInTheDocument()
+  })
+})
+
+import { JsonViewerSkeleton } from "@/registry/datacn/ui/json-viewer"
+
+describe("JsonViewerSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    render(<JsonViewerSkeleton />)
+    const el = screen.getByRole("status")
+    expect(el).toBeInTheDocument()
+    expect(el).toHaveAttribute("aria-busy", "true")
+  })
+})

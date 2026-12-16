@@ -20,6 +20,7 @@ export function ResultInspector({ screenshot, fields }: { screenshot: string; fi
     { name: "fields", type: "ExtractedField[]", required: true, description: "Extracted fields with optional bounding boxes (in percent of image size)." },
     { name: "highlightOnHover", type: "boolean", default: "true", description: "Highlight the source region when hovering or focusing a field." },
     { name: "screenshotAlt", type: "string", default: '"Source page screenshot"', description: "Alt text for the screenshot image." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a loading skeleton that mirrors the screenshot and fields layout." },
     { name: "className", type: "string", description: "Extra classes for the root element." },
   ],
   keyboard: [

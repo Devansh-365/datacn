@@ -19,6 +19,7 @@ export function ActorRuns({ runs }: { runs: Run[] }) {
   props: [
     { name: "runs", type: "Run[]", required: true, description: "Array of run objects to display." },
     { name: "onRowClick", type: "(run: Run) => void", description: "Called when a row is clicked." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a loading skeleton that mirrors the table layout." },
     { name: "className", type: "string", description: "Extra classes for the root element." },
   ],
   accessibility: [

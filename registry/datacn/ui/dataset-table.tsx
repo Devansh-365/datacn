@@ -42,6 +42,7 @@ import {
   OPERATOR_ARITY,
   operatorsFor,
 } from "@/registry/datacn/lib/filter-rows"
+import { Skeleton } from "@/components/ui/skeleton"
 
 // Re-export filter types for consumer convenience
 export type { FilterRule, FilterOperator } from "@/registry/datacn/lib/filter-rows"
@@ -101,6 +102,8 @@ export interface DatasetTableProps {
   className?: string
   emptyMessage?: string
   exportFilename?: string
+  /** Show a loading skeleton instead of content. Default false. */
+  loading?: boolean
 }
 
 // ---- Helpers ---------------------------------------------------------------
@@ -553,6 +556,48 @@ function PaginationBar({
   )
 }
 
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function DatasetTableSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="dataset-table-skeleton"
+      className={cn("overflow-hidden rounded-lg border bg-card", className)}
+    >
+      <span className="sr-only">Loading table...</span>
+      {/* Toolbar */}
+      <div className="flex h-10 items-center gap-2 border-b px-3">
+        <Skeleton className="h-7 w-48 rounded-md" />
+        <Skeleton className="ml-auto size-7 rounded-md" />
+        <Skeleton className="size-7 rounded-md" />
+      </div>
+      {/* Header */}
+      <div className="flex items-center gap-4 border-b bg-muted/30 px-3 py-2">
+        {[120, 180, 100, 90, 80, 100].map((w, i) => (
+          <Skeleton key={i} className="h-3 rounded-sm" style={{ width: w }} />
+        ))}
+      </div>
+      {/* Rows */}
+      {Array.from({ length: 8 }).map((_, i) => (
+        <div key={i} className="flex items-center gap-4 border-b px-3 py-2.5 last:border-0">
+          {[120, 180, 100, 90, 80, 100].map((w, j) => (
+            <Skeleton key={j} className="h-3 rounded-sm" style={{ width: w * (0.5 + Math.random() * 0.5) }} />
+          ))}
+        </div>
+      ))}
+      {/* Pagination */}
+      <div className="flex h-10 items-center gap-2 border-t px-3">
+        <Skeleton className="h-3 w-24 rounded-sm" />
+        <Skeleton className="ml-auto h-7 w-20 rounded-md" />
+        <Skeleton className="h-7 w-7 rounded-md" />
+        <Skeleton className="h-7 w-7 rounded-md" />
+      </div>
+    </div>
+  )
+}
+
 // ---- Main component -------------------------------------------------------
 
 const DEFAULT_PAGE_SIZE = 25
@@ -580,6 +625,7 @@ export function DatasetTable({
   className,
   emptyMessage = "No data",
   exportFilename = "export",
+  loading = false,
 }: DatasetTableProps) {
   const columns = React.useMemo(
     () => columnsProp ?? inferColumns(data),
@@ -757,6 +803,10 @@ export function DatasetTable({
     overscan: 10,
     enabled: shouldVirtualize,
   })
+
+  if (loading) {
+    return <DatasetTableSkeleton className={className} />
+  }
 
   // ---- Sort handler -------------------------------------------------------
   const handleSort = (key: string) => {

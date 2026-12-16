@@ -6,7 +6,8 @@
   "registryDependencies": [
     "https://ui.getascraper.com/r/dataset-table.json",
     "https://ui.getascraper.com/r/json-viewer.json",
-    "button"
+    "button",
+    "skeleton"
   ],
   "files": [
     {

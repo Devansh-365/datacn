@@ -62,7 +62,7 @@
       "name": "alert-rules",
       "type": "registry:ui",
       "title": "Alert Rules",
-      "description": "Build alert rules with conditions, channels, cooldown, and mute controls. Emits a serializable rules object \u2014 no sending logic included.",
+      "description": "Build alert rules with conditions, channels, cooldown, and mute controls. Emits a serializable rules object — no sending logic included.",
       "dependencies": [
         "@phosphor-icons/react"
       ],
@@ -138,7 +138,9 @@
       "title": "Crawl Progress",
       "description": "Show handled, queued and failed requests with a live rate and an ETA.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "skeleton"
+      ],
       "files": [
         {
           "path": "registry/datacn/ui/crawl-progress.tsx",
@@ -206,7 +208,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "button"
+        "button",
+        "skeleton"
       ],
       "files": [
         {
@@ -227,7 +230,8 @@
       "registryDependencies": [
         "https://ui.getascraper.com/r/dataset-table.json",
         "https://ui.getascraper.com/r/json-viewer.json",
-        "button"
+        "button",
+        "skeleton"
       ],
       "files": [
         {
@@ -261,6 +265,7 @@
         "input",
         "checkbox",
         "select",
+        "skeleton",
         "https://ui.getascraper.com/r/export-menu.json"
       ],
       "files": [
@@ -392,7 +397,8 @@
       ],
       "registryDependencies": [
         "button",
-        "input"
+        "input",
+        "skeleton"
       ],
       "files": [
         {
@@ -416,7 +422,8 @@
       ],
       "registryDependencies": [
         "button",
-        "input"
+        "input",
+        "skeleton"
       ],
       "files": [
         {
@@ -505,7 +512,8 @@
         "https://ui.getascraper.com/r/timeline.json",
         "https://ui.getascraper.com/r/log-viewer.json",
         "https://ui.getascraper.com/r/json-viewer.json",
-        "tabs"
+        "tabs",
+        "skeleton"
       ],
       "files": [
         {
@@ -552,7 +560,8 @@
       ],
       "registryDependencies": [
         "https://ui.getascraper.com/r/dataset-table.json",
-        "https://ui.getascraper.com/r/run-status-badge.json"
+        "https://ui.getascraper.com/r/run-status-badge.json",
+        "skeleton"
       ],
       "files": [
         {
@@ -573,7 +582,9 @@
       "dependencies": [
         "@phosphor-icons/react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "skeleton"
+      ],
       "files": [
         {
           "path": "registry/datacn/ui/source-vs-extracted.tsx",
@@ -592,7 +603,9 @@
       "dependencies": [
         "@phosphor-icons/react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "skeleton"
+      ],
       "files": [
         {
           "path": "registry/datacn/ui/timeline.tsx",
@@ -633,7 +646,8 @@
       "registryDependencies": [
         "https://ui.getascraper.com/r/credit-meter.json",
         "https://ui.getascraper.com/r/cost-breakdown.json",
-        "https://ui.getascraper.com/r/runs-table.json"
+        "https://ui.getascraper.com/r/runs-table.json",
+        "skeleton"
       ],
       "files": [
         {

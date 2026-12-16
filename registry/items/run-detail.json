@@ -8,7 +8,8 @@
     "https://ui.getascraper.com/r/timeline.json",
     "https://ui.getascraper.com/r/log-viewer.json",
     "https://ui.getascraper.com/r/json-viewer.json",
-    "tabs"
+    "tabs",
+    "skeleton"
   ],
   "files": [
     {

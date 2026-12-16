@@ -8,7 +8,8 @@
   ],
   "registryDependencies": [
     "https://ui.getascraper.com/r/dataset-table.json",
-    "https://ui.getascraper.com/r/run-status-badge.json"
+    "https://ui.getascraper.com/r/run-status-badge.json",
+    "skeleton"
   ],
   "files": [
     {

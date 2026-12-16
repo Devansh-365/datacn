@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton"
 
 export type TimelineStatus = "success" | "error" | "warning" | "info" | "pending" | "running"
 
@@ -20,7 +21,47 @@ export interface TimelineProps {
   events: TimelineEvent[]
   orientation?: "vertical" | "horizontal"
   maxHeight?: string | number
+  /** Show a loading skeleton instead of content. Default false. */
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function TimelineSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="timeline-skeleton"
+      className={cn("relative flex flex-col", className)}
+    >
+      <span className="sr-only">Loading timeline...</span>
+      <ol className="flex flex-col">
+        {[100, 140, 80, 120, 90].map((w, i) => (
+          <li key={i} className="relative flex gap-3 pb-5 last:pb-0">
+            {/* Dot + connector */}
+            <div className="relative flex flex-col items-center">
+              <div className="mt-1 flex size-5 shrink-0 items-center justify-center">
+                <Skeleton className="size-2.5 rounded-full" />
+              </div>
+              {i < 4 && (
+                <div className="absolute top-5 bottom-0 left-1/2 w-px -translate-x-1/2 bg-border/40" aria-hidden />
+              )}
+            </div>
+            {/* Content */}
+            <div className="flex flex-1 flex-col gap-1 pb-1">
+              <div className="flex items-baseline gap-2">
+                <Skeleton className="h-3.5 rounded-sm" style={{ width: w }} />
+                <Skeleton className="h-3 w-10 rounded-sm opacity-60" />
+              </div>
+              {i % 2 === 0 && <Skeleton className="h-3 w-48 rounded-sm opacity-60" />}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -258,7 +299,11 @@ function HorizontalItem({
 // Main component
 // ---------------------------------------------------------------------------
 
-export function Timeline({ events, orientation = "vertical", maxHeight, className }: TimelineProps) {
+export function Timeline({ events, orientation = "vertical", maxHeight, loading = false, className }: TimelineProps) {
+  if (loading) {
+    return <TimelineSkeleton className={className} />
+  }
+
   const style: React.CSSProperties = maxHeight
     ? { maxHeight: typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight, overflowY: "auto" }
     : {}

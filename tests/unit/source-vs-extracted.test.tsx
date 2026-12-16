@@ -100,3 +100,27 @@ describe("SourceVsExtracted", () => {
     expect(screen.getByRole("list", { name: "Extracted fields" })).toBeInTheDocument()
   })
 })
+
+import { SourceVsExtractedSkeleton } from "@/registry/datacn/ui/source-vs-extracted"
+
+describe("SourceVsExtracted loading", () => {
+  it("renders skeleton when loading=true", () => {
+    render(<SourceVsExtracted screenshot={SCREENSHOT} fields={FIELDS} loading />)
+    expect(screen.getByRole("status")).toBeInTheDocument()
+    expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true")
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<SourceVsExtracted screenshot={SCREENSHOT} fields={FIELDS} />)
+    expect(screen.queryByRole("status")).not.toBeInTheDocument()
+  })
+})
+
+describe("SourceVsExtractedSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    render(<SourceVsExtractedSkeleton />)
+    const el = screen.getByRole("status")
+    expect(el).toBeInTheDocument()
+    expect(el).toHaveAttribute("aria-busy", "true")
+  })
+})

@@ -12,6 +12,7 @@ import {
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
 
 // ---------------------------------------------------------------------------
 // Types
@@ -40,7 +41,44 @@ export interface LogViewerProps {
   virtualizeThreshold?: number
   /** Initial wrap setting. Default false. */
   defaultWrap?: boolean
+  /** Show a loading skeleton instead of content. Default false. */
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function LogViewerSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="log-viewer-skeleton"
+      className={cn("flex flex-col overflow-hidden rounded-lg border border-border/60 bg-card", className)}
+    >
+      <span className="sr-only">Loading log viewer...</span>
+      {/* Toolbar */}
+      <div className="flex h-10 shrink-0 items-center gap-1.5 border-b border-border/60 px-2">
+        <Skeleton className="h-7 w-[160px] rounded-md" />
+        <Skeleton className="h-7 flex-1 rounded-md" />
+        <Skeleton className="ml-auto h-3 w-12 rounded-sm" />
+        <Skeleton className="size-7 rounded-md" />
+        <Skeleton className="size-7 rounded-md" />
+        <Skeleton className="h-7 w-14 rounded-md" />
+      </div>
+      {/* Log rows */}
+      <div className="flex flex-col py-1">
+        {[200, 140, 260, 180, 120, 300, 160, 220, 95, 170].map((w, i) => (
+          <div key={i} className="flex h-[22px] items-center gap-2 px-2">
+            <Skeleton className="w-6 h-3 shrink-0 rounded-sm opacity-40" />
+            <Skeleton className="h-3 w-20 shrink-0 rounded-sm opacity-40" />
+            <Skeleton className="h-3 w-8 shrink-0 rounded-sm" />
+            <Skeleton className="h-3 rounded-sm" style={{ width: w }} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -219,6 +257,7 @@ export function LogViewer({
   maxLines,
   virtualizeThreshold = 500,
   defaultWrap = false,
+  loading = false,
   className,
 }: LogViewerProps) {
   const all = React.useMemo(() => {
@@ -287,6 +326,10 @@ export function LogViewer({
       el.scrollTop = el.scrollHeight
     }
   }, [visible.length, follow, atBottom, shouldVirtualize, virtualizer])
+
+  if (loading) {
+    return <LogViewerSkeleton className={className} />
+  }
 
   const handleScroll = () => {
     const el = scrollRef.current

@@ -4,7 +4,7 @@
   "title": "JSON Viewer",
   "description": "Browse any JSON payload as a tree, search it and copy the path to any value.",
   "dependencies": ["@tanstack/react-virtual", "@phosphor-icons/react"],
-  "registryDependencies": ["button", "input"],
+  "registryDependencies": ["button", "input", "skeleton"],
   "files": [{ "path": "registry/datacn/ui/json-viewer.tsx", "type": "registry:ui" }],
   "categories": ["viewers", "json"]
 }

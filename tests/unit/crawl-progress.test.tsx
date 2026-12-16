@@ -82,3 +82,27 @@ describe("CrawlProgress", () => {
     expect(screen.getByText("Complete")).toBeInTheDocument()
   })
 })
+
+import { CrawlProgressSkeleton } from "@/registry/datacn/ui/crawl-progress"
+
+describe("CrawlProgress loading", () => {
+  it("renders skeleton when loading=true", () => {
+    render(<CrawlProgress stats={base} loading />)
+    expect(screen.getByRole("status")).toBeInTheDocument()
+    expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true")
+  })
+
+  it("renders content when loading is not set", () => {
+    render(<CrawlProgress stats={base} />)
+    expect(screen.queryByRole("status")).not.toBeInTheDocument()
+  })
+})
+
+describe("CrawlProgressSkeleton", () => {
+  it("has role=status and aria-busy=true", () => {
+    render(<CrawlProgressSkeleton />)
+    const el = screen.getByRole("status")
+    expect(el).toBeInTheDocument()
+    expect(el).toHaveAttribute("aria-busy", "true")
+  })
+})

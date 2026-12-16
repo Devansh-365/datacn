@@ -4,7 +4,7 @@
   "title": "Dataset Table",
   "description": "Sort, filter and export scraped rows to CSV, JSON, JSONL or Excel.",
   "dependencies": ["@tanstack/react-virtual", "papaparse", "xlsx", "@phosphor-icons/react"],
-  "registryDependencies": ["table", "button", "dropdown-menu", "input", "checkbox", "select", "https://ui.getascraper.com/r/export-menu.json"],
+  "registryDependencies": ["table", "button", "dropdown-menu", "input", "checkbox", "select", "skeleton", "https://ui.getascraper.com/r/export-menu.json"],
   "files": [
     { "path": "registry/datacn/ui/dataset-table.tsx", "type": "registry:ui" },
     { "path": "registry/datacn/lib/filter-rows.ts", "type": "registry:lib" }

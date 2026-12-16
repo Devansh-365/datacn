@@ -19,6 +19,7 @@ export const meta: ComponentMeta = {
   props: [
     { name: "stats", type: "CrawlStats", required: true, description: "Current crawl counters and timing." },
     { name: "history", type: "number[]", description: "Throughput samples (req/min) for the sparkline. Needs 2+ points." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a loading skeleton that mirrors the progress card layout." },
     { name: "className", type: "string", description: "Extra classes on the root element." },
   ],
   accessibility: [

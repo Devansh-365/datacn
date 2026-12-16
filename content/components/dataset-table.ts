@@ -36,6 +36,7 @@ export function ProductsTable({ rows }: { rows: Record<string, unknown>[] }) {
     { name: "defaultFilters", type: "FilterRule[]", description: "Initial filter rules for uncontrolled use." },
     { name: "onFiltersChange", type: "(rules: FilterRule[]) => void", description: "Called whenever the active filter rules change." },
     { name: "getRowKey", type: "(row, index) => string", description: "Returns a stable string key for each row. Used for selection. Defaults to String(index)." },
+    { name: "loading", type: "boolean", default: "false", description: "Show a loading skeleton that mirrors the table layout including toolbar, header, and rows." },
     { name: "className", type: "string", description: "Extra classes for the root element." },
   ],
   accessibility: [

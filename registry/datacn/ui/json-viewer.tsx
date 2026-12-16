@@ -6,6 +6,7 @@ import { ArrowsInLineVerticalIcon, CaretRightIcon, CaretUpDownIcon, CheckIcon, C
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
 
 type JsonType = "object" | "array" | "string" | "number" | "boolean" | "null"
 
@@ -38,7 +39,44 @@ export interface JsonViewerProps {
   highlightPaths?: string[]
   /** Label for the tree, announced to screen readers. */
   label?: string
+  /** Show a loading skeleton instead of content. Default false. */
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function JsonViewerSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="json-viewer-skeleton"
+      className={cn("flex flex-col overflow-hidden rounded-lg border bg-card", className)}
+    >
+      <span className="sr-only">Loading JSON viewer...</span>
+      {/* Toolbar */}
+      <div className="flex h-10 shrink-0 items-center gap-1.5 border-b border-border/60 px-2">
+        <Skeleton className="h-7 flex-1 rounded-md" />
+        <Skeleton className="size-7 rounded-md" />
+        <Skeleton className="size-7 rounded-md" />
+      </div>
+      {/* Tree rows */}
+      <div className="flex flex-col gap-0 p-1.5">
+        {[80, 60, 120, 48, 96, 72, 56, 110, 64, 88].map((w, i) => (
+          <div key={i} className="flex h-[26px] items-center gap-2 px-1" style={{ paddingLeft: 8 + (i % 3) * 16 }}>
+            <Skeleton className="size-3.5 shrink-0 rounded-sm" />
+            <Skeleton className="h-3 rounded-sm" style={{ width: w }} />
+          </div>
+        ))}
+      </div>
+      {/* Status bar */}
+      <div className="flex h-8 shrink-0 items-center gap-2 border-t border-border/60 px-3">
+        <Skeleton className="h-3 w-24 rounded-sm" />
+        <Skeleton className="ml-auto h-3 w-16 rounded-sm" />
+      </div>
+    </div>
+  )
 }
 
 const ROW_HEIGHT = 26
@@ -142,6 +180,7 @@ export function JsonViewer({
   onSelect,
   highlightPaths,
   label = "JSON document",
+  loading = false,
   className,
 }: JsonViewerProps) {
   const initial = React.useMemo(() => {
@@ -256,6 +295,10 @@ export function JsonViewer({
   }
 
   const matchCount = search.matches.size
+
+  if (loading) {
+    return <JsonViewerSkeleton className={className} />
+  }
 
   const renderRow = (row: Row, style?: React.CSSProperties) => {
     const container = row.type === "object" || row.type === "array"

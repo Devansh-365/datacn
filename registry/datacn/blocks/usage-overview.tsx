@@ -2,9 +2,14 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { CreditMeter } from "@/registry/datacn/ui/credit-meter"
-import { CostBreakdown, type CostItem } from "@/registry/datacn/ui/cost-breakdown"
-import { RunsTable, type Run } from "@/registry/datacn/ui/runs-table"
+import { Skeleton } from "@/components/ui/skeleton"
+import { CreditMeter, CreditMeterSkeleton } from "@/registry/datacn/ui/credit-meter"
+import {
+  CostBreakdown,
+  CostBreakdownSkeleton,
+  type CostItem,
+} from "@/registry/datacn/ui/cost-breakdown"
+import { RunsTable, RunsTableSkeleton, type Run } from "@/registry/datacn/ui/runs-table"
 
 export interface UsageOverviewProps {
   /** Compute units used in the current period. */
@@ -25,7 +30,45 @@ export interface UsageOverviewProps {
   proxyResetsOn?: string
   /** ISO 4217 currency code for cost display. Default "USD". */
   currency?: string
+  /** Show a loading skeleton instead of content. Default false. */
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function UsageOverviewSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="usage-overview-skeleton"
+      className={cn("flex flex-col gap-6", className)}
+    >
+      <span className="sr-only">Loading usage overview...</span>
+      {/* Budget meters */}
+      <section>
+        <Skeleton className="mb-3 h-3 w-14 rounded-sm" />
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[0, 1].map((i) => (
+            <div key={i} className="rounded-lg border bg-card p-4">
+              <CreditMeterSkeleton />
+            </div>
+          ))}
+        </div>
+      </section>
+      {/* Cost breakdown */}
+      <section>
+        <Skeleton className="mb-3 h-3 w-24 rounded-sm" />
+        <CostBreakdownSkeleton />
+      </section>
+      {/* Recent runs */}
+      <section>
+        <Skeleton className="mb-3 h-3 w-20 rounded-sm" />
+        <RunsTableSkeleton />
+      </section>
+    </div>
+  )
 }
 
 export function UsageOverview({
@@ -38,8 +81,13 @@ export function UsageOverview({
   computeResetsOn,
   proxyResetsOn,
   currency = "USD",
+  loading = false,
   className,
 }: UsageOverviewProps) {
+  if (loading) {
+    return <UsageOverviewSkeleton className={className} />
+  }
+
   return (
     <div className={cn("flex flex-col gap-6", className)}>
       {/* Budget meters */}

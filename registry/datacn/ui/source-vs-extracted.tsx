@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ImageIcon } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -32,7 +33,40 @@ export interface SourceVsExtractedProps {
   highlightOnHover?: boolean
   /** Accessible description for the screenshot image. */
   screenshotAlt?: string
+  /** Show a loading skeleton instead of content. Default false. */
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function SourceVsExtractedSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="source-vs-extracted-skeleton"
+      className={cn("grid gap-3 lg:grid-cols-2", className)}
+    >
+      <span className="sr-only">Loading source vs extracted...</span>
+      {/* Left: screenshot placeholder */}
+      <Skeleton className="min-h-[220px] rounded-lg" />
+      {/* Right: extracted fields list */}
+      <div className="flex flex-col overflow-hidden rounded-lg border bg-card">
+        <div className="border-b border-border/60 px-3 py-2">
+          <Skeleton className="h-3 w-28 rounded-sm" />
+        </div>
+        <div className="flex flex-col gap-0 p-1.5">
+          {[80, 120, 60, 140, 95, 70, 110].map((w, i) => (
+            <div key={i} className="flex h-8 items-center gap-2 px-2">
+              <Skeleton className="h-3 w-24 shrink-0 rounded-sm" />
+              <Skeleton className="h-3 rounded-sm" style={{ width: w }} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -60,9 +94,14 @@ export function SourceVsExtracted({
   fields,
   highlightOnHover = true,
   screenshotAlt = "Source page screenshot",
+  loading = false,
   className,
 }: SourceVsExtractedProps) {
   const [activeKey, setActiveKey] = React.useState<string | null>(null)
+
+  if (loading) {
+    return <SourceVsExtractedSkeleton className={className} />
+  }
 
   const activate = (key: string | null) => {
     if (highlightOnHover) setActiveKey(key)

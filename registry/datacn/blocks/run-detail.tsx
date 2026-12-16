@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ClockIcon, CurrencyDollarIcon } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { RunStatusBadge, type RunStatus } from "@/registry/datacn/ui/run-status-badge"
 import { Timeline, type TimelineEvent } from "@/registry/datacn/ui/timeline"
@@ -26,7 +27,71 @@ export interface RunDetailProps {
   logs: LogLine[]
   /** Output JSON shown in the Output tab. */
   output: unknown
+  /** Show a loading skeleton instead of content. Default false. */
+  loading?: boolean
   className?: string
+}
+
+// ─── Skeleton ─────────────────────────────────────────────────────────────────
+
+export function RunDetailSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-slot="run-detail-skeleton"
+      className={cn("flex flex-col gap-4", className)}
+    >
+      <span className="sr-only">Loading run detail...</span>
+      {/* Header */}
+      <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-card px-4 py-3">
+        <div className="flex flex-1 flex-col gap-1">
+          <Skeleton className="h-3 w-32 rounded-sm" />
+          <Skeleton className="h-4 w-48 rounded-sm" />
+        </div>
+        <Skeleton className="h-6 w-20 rounded-full" />
+        <Skeleton className="h-4 w-16 rounded-sm" />
+        <Skeleton className="h-4 w-14 rounded-sm" />
+      </div>
+      {/* Body */}
+      <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
+        {/* Timeline skeleton */}
+        <div className="rounded-lg border bg-card p-4">
+          <Skeleton className="mb-2 h-3 w-16 rounded-sm" />
+          <div className="flex flex-col gap-5">
+            {[90, 110, 80, 130, 70].map((w, i) => (
+              <div key={i} className="flex gap-3">
+                <div className="flex flex-col items-center gap-1">
+                  <Skeleton className="size-2.5 rounded-full" />
+                  {i < 4 && <Skeleton className="h-8 w-px rounded-none opacity-40" />}
+                </div>
+                <div className="flex flex-1 flex-col gap-1 pb-1">
+                  <Skeleton className="h-3.5 rounded-sm" style={{ width: w }} />
+                  <Skeleton className="h-3 w-16 rounded-sm opacity-60" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        {/* Tabs skeleton */}
+        <div className="flex flex-col gap-3">
+          <div className="flex gap-3 border-b pb-0">
+            <Skeleton className="h-6 w-12 rounded-sm" />
+            <Skeleton className="h-6 w-16 rounded-sm" />
+          </div>
+          <div className="flex flex-col gap-1 overflow-hidden rounded-lg border bg-card p-2" style={{ minHeight: 200 }}>
+            {[180, 240, 160, 200, 140, 220, 190, 170, 210, 155].map((w, i) => (
+              <div key={i} className="flex h-[22px] items-center gap-2 px-1">
+                <Skeleton className="h-3 w-6 shrink-0 rounded-sm opacity-40" />
+                <Skeleton className="h-3 w-8 shrink-0 rounded-sm" />
+                <Skeleton className="h-3 rounded-sm" style={{ width: w }} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 function formatDuration(ms: number): string {
@@ -46,8 +111,13 @@ export function RunDetail({
   events,
   logs,
   output,
+  loading = false,
   className,
 }: RunDetailProps) {
+  if (loading) {
+    return <RunDetailSkeleton className={className} />
+  }
+
   return (
     <div className={cn("flex flex-col gap-4", className)}>
       {/* Header */}

@@ -4,7 +4,7 @@
   "title": "Timeline",
   "description": "Show each step of a run in order, with its status and timing.",
   "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": [],
+  "registryDependencies": ["skeleton"],
   "files": [{ "path": "registry/datacn/ui/timeline.tsx", "type": "registry:ui" }],
   "categories": ["monitoring"]
 }
