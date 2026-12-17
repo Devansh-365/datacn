@@ -156,7 +156,7 @@ export function CardPreview({ slug }: { slug: string }) {
           <div className="space-y-0.5">
             <p className="text-muted-foreground">Start URL</p>
             <div className="rounded border bg-surface-raised px-2 py-1 font-mono text-[9px] truncate">
-              https://amazon.com/s?k=desk+lamps
+              https://craftmarket.shop/s?q=desk+lamps
             </div>
           </div>
           <div className="space-y-0.5">
@@ -178,9 +178,9 @@ export function CardPreview({ slug }: { slug: string }) {
       return (
         <div aria-hidden className="p-3 space-y-1 text-[10px]">
           {[
-            { url: "amazon.com/products/B09TKJ9SWK", host: "amazon.com",  flag: null },
-            { url: "shopify.com/collections/lamps",  host: "shopify.com", flag: null },
-            { url: "amazon.com/products/B09TKJ9SWK", host: "amazon.com",  flag: "dup" },
+            { url: "craftmarket.shop/p/lamp-2041",  host: "craftmarket.shop", flag: null },
+            { url: "riverstore.co/collections/lamps", host: "riverstore.co", flag: null },
+            { url: "craftmarket.shop/p/lamp-2041",  host: "craftmarket.shop", flag: "dup" },
             { url: "not-a-valid-url",                host: null,          flag: "invalid" },
           ].map(({ url, host, flag }, i) => (
             <div
@@ -277,7 +277,7 @@ export function CardPreview({ slug }: { slug: string }) {
           {/* Left: browser-like page mockup */}
           <div className="rounded-md border bg-surface-raised overflow-hidden">
             <div className="bg-muted border-b px-2 py-0.5 text-[7.5px] text-muted-foreground font-mono truncate">
-              amazon.com/dp/B09
+              craftmarket.shop/p/2041
             </div>
             <div className="p-1.5 space-y-1">
               <div className="h-2 w-5/6 rounded-full bg-foreground/20" />
