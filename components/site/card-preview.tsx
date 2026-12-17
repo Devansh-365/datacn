@@ -306,6 +306,216 @@ export function CardPreview({ slug }: { slug: string }) {
           </div>
         </div>
       )
+    case "field-health":
+      return (
+        <div aria-hidden className="space-y-1.5 p-3 text-[10px]">
+          <div className="grid grid-cols-[1fr_1.4fr_0.7fr] gap-x-2 border-b pb-1 text-[9px] text-muted-foreground">
+            <span>Field</span>
+            <span>Fill rate</span>
+            <span className="text-right">Usual</span>
+          </div>
+          {[
+            ["title", 100, "100%", false],
+            ["price", 9, "98%", true],
+            ["rating", 96, "95%", false],
+            ["stock", 88, "90%", false],
+          ].map(([field, pct, usual, drop]) => (
+            <div key={field as string} className="grid grid-cols-[1fr_1.4fr_0.7fr] items-center gap-x-2">
+              <span className="truncate font-mono">{field as string}</span>
+              <div className="flex items-center gap-1.5">
+                <div className="h-1 flex-1 overflow-hidden rounded-full bg-surface-raised">
+                  <div
+                    className={cn("h-full rounded-full", drop ? "bg-warning" : "bg-brand")}
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+                <span className={cn("w-7 text-right font-mono tabular-nums", drop && "text-warning")}>{pct as number}%</span>
+              </div>
+              <span className="text-right font-mono tabular-nums text-muted-foreground">
+                {drop ? <span className="rounded bg-warning/15 px-1 text-[8px] text-warning">drop</span> : usual as string}
+              </span>
+            </div>
+          ))}
+        </div>
+      )
+    case "change-feed":
+      return (
+        <div aria-hidden className="space-y-1 p-3 text-[10px]">
+          {[
+            ["+", "New", "Walnut desk lamp", "bg-success/15 text-success", null],
+            ["−", "Removed", "Brass floor lamp", "bg-error/15 text-error", null],
+            ["~", "Changed", "Oak side table", "bg-warning/15 text-warning", "price $49.00 to $44.10 ↓"],
+            ["~", "Changed", "Linen shade", "bg-warning/15 text-warning", "stock 3 to 18 ↑"],
+          ].map(([sym, label, title, tone, detail], i) => (
+            <div key={i} className="flex items-start gap-1.5 border-b border-foreground/5 pb-1 last:border-0">
+              <span className={cn("shrink-0 rounded px-1 font-mono text-[8.5px] leading-tight", tone)}>
+                {sym} {label}
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate">{title}</span>
+                {detail && <span className="block truncate font-mono text-[8.5px] text-muted-foreground">{detail}</span>}
+              </span>
+            </div>
+          ))}
+        </div>
+      )
+    case "alert-rules":
+      return (
+        <div aria-hidden className="space-y-2 p-3 text-[10px]">
+          <div className="flex items-center justify-between">
+            <span className="font-medium">Run failures spike</span>
+            <span className="flex items-center gap-1 rounded-full bg-brand pl-1 pr-2 py-0.5">
+              <span className="size-2.5 rounded-full bg-white" />
+              <span className="text-[8px] font-semibold text-white">ON</span>
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-1 font-mono text-[9px]">
+            <span className="text-muted-foreground">when</span>
+            {["failure rate", ">", "5%"].map((t) => (
+              <span key={t} className="rounded border bg-surface-raised px-1.5 py-0.5">{t}</span>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-1 text-[9px]">
+            <span className="font-mono text-muted-foreground">notify</span>
+            {["Email", "Webhook"].map((t) => (
+              <span key={t} className="rounded-full bg-brand-soft px-1.5 py-0.5 text-brand-text">{t}</span>
+            ))}
+          </div>
+          <p className="text-[9px] text-muted-foreground">Cooldown 30 min · Muted until 09:00</p>
+        </div>
+      )
+    case "webhook-deliveries":
+      return (
+        <div aria-hidden className="p-3 text-[9.5px]">
+          <div className="grid grid-cols-[1.6fr_1fr_0.7fr] gap-x-2 border-b pb-1 text-[9px] text-muted-foreground">
+            <span>Event</span>
+            <span>Status</span>
+            <span className="text-right">Time</span>
+          </div>
+          <div className="font-mono">
+            {[
+              ["run.succeeded", "200 OK", "ok", "120ms"],
+              ["run.failed", "500 retry 2/5", "fail", "3.0s"],
+              ["dataset.ready", "200 OK", "ok", "98ms"],
+              ["run.succeeded", "duplicate", "dup", "n/a"],
+            ].map(([event, status, tone, time], i) => (
+              <div key={i} className="grid grid-cols-[1.6fr_1fr_0.7fr] items-center gap-x-2 border-b border-foreground/5 py-1 last:border-0">
+                <span className="truncate">{event}</span>
+                <span
+                  className={cn(
+                    "w-fit truncate rounded-full px-1.5 py-0.5 text-[8px] leading-tight",
+                    tone === "ok" && "bg-success/15 text-success",
+                    tone === "fail" && "bg-error/15 text-error",
+                    tone === "dup" && "bg-warning/15 text-warning"
+                  )}
+                >
+                  {status}
+                </span>
+                <span className="text-right tabular-nums text-muted-foreground">{time}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    case "proxy-health":
+      return (
+        <div aria-hidden className="space-y-2 p-3 text-[10px]">
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              ["Alive", "182", "text-success"],
+              ["Dead", "14", "text-error"],
+              ["Blocked", "3.2%", "text-warning"],
+            ].map(([k, v, tone]) => (
+              <div key={k}>
+                <p className="text-muted-foreground">{k}</p>
+                <p className={cn("font-mono font-medium tabular-nums", tone)}>{v}</p>
+              </div>
+            ))}
+          </div>
+          {[
+            ["Residential", 97, "410ms"],
+            ["Datacenter", 81, "180ms"],
+          ].map(([group, pct, latency]) => (
+            <div key={group as string} className="space-y-0.5">
+              <div className="flex justify-between text-[9px]">
+                <span>{group as string}</span>
+                <span className="font-mono tabular-nums text-muted-foreground">
+                  {pct as number}% ok · {latency as string}
+                </span>
+              </div>
+              <div className="h-1 overflow-hidden rounded-full bg-surface-raised">
+                <div className="h-full rounded-full bg-brand" style={{ width: `${pct}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      )
+    case "results-map":
+      return (
+        <div aria-hidden className="relative h-full min-h-32 overflow-hidden bg-surface-raised">
+          <svg className="absolute inset-0 size-full text-foreground/[0.06]">
+            <defs>
+              <pattern id="card-map-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M28 0H0V28" fill="none" stroke="currentColor" strokeWidth="1" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#card-map-grid)" />
+          </svg>
+          <svg className="absolute inset-0 size-full text-foreground/15" preserveAspectRatio="none" viewBox="0 0 200 120">
+            <path d="M0 78 C40 70 60 92 100 80 S160 50 200 62" fill="none" stroke="currentColor" strokeWidth="3" />
+            <path d="M70 0 C76 40 62 80 84 120" fill="none" stroke="currentColor" strokeWidth="2" />
+          </svg>
+          {[
+            ["left-[18%] top-[22%]", "48", "size-7"],
+            ["left-[56%] top-[42%]", "12", "size-6"],
+            ["left-[34%] top-[60%]", "5", "size-5"],
+          ].map(([pos, n, size]) => (
+            <span
+              key={n}
+              className={cn(
+                "absolute flex items-center justify-center rounded-full bg-brand font-mono text-[9px] font-semibold text-white ring-4 ring-brand/25",
+                pos,
+                size
+              )}
+            >
+              {n}
+            </span>
+          ))}
+          {["left-[76%] top-[24%]", "left-[82%] top-[56%]", "left-[12%] top-[70%]"].map((pos) => (
+            <span key={pos} className={cn("absolute size-2 rounded-full bg-brand ring-2 ring-card", pos)} />
+          ))}
+          <span className="absolute right-2 bottom-2 rounded-md border bg-card px-1.5 py-0.5 text-[9px] text-muted-foreground">
+            List view
+          </span>
+        </div>
+      )
+    case "agent-trace":
+      return (
+        <div aria-hidden className="space-y-1 p-3 font-mono text-[9.5px]">
+          {[
+            [0, "page", "open listing", "1.2s", "ok"],
+            [1, "model", "plan next step", "2.1s · 1,204 tok", "ok"],
+            [1, "tool", "click_next_page", "0.4s", "ok"],
+            [1, "extract", "11 of 12 fields", "1 missing", "warn"],
+            [0, "tool", "push_items", "running", "run"],
+          ].map(([depth, kind, label, meta, state], i) => (
+            <div key={i} className="flex items-center gap-1.5" style={{ paddingLeft: (depth as number) * 12 }}>
+              <span
+                className={cn(
+                  "shrink-0 rounded px-1 text-[8px] leading-tight",
+                  state === "ok" && "bg-success/15 text-success",
+                  state === "warn" && "bg-warning/15 text-warning",
+                  state === "run" && "bg-brand-soft text-brand-text"
+                )}
+              >
+                {kind as string}
+              </span>
+              <span className="truncate">{label as string}</span>
+              <span className="ml-auto shrink-0 text-[8.5px] text-muted-foreground">{meta as string}</span>
+            </div>
+          ))}
+        </div>
+      )
     default:
       return null
   }
